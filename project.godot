@@ -11,11 +11,37 @@ config_version=5
 [application]
 
 config/name="ProceduralDungeonCrawler"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+; ORDER MATTERS. Autoloads are added under /root in this order and each one's
+; _ready() runs before the next is instantiated, so an entry may only depend on
+; entries above it:
+;   Catalog -> (nothing)
+;   Net     -> (nothing)
+;   Session -> Net
+;   Flow    -> Session
+Catalog="*res://scripts/data/character_catalog.gd"
+Net="*res://scripts/net/net_manager.gd"
+Session="*res://scripts/net/session.gd"
+Flow="*res://scripts/app/game_flow.gd"
+; Headless verification harness. Completely inert unless the binary is launched
+; with a `-- --host` / `--client` / `--solo` user arg. See docs/networking.md.
+SmokeTest="*res://scripts/dev/smoke_test.gd"
+
+[debug]
+
+; Debug > Run Multiple Instances: one host + one client out of the box.
+multirun/number_of_windows=2
+multirun/window_distance=780
+
 [display]
 
+window/size/viewport_width=1152
+window/size/viewport_height=648
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
