@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dwepfgspkokgn"]
+
+[ext_resource type="ArrayMesh" uid="uid://crkphvnakv4h2" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Well_01.res" id="1_7rg72"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_58qy6"]
+[ext_resource type="ArrayMesh" uid="uid://dqvwu4ldk8e31" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Well_01_Grill_01.res" id="3_58qy6"]
+
+[node name="SM_Prop_Well_01" type="MeshInstance3D" unique_id=104279741]
+gi_mode = 2
+mesh = ExtResource("1_7rg72")
+surface_material_override/0 = ExtResource("2_58qy6")
+
+[node name="SM_Prop_Well_01_Grill_01" type="MeshInstance3D" parent="." unique_id=401628819]
+gi_mode = 2
+mesh = ExtResource("3_58qy6")
+surface_material_override/0 = ExtResource("2_58qy6")

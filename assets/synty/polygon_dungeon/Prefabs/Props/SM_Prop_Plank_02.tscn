@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5feq6mp83mbf"]
+
+[ext_resource type="ArrayMesh" uid="uid://f1gap6tyad8b" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Plank_02.res" id="1_r7d0s"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_3whuw"]
+
+[node name="SM_Prop_Plank_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_r7d0s")
+surface_material_override/0 = ExtResource("2_3whuw")
+

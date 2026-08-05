@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c7isu5qmi7oho"]
+
+[ext_resource type="Texture2D" uid="uid://bg5qe8ssncysk" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Brick_Small_03.png" id="1_sebol"]
+[ext_resource type="Texture2D" uid="uid://cquf2so26tnjt" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Brick_Small_01_Normals.png" id="2_16xcn"]
+
+[resource]
+resource_name = "Brick_Small_03_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_sebol")
+roughness = 0.8
+normal_enabled = true
+normal_texture = ExtResource("2_16xcn")
+uv1_scale = Vector3(1, 1, 0)

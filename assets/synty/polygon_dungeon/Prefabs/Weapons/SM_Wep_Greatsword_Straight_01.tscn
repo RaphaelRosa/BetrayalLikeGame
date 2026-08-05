@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://pj5ipyu8sosv"]
+
+[ext_resource type="ArrayMesh" uid="uid://i7uquv16oq76" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Greatsword_Straight_01.res" id="1_ctdyn"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_cp2cx"]
+
+[node name="SM_Wep_Greatsword_Straight_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ctdyn")
+surface_material_override/0 = ExtResource("2_cp2cx")
+

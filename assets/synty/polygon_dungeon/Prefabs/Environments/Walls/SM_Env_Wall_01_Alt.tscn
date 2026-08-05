@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1j53sxdp4y1j"]
+
+[ext_resource type="ArrayMesh" uid="uid://bmsdrhic5d6p1" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Wall_01_Alt.res" id="1_k88wq"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_kimf8"]
+
+[node name="SM_Env_Wall_01_Alt" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_k88wq")
+surface_material_override/0 = ExtResource("2_kimf8")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbcw4d7ndtb38"]
+
+[ext_resource type="ArrayMesh" uid="uid://b18o2rcfkwxo6" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Wall_Curved_Roof_01.res" id="1_3aeva"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_oexhp"]
+
+[node name="SM_Env_Wall_Curved_Roof_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_3aeva")
+surface_material_override/0 = ExtResource("2_oexhp")
+

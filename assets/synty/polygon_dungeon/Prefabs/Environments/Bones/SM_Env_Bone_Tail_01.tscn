@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://1oknwushq84f"]
+
+[ext_resource type="ArrayMesh" uid="uid://oxkmdab66xlr" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Bone_Tail_01.res" id="1_gq33f"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_r2l8n"]
+
+[node name="SM_Env_Bone_Tail_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_gq33f")
+surface_material_override/0 = ExtResource("2_r2l8n")
+

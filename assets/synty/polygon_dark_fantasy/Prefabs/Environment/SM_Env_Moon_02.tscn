@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dyeb7gd7f0qpj"]
+
+[ext_resource type="Material" uid="uid://ctw04xo06djdf" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Moon_02_mat.tres" id="1_r1ljy"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3ffou"]
+resource_name = "Plane"
+size = Vector2(10, 10)
+subdivide_width = 10
+subdivide_depth = 10
+
+[node name="SM_Env_Moon_02" type="MeshInstance3D" unique_id=2082110332]
+gi_mode = 2
+mesh = SubResource("PlaneMesh_3ffou")
+surface_material_override/0 = ExtResource("1_r1ljy")
+

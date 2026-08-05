@@ -1,0 +1,49 @@
+; The Gallery — statues facing each other down the long walls, a carpet between
+; them. The tallest room in the deck, and the only one that means to be.
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Misc/SM_Env_Statue_02.tscn" id="2_statue"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Rug_03.tscn" id="3_rug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Brazier_01.tscn" id="4_brazier"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Vase_Group_01.tscn" id="5_vases"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "gallery"
+
+[node name="Carpet" parent="." instance=ExtResource("3_rug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, 4)
+
+[node name="StatueNW" parent="." instance=ExtResource("2_statue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 1)
+
+[node name="StatueNE" parent="." instance=ExtResource("2_statue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 1)
+
+[node name="StatueSW" parent="." instance=ExtResource("2_statue")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.2, 0, 6.9)
+
+[node name="StatueSE" parent="." instance=ExtResource("2_statue")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.8, 0, 6.9)
+
+[node name="BrazierWest" parent="." instance=ExtResource("4_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 1)
+
+[node name="BrazierWestLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.1, 1)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.2
+omni_range = 7
+
+[node name="BrazierEast" parent="." instance=ExtResource("4_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 0, 1)
+
+[node name="BrazierEastLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.1, 1)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.2
+omni_range = 7
+
+[node name="Vases" parent="." instance=ExtResource("5_vases")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 10.8, 0, 4)

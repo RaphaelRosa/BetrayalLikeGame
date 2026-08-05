@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cwin4db1u5bx3"]
+
+[ext_resource type="ArrayMesh" uid="uid://4ovilf6iur86" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Beer_Mug_01.res" id="1_aigj2"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_5ha5j"]
+
+[node name="SM_Prop_Mug_Beer_01" type="MeshInstance3D" unique_id=775604294]
+gi_mode = 2
+mesh = ExtResource("1_aigj2")
+surface_material_override/0 = ExtResource("2_5ha5j")
+

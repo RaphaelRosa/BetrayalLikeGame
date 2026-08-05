@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bmf5uvi17q047"]
+
+[ext_resource type="ArrayMesh" uid="uid://35nveyqv2vya" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Notice_Board_01.res" id="1_4rglm"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_hc086"]
+[ext_resource type="ArrayMesh" uid="uid://dorrbsq8i2nvt" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Notice_Board_01_Poster_01.res" id="3_hc086"]
+[ext_resource type="ArrayMesh" uid="uid://85mapssp4j26" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Notice_Board_01_Poster_02.res" id="4_l8bpy"]
+[ext_resource type="ArrayMesh" uid="uid://cie32322dv8o7" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Notice_Board_01_Poster_03.res" id="5_dgu1m"]
+
+[node name="SM_Prop_Notice_Board_01" type="MeshInstance3D" unique_id=671494559]
+gi_mode = 2
+mesh = ExtResource("1_4rglm")
+surface_material_override/0 = ExtResource("2_hc086")
+
+[node name="SM_Prop_Notice_Board_01_Poster_01" type="MeshInstance3D" parent="." unique_id=1639612305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.453316, 1.8542901, 0.039995156)
+gi_mode = 2
+mesh = ExtResource("3_hc086")
+surface_material_override/0 = ExtResource("2_hc086")
+
+[node name="SM_Prop_Notice_Board_01_Poster_02" type="MeshInstance3D" parent="." unique_id=931690059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4998058, 1.7624425, 0.144416)
+gi_mode = 2
+mesh = ExtResource("4_l8bpy")
+surface_material_override/0 = ExtResource("2_hc086")
+
+[node name="SM_Prop_Notice_Board_01_Poster_03" type="MeshInstance3D" parent="." unique_id=535733809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.051082734, 2.004064, 0.092568785)
+gi_mode = 2
+mesh = ExtResource("5_dgu1m")
+surface_material_override/0 = ExtResource("2_hc086")

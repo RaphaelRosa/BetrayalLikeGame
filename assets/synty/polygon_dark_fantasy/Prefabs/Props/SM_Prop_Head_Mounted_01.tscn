@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c5retwd132v73"]
+
+[ext_resource type="ArrayMesh" uid="uid://s6raiscvyxt8" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Prop_Head_Mounted_01.res" id="1_o1bqk"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_m2u45"]
+
+[node name="SM_Prop_Head_Mounted_01" type="MeshInstance3D" unique_id=198269645]
+gi_mode = 2
+mesh = ExtResource("1_o1bqk")
+surface_material_override/0 = ExtResource("2_m2u45")
+

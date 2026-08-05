@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bt1ubbl85ow30"]
+
+[ext_resource type="ArrayMesh" uid="uid://c8c4ee0vqciex" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Bone_Pile_02.res" id="1_alc7g"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_o4kys"]
+
+[node name="SM_Prop_Bone_Pile_02" type="MeshInstance3D" unique_id=271080439]
+gi_mode = 2
+mesh = ExtResource("1_alc7g")
+surface_material_override/0 = ExtResource("2_o4kys")
+

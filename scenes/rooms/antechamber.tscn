@@ -1,0 +1,38 @@
+; Antechamber — a place to wait. A bench under the north wall, a runner, and two
+; candle stands so it reads as somewhere kept rather than somewhere abandoned.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bench_01.tscn" id="2_bench"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Rug_03.tscn" id="3_rug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candle_Stand_01.tscn" id="4_stand"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Vase_02.tscn" id="5_vase"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Pillars/SM_Env_Pillar_Broken_01.tscn" id="6_pillar"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "antechamber"
+
+[node name="Runner" parent="." instance=ExtResource("3_rug")]
+transform = Transform3D(0, 0, -0.75, 0, 0.75, 0, 0.75, 0, 0, 2, 0.01, 4.2)
+
+[node name="Bench" parent="." instance=ExtResource("2_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.95)
+
+[node name="StandWest" parent="." instance=ExtResource("4_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 2.2)
+
+[node name="StandEast" parent="." instance=ExtResource("4_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, 2.2)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.7, 2.2)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.8
+omni_range = 6.5
+
+[node name="Vase" parent="." instance=ExtResource("5_vase")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 3.2, 0, 6.2)
+
+[node name="Pillar" parent="." instance=ExtResource("6_pillar")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.9, 0, 6.6)

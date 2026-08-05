@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2cnwj4w5vgup"]
+
+[ext_resource type="ArrayMesh" uid="uid://53hrvtfikjiy" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_StoneTable_Broken_01.res" id="1_ggyrl"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_tdkar"]
+
+[node name="SM_Prop_StoneTable_Broken_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ggyrl")
+surface_material_override/0 = ExtResource("2_tdkar")
+

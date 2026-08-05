@@ -112,6 +112,49 @@ func door_between(first_id: int, second_id: int) -> DungeonDoor:
 	return null
 
 
+## The rooms to walk through to get from one to another, both ends included, or
+## empty if there is no way. A single room in, a single room out.
+##
+## Breadth-first over the door graph, so the route is the fewest rooms — and it
+## goes through DOORS, never through walls, which is the whole point: a piece that
+## takes the straight line between two tiles walks through whatever is in the way.
+##
+## Rules the sim out of caring about this: a legal move is always to a neighbour
+## and would be a two-room route every time. It exists for the VIEW, which can
+## fall behind — a seat with four actions can be three rooms away by the time its
+## piece has finished walking the first one, and the piece then has to make its
+## own way there rather than cut the corner.
+func route(from_room: int, to_room: int) -> PackedInt32Array:
+	if get_room(from_room) == null or get_room(to_room) == null:
+		return PackedInt32Array()
+	if from_room == to_room:
+		return PackedInt32Array([from_room])
+
+	var came_from: Dictionary[int, int] = {from_room: from_room}
+	var queue: Array[int] = [from_room]
+	var head := 0
+	while head < queue.size():
+		var here := queue[head]
+		head += 1
+		if here == to_room:
+			break
+		for next_id in neighbours(here):
+			if came_from.has(next_id):
+				continue
+			came_from[next_id] = here
+			queue.append(next_id)
+
+	if not came_from.has(to_room):
+		return PackedInt32Array()
+	var backwards := PackedInt32Array([to_room])
+	var walk := to_room
+	while walk != from_room:
+		walk = came_from[walk]
+		backwards.append(walk)
+	backwards.reverse()
+	return backwards
+
+
 ## Every placed room is reachable from the entrance. True by construction — a
 ## room only ever arrives attached to a door — so this is an invariant check,
 ## not a question the game asks at runtime.

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ct6dxbxsnyubc"]
+
+[ext_resource type="ArrayMesh" uid="uid://du7hh20ndb3gt" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Flag_Light_01.res" id="1_4fosx"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ah5n5"]
+
+[node name="SM_Prop_Flag_Light_01" type="MeshInstance3D" unique_id=1204446075]
+gi_mode = 2
+mesh = ExtResource("1_4fosx")
+surface_material_override/0 = ExtResource("2_ah5n5")
+

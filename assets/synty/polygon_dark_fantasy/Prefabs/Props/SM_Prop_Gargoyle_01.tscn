@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dccvw6g6jjxwi"]
+
+[ext_resource type="ArrayMesh" uid="uid://ci4nsceudituj" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Gargoyle_01.res" id="1_1nkn0"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_57i0o"]
+
+[node name="SM_Prop_Gargoyle_01" type="MeshInstance3D" unique_id=352084353]
+gi_mode = 2
+mesh = ExtResource("1_1nkn0")
+surface_material_override/0 = ExtResource("2_57i0o")
+

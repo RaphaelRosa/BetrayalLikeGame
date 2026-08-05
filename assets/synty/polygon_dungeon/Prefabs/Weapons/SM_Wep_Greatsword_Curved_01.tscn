@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://benf640by70eh"]
+
+[ext_resource type="ArrayMesh" uid="uid://q87fuk5mioa8" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Greatsword_Curved_01.res" id="1_dn2um"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_ejdl7"]
+
+[node name="SM_Wep_Greatsword_Curved_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_dn2um")
+surface_material_override/0 = ExtResource("2_ejdl7")
+

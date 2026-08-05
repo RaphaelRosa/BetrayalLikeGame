@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://e7nj0xyrhkf6"]
+
+[ext_resource type="ArrayMesh" uid="uid://clo3yue5hp701" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Mushroom_Wall_03.res" id="1_ni44i"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_7si8y"]
+
+[node name="SM_Env_Mushroom_Wall_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ni44i")
+surface_material_override/0 = ExtResource("2_7si8y")
+

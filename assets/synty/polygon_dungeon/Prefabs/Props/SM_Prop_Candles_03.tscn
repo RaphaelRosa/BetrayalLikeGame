@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://5x5ggdp2gll"]
+
+[ext_resource type="ArrayMesh" uid="uid://igv6wm5ru1gx" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Candles_03.res" id="1_0yagl"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_p8bew"]
+
+[node name="SM_Prop_Candles_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_0yagl")
+surface_material_override/0 = ExtResource("2_p8bew")
+

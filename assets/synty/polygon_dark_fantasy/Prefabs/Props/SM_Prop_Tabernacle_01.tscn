@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cme40qn5j703h"]
+
+[ext_resource type="ArrayMesh" uid="uid://dx6gap34m1yij" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Tabernacle_01.res" id="1_3uj5v"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_v2jfd"]
+[ext_resource type="ArrayMesh" uid="uid://cd5b0t5ftamsf" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Tabernacle_01_Bed_01.res" id="3_v2jfd"]
+[ext_resource type="ArrayMesh" uid="uid://dpuvu4hujikbn" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Tabernacle_01_Lid_01.res" id="4_fob6h"]
+
+[node name="SM_Prop_Tabernacle_01" type="MeshInstance3D" unique_id=1725848592]
+gi_mode = 2
+mesh = ExtResource("1_3uj5v")
+surface_material_override/0 = ExtResource("2_v2jfd")
+
+[node name="SM_Prop_Tabernacle_01_Bed_01" type="MeshInstance3D" parent="." unique_id=1583451508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002586908, 0.8099342, 0)
+gi_mode = 2
+mesh = ExtResource("3_v2jfd")
+surface_material_override/0 = ExtResource("2_v2jfd")
+
+[node name="SM_Prop_Tabernacle_01_Lid_01" type="MeshInstance3D" parent="." unique_id=1741325153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+gi_mode = 2
+mesh = ExtResource("4_fob6h")
+surface_material_override/0 = ExtResource("2_v2jfd")
+

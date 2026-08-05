@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4kpeajsjm7py"]
+
+[ext_resource type="ArrayMesh" uid="uid://7i1glfgkkrfd" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Brick_Rubble_04.res" id="1_s177d"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_txino"]
+
+[node name="SM_Env_Brick_Rubble_04" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_s177d")
+surface_material_override/0 = ExtResource("2_txino")
+

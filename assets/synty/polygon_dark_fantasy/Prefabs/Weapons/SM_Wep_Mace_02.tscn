@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bl8b8hc7uv4lt"]
+
+[ext_resource type="ArrayMesh" uid="uid://1u2ofkb8vlie" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Mace_02.res" id="1_i1yyv"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_g85cc"]
+
+[node name="SM_Wep_Mace_02" type="MeshInstance3D" unique_id=936500615]
+gi_mode = 2
+mesh = ExtResource("1_i1yyv")
+surface_material_override/0 = ExtResource("2_g85cc")
+

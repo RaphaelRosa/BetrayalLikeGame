@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://mn02un7g7kpl"]
+
+[ext_resource type="ArrayMesh" uid="uid://dfjknl3hqbnte" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Door_Large_Frame_02.res" id="1_arda7"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_pkb8b"]
+
+[node name="SM_Env_Door_Large_Frame_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_arda7")
+surface_material_override/0 = ExtResource("2_pkb8b")
+

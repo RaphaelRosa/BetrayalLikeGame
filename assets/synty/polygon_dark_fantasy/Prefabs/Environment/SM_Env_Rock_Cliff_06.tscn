@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://fmp02j3rrhur"]
+
+[ext_resource type="ArrayMesh" uid="uid://boud4ewbjug06" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Rock_Cliff_06.res" id="1_wlva5"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_bl0js"]
+
+[node name="SM_Env_Rock_Cliff_06" type="MeshInstance3D" unique_id=1433364139]
+gi_mode = 2
+mesh = ExtResource("1_wlva5")
+surface_material_override/0 = ExtResource("2_bl0js")
+

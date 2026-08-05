@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://jb71dqa7asbs"]
+
+[ext_resource type="ArrayMesh" uid="uid://ceuu5luqi3rw8" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Tiles_Texture_03.res" id="1_t67sy"]
+[ext_resource type="Material" uid="uid://dmii1ririgxvc" path="res://assets/synty/polygon_dungeon/Materials/Misc/Dungeon_Material_TextureFloor_mat.tres" id="2_rqxnv"]
+
+[node name="SM_Env_Tiles_Texture_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_t67sy")
+surface_material_override/0 = ExtResource("2_rqxnv")
+

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b0udam2ah0r8c"]
+
+[ext_resource type="ArrayMesh" uid="uid://r6387t2ee0cb" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Candelabra_Small_03.res" id="1_4d2xu"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_f8jd6"]
+
+[node name="SM_Prop_Candelabra_Small_03" type="MeshInstance3D" unique_id=1445547813]
+gi_mode = 2
+mesh = ExtResource("1_4d2xu")
+surface_material_override/0 = ExtResource("2_f8jd6")
+

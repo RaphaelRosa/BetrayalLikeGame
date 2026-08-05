@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c5lmwjwexqil6"]
+
+[ext_resource type="ArrayMesh" uid="uid://d1rnpxcjatiky" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Tree_Dead_03.res" id="1_expjd"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_3hiae"]
+
+[node name="SM_Env_Tree_Dead_03" type="MeshInstance3D" unique_id=1058349913]
+gi_mode = 2
+mesh = ExtResource("1_expjd")
+surface_material_override/0 = ExtResource("2_3hiae")
+

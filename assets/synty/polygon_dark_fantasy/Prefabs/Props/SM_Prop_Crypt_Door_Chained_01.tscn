@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://sjfmkn65f1rf"]
+
+[ext_resource type="ArrayMesh" uid="uid://dq1pd3hjt04rb" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Crypt_Door_Chained_01.res" id="1_3nvm0"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_8ey1d"]
+
+[node name="SM_Prop_Crypt_Door_Chained_01" type="MeshInstance3D" unique_id=1387894865]
+gi_mode = 2
+mesh = ExtResource("1_3nvm0")
+surface_material_override/0 = ExtResource("2_8ey1d")
+

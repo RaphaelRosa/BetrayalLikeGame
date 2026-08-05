@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bk825uwdn2or4"]
+
+[ext_resource type="ArrayMesh" uid="uid://bq8vbait6nfts" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Partition_01.res" id="1_ua2sf"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_v3vmp"]
+[ext_resource type="Material" uid="uid://buv3cd3do3fpd" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Divider_Pattern_01_mat.tres" id="3_1iauh"]
+
+[node name="SM_Bld_Partition_01" type="MeshInstance3D" unique_id=1766348261]
+gi_mode = 2
+mesh = ExtResource("1_ua2sf")
+surface_material_override/0 = ExtResource("2_v3vmp")
+surface_material_override/1 = ExtResource("3_1iauh")
+

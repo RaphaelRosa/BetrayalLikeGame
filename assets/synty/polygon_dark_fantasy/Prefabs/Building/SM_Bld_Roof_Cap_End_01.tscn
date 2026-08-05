@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d3fu6cagq27p5"]
+
+[ext_resource type="ArrayMesh" uid="uid://cha23qhdu4flc" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Roof_Cap_End_01.res" id="1_1okl3"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_0yh5g"]
+
+[node name="SM_Bld_Roof_Cap_End_01" type="MeshInstance3D" unique_id=255579775]
+gi_mode = 2
+mesh = ExtResource("1_1okl3")
+surface_material_override/0 = ExtResource("2_0yh5g")
+

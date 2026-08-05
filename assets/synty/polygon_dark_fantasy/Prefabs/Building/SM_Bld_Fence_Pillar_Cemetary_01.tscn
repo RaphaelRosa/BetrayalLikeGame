@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://msc38j75j8gw"]
+
+[ext_resource type="ArrayMesh" uid="uid://dj8j66y1igeo6" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Fence_Pillar_Cemetary_01.res" id="1_c7mfu"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ps1k7"]
+
+[node name="SM_Bld_Fence_Pillar_Cemetary_01" type="MeshInstance3D" unique_id=649840749]
+gi_mode = 2
+mesh = ExtResource("1_c7mfu")
+surface_material_override/0 = ExtResource("2_ps1k7")
+

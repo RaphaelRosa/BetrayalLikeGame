@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://xmovwgyotagk"]
+
+[ext_resource type="ArrayMesh" uid="uid://0xxcht6w2bu0" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Prop_Rug_Stairs_01.res" id="1_2vdbr"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_xc6e7"]
+[node name="SM_Prop_Rug_Stairs_01" type="MeshInstance3D" unique_id=1062390546]
+gi_mode = 2
+mesh = ExtResource("1_2vdbr")
+surface_material_override/0 = ExtResource("2_xc6e7")
+

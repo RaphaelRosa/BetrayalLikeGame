@@ -1,0 +1,53 @@
+; The Sanctum — somebody's reading room. The shelves are scaled down: at their
+; authored 2.9 m they are three times the height of the walls around them, which
+; reads as a mistake rather than as a tall room.
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Shelf_01.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bookshelf_Double_01.tscn" id="3_bookshelf"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Desk_Reading_01.tscn" id="4_desk"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chair_01.tscn" id="5_chair"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Papers_01.tscn" id="6_papers"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Scroll_01.tscn" id="7_scroll"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candelabra_Small_01.tscn" id="8_candles"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "sanctum"
+
+[node name="ShelfEast" parent="." instance=ExtResource("2_shelf")]
+transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, 3.2, 0, 2)
+
+; Turned to run along the west wall. Its footprint starts at its own origin
+; rather than being centred on it, so the placement is offset to match: the
+; length runs +Z from here and the depth runs -X into the wall.
+[node name="Bookshelf" parent="." instance=ExtResource("3_bookshelf")]
+transform = Transform3D(0, 0, -0.55, 0, 0.55, 0, 0.55, 0, 0, 0.8, 0, 6)
+
+[node name="Desk" parent="." instance=ExtResource("4_desk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6.4)
+
+[node name="Chair" parent="." instance=ExtResource("5_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 7.2)
+
+[node name="Papers" parent="." instance=ExtResource("6_papers")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.1, 0.02, 5.6)
+
+[node name="Scroll" parent="." instance=ExtResource("7_scroll")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 2.6, 0.02, 5.4)
+
+[node name="Candles" parent="." instance=ExtResource("8_candles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 2.2)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 2.4)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.8
+omni_range = 7
+
+[node name="DeskLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 6.2)
+light_color = Color(1, 0.84, 0.6, 1)
+light_energy = 1.4
+omni_range = 5

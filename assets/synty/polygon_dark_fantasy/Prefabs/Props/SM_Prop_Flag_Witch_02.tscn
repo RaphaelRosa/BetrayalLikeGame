@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c62nvd0exkksa"]
+
+[ext_resource type="ArrayMesh" uid="uid://bc676fvtpw4r3" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Flag_Witch_02.res" id="1_b32x1"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_h2iyn"]
+
+[node name="SM_Prop_Flag_Witch_02" type="MeshInstance3D" unique_id=34890523]
+gi_mode = 2
+mesh = ExtResource("1_b32x1")
+surface_material_override/0 = ExtResource("2_h2iyn")
+

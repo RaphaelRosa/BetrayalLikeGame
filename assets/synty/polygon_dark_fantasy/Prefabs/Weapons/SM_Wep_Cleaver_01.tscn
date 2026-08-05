@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b81eo2id7nir6"]
+
+[ext_resource type="ArrayMesh" uid="uid://brsavxc50cniv" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Cleaver_01.res" id="1_67gh7"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_1uolc"]
+
+[node name="SM_Wep_Cleaver_01" type="MeshInstance3D" unique_id=1766143991]
+gi_mode = 2
+mesh = ExtResource("1_67gh7")
+surface_material_override/0 = ExtResource("2_1uolc")
+

@@ -1,0 +1,45 @@
+; Refectory — a door on every side, so the long table sits south of centre and
+; the pieces gather round it. The one room where props and pawns are meant to mix.
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Table_01.tscn" id="2_table"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Stool_01.tscn" id="3_stool"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bench_01.tscn" id="4_bench"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Wood_01.tscn" id="6_crate"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Cauldron_01.tscn" id="7_cauldron"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "refectory"
+
+[node name="Table" parent="." instance=ExtResource("2_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6.3)
+
+[node name="StoolWest" parent="." instance=ExtResource("3_stool")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 2.9, 0, 5.3)
+
+[node name="StoolEast" parent="." instance=ExtResource("3_stool")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 5.1, 0, 5.3)
+
+[node name="StoolSouth" parent="." instance=ExtResource("3_stool")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 7.3)
+
+[node name="Bench" parent="." instance=ExtResource("4_bench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 1)
+
+[node name="Barrel" parent="." instance=ExtResource("5_barrel")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1, 0, 1.1)
+
+[node name="Crate" parent="." instance=ExtResource("6_crate")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 2.1, 0, 1)
+
+[node name="Cauldron" parent="." instance=ExtResource("7_cauldron")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 3.2)
+
+[node name="CauldronLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.7, 3.2)
+light_color = Color(1, 0.66, 0.36, 1)
+light_energy = 1.8
+omni_range = 5.5

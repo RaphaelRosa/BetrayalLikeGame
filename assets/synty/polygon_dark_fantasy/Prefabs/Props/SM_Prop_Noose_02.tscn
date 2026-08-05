@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://kvmvhiupqc3h"]
+
+[ext_resource type="ArrayMesh" uid="uid://csnmdngdwdvpq" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Noose_02.res" id="1_73jn0"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_jruh7"]
+
+[node name="SM_Prop_Noose_02" type="MeshInstance3D" unique_id=1066436580]
+gi_mode = 2
+mesh = ExtResource("1_73jn0")
+surface_material_override/0 = ExtResource("2_jruh7")
+

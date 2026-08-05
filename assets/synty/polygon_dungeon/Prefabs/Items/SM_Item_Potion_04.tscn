@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxmn7gamjcr6l"]
+
+[ext_resource type="ArrayMesh" uid="uid://bqe8nqls2136p" path="res://assets/synty/polygon_dungeon/Models/SM_Item_Potion_04.res" id="1_bid3u"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_8s3qb"]
+
+[node name="SM_Item_Potion_04" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_bid3u")
+surface_material_override/0 = ExtResource("2_8s3qb")
+

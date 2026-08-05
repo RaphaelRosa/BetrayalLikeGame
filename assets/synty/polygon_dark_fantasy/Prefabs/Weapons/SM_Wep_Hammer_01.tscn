@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dd07tc1ldv6fk"]
+
+[ext_resource type="ArrayMesh" uid="uid://dobtvpvxgruyt" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Hammer_01.res" id="1_62j4b"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_71nhn"]
+
+[node name="SM_Wep_Hammer_01" type="MeshInstance3D" unique_id=1884723914]
+gi_mode = 2
+mesh = ExtResource("1_62j4b")
+surface_material_override/0 = ExtResource("2_71nhn")
+

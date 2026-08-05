@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://beschixy66ip5"]
+
+[ext_resource type="ArrayMesh" uid="uid://dnd6wqrphv3pp" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Chest_Wood_01.res" id="1_3j0l2"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_5ojy8"]
+[ext_resource type="ArrayMesh" uid="uid://cbdbwtpxhvro1" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Chest_Wood_Lid.res" id="3_5ojy8"]
+
+[node name="SM_Prop_Chest_Wood_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_3j0l2")
+surface_material_override/0 = ExtResource("2_5ojy8")
+
+[node name="SM_Prop_Chest_Wood_Lid" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01178, 0.416334, -0.381688)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Chest_Wood_Lid"]
+gi_mode = 2
+mesh = ExtResource("3_5ojy8")
+surface_material_override/0 = ExtResource("2_5ojy8")
+

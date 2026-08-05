@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://j0unojl6103e"]
+
+[ext_resource type="ArrayMesh" uid="uid://b8no2fhisfmrm" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Crossbow_01_Arrow_01.res" id="1_x0o74"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_chlgf"]
+
+[node name="SM_Wep_Crossbow_01_Arrow_01" type="MeshInstance3D" unique_id=47566360]
+gi_mode = 2
+mesh = ExtResource("1_x0o74")
+surface_material_override/0 = ExtResource("2_chlgf")
+

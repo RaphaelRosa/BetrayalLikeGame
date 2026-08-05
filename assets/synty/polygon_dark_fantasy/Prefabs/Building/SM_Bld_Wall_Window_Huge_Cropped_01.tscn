@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://qqxbqnx1ojat"]
+
+[ext_resource type="ArrayMesh" uid="uid://3sd351pfw2fa" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Wall_Window_Huge_Cropped_01.res" id="1_akj3d"]
+[ext_resource type="Material" uid="uid://y2gba4kps13y" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_02_mat.tres" id="2_1y7y7"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="3_xlwpd"]
+[ext_resource type="ArrayMesh" uid="uid://dxmw66lyimh0w" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Wall_Window_Huge_01_Glass_01.res" id="4_1y7y7"]
+[ext_resource type="Material" uid="uid://bb25luobgc36c" path="res://assets/synty/polygon_dark_fantasy/Materials/WindowGlass/Window_Glass_04_mat.tres" id="5_3ctyu"]
+
+[node name="SM_Bld_Wall_Window_Huge_Cropped_01" type="MeshInstance3D" unique_id=507827951]
+gi_mode = 2
+mesh = ExtResource("1_akj3d")
+surface_material_override/0 = ExtResource("2_1y7y7")
+surface_material_override/1 = ExtResource("2_1y7y7")
+surface_material_override/2 = ExtResource("3_xlwpd")
+
+[node name="SM_Bld_Wall_Window_Huge_01_Glass_01" type="MeshInstance3D" parent="." unique_id=66733551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4999917, 3.005742, 9.536743e-09)
+gi_mode = 2
+mesh = ExtResource("4_1y7y7")
+surface_material_override/0 = ExtResource("5_3ctyu")

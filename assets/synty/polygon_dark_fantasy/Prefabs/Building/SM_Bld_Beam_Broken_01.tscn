@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://eghxdktixh64"]
+
+[ext_resource type="ArrayMesh" uid="uid://diow4ev2ncqko" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Beam_Broken_01.res" id="1_45rwe"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ww6eb"]
+
+[node name="SM_Bld_Beam_Broken_01" type="MeshInstance3D" unique_id=2080593007]
+gi_mode = 2
+mesh = ExtResource("1_45rwe")
+surface_material_override/0 = ExtResource("2_ww6eb")
+

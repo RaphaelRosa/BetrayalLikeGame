@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bebfjy4ybssfe"]
+
+[ext_resource type="ArrayMesh" uid="uid://cvlouaduna7cp" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Sludge_Rotten_01.res" id="1_mcby4"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_mvn83"]
+
+[node name="SM_Prop_Sludge_Rotten_01" type="MeshInstance3D" unique_id=519477808]
+gi_mode = 2
+mesh = ExtResource("1_mcby4")
+surface_material_override/0 = ExtResource("2_mvn83")
+

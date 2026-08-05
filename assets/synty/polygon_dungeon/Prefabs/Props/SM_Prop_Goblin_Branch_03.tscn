@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctqkykuven5ss"]
+
+[ext_resource type="ArrayMesh" uid="uid://b1e8mdweqxby2" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Goblin_Branch_03.res" id="1_1t0fs"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_6t5jv"]
+
+[node name="SM_Prop_Goblin_Branch_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_1t0fs")
+surface_material_override/0 = ExtResource("2_6t5jv")
+

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dq6ruwxgchurm"]
+
+[ext_resource type="ArrayMesh" uid="uid://coqx2wka47q2u" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Chain_Connector_01.res" id="1_gw87m"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_6eos3"]
+
+[node name="SM_Prop_Chain_Connector_01" type="MeshInstance3D" unique_id=1321102749]
+gi_mode = 2
+mesh = ExtResource("1_gw87m")
+surface_material_override/0 = ExtResource("2_6eos3")
+

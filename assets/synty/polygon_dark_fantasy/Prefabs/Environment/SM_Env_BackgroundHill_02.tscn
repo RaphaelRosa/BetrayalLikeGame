@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c2rcbmbu0w6va"]
+
+[ext_resource type="ArrayMesh" uid="uid://d1qmp0o2gtdwy" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_BackgroundHill_02.res" id="1_h8kqg"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ad1xl"]
+
+[node name="SM_Env_BackgroundHill_02" type="MeshInstance3D" unique_id=431687068]
+gi_mode = 2
+mesh = ExtResource("1_h8kqg")
+surface_material_override/0 = ExtResource("2_ad1xl")
+

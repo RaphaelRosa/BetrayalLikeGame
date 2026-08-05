@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpfwudc35to7q"]
+
+[ext_resource type="ArrayMesh" uid="uid://cevxk4facyhxp" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Minetrack_Turn_01.res" id="1_38gtg"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_5nq5d"]
+
+[node name="SM_Env_Minetrack_Turn_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_38gtg")
+surface_material_override/0 = ExtResource("2_5nq5d")
+

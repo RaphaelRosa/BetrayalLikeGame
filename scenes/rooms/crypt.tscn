@@ -1,0 +1,41 @@
+; Crypt — sarcophagi along the west wall and one across the south, bones where
+; somebody did not make it back out.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Coffin_01.tscn" id="2_coffin"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Bones/SM_Env_BonePile_Small_01.tscn" id="3_bones"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Bones/SM_Env_BonePile_Small_02.tscn" id="4_bones2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Skeleton_01.tscn" id="5_skeleton"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candle_Stand_01.tscn" id="6_stand"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "crypt"
+
+[node name="CoffinNorth" parent="." instance=ExtResource("2_coffin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, 1.8)
+
+[node name="CoffinSouth" parent="." instance=ExtResource("2_coffin")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, 5.4)
+
+[node name="CoffinCross" parent="." instance=ExtResource("2_coffin")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.5, 0, 6.9)
+
+[node name="Bones" parent="." instance=ExtResource("3_bones")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 6.6, 0, 1.2)
+
+[node name="BonesTwo" parent="." instance=ExtResource("4_bones2")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 3, 0, 6.75)
+
+[node name="Skeleton" parent="." instance=ExtResource("5_skeleton")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.4, 0, 4.4)
+
+[node name="CandleStand" parent="." instance=ExtResource("6_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 4.3)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 1.7, 4.3)
+light_color = Color(0.68, 0.82, 1, 1)
+light_energy = 1.5
+omni_range = 6

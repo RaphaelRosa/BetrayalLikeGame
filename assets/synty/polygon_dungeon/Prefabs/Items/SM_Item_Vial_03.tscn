@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://300kk4x8g0tn"]
+
+[ext_resource type="ArrayMesh" uid="uid://d037ndvgb6e0u" path="res://assets/synty/polygon_dungeon/Models/SM_Item_Vial_03.res" id="1_cqc13"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_jimww"]
+
+[node name="SM_Item_Vial_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_cqc13")
+surface_material_override/0 = ExtResource("2_jimww")
+

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bo6qx8r6l5yjw"]
+
+[ext_resource type="ArrayMesh" uid="uid://dsvadoro60a8g" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Bread_Rotten_01.res" id="1_shjwf"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_1kk2v"]
+
+[node name="SM_Prop_Bread_Rotten_01" type="MeshInstance3D" unique_id=257175975]
+gi_mode = 2
+mesh = ExtResource("1_shjwf")
+surface_material_override/0 = ExtResource("2_1kk2v")
+

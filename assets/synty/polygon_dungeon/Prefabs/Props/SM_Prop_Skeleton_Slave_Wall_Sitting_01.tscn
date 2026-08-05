@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cg8k10x3nhjrc"]
+
+[ext_resource type="ArrayMesh" uid="uid://dtbluflmly1d0" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Skeleton_Slave_Wall_Sitting_01.res" id="1_4vftw"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_fmtna"]
+
+[node name="SM_Prop_Skeleton_Slave_Wall_Sitting_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_4vftw")
+surface_material_override/0 = ExtResource("2_fmtna")
+

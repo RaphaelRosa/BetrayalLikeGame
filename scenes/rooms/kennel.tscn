@@ -1,0 +1,29 @@
+; The Kennel — a fire pit in the corner, gnawed bones, a broken barrel. One cell
+; with doors north and south, so the lane runs straight between them and
+; everything lives west of it. The bonfire is scaled down: at the pack's own size
+; it is 2.1 m across, and this room only has 2.36 m of floor to give.
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bonfire_01.tscn" id="2_fire"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Bones/SM_Env_BonePile_Small_01.tscn" id="3_bones"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_Broken_01.tscn" id="4_barrel"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "kennel"
+
+[node name="Fire" parent="." instance=ExtResource("2_fire")]
+transform = Transform3D(0.5168, 0, -0.1881, 0, 0.55, 0, 0.1881, 0, 0.5168, 1.15, 0, 1.15)
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.6, 1.15)
+light_color = Color(1, 0.65, 0.34, 1)
+light_energy = 2.6
+omni_range = 6.5
+
+[node name="Bones" parent="." instance=ExtResource("3_bones")]
+transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 3, 0, 2.7)
+
+[node name="Barrel" parent="." instance=ExtResource("4_barrel")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 1.15, 0, 3.1)

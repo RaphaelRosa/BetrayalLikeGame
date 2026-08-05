@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://egjshjhosy23"]
+
+[ext_resource type="ArrayMesh" uid="uid://ca6ybep4m3nwo" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Cliff_Basalt_03.res" id="1_bk5u5"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_cqe1r"]
+
+[node name="SM_Env_Cliff_Basalt_03" type="MeshInstance3D" unique_id=2074768487]
+gi_mode = 2
+mesh = ExtResource("1_bk5u5")
+surface_material_override/0 = ExtResource("2_cqe1r")
+

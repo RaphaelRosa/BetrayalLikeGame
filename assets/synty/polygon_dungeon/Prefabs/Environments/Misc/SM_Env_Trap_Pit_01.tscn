@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cfthxjkr8m2mr"]
+
+[ext_resource type="ArrayMesh" uid="uid://dersngsvbcoyy" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Trap_Pit_01.res" id="1_dc10g"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_t4h1c"]
+[ext_resource type="ArrayMesh" uid="uid://cc5278r487nkn" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Trap_Pit_Door_L.res" id="3_t4h1c"]
+[ext_resource type="ArrayMesh" uid="uid://c5hfp2oxr3u5s" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Trap_Pit_Door_R.res" id="4_e4rvc"]
+
+[node name="SM_Env_Trap_Pit_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_dc10g")
+surface_material_override/0 = ExtResource("2_t4h1c")
+
+[node name="SM_Prop_Trap_Pit_Door_L" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.36978, 0.151305, 0)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Trap_Pit_Door_L"]
+gi_mode = 2
+mesh = ExtResource("3_t4h1c")
+surface_material_override/0 = ExtResource("2_t4h1c")
+
+[node name="SM_Prop_Trap_Pit_Door_R" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36978, 0.151305, 0)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Trap_Pit_Door_R"]
+gi_mode = 2
+mesh = ExtResource("4_e4rvc")
+surface_material_override/0 = ExtResource("2_t4h1c")

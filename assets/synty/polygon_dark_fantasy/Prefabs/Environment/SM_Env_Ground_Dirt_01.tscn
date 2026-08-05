@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://wwjuraf0hxl2"]
+
+[ext_resource type="ArrayMesh" uid="uid://cj8qs8fa7o48c" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Ground_Dirt_01.res" id="1_1653f"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_e4drt"]
+
+[node name="SM_Env_Ground_Dirt_01" type="MeshInstance3D" unique_id=2029626088]
+gi_mode = 2
+mesh = ExtResource("1_1653f")
+surface_material_override/0 = ExtResource("2_e4drt")
+

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bnco5pu1mrar3"]
+
+[ext_resource type="ArrayMesh" uid="uid://erwwmsemiblk" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Pew_Large_01_Damaged_03.res" id="1_sw3ul"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_q24r8"]
+
+[node name="SM_Prop_Pew_Large_01_Damaged_03" type="MeshInstance3D" unique_id=1023180166]
+gi_mode = 2
+mesh = ExtResource("1_sw3ul")
+surface_material_override/0 = ExtResource("2_q24r8")
+

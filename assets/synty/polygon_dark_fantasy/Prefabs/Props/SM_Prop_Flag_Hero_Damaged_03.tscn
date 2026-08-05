@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://banu3ilvx8i8e"]
+
+[ext_resource type="ArrayMesh" uid="uid://qweku6geg5es" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Flag_Hero_Damaged_03.res" id="1_2kho1"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_xftyd"]
+
+[node name="SM_Prop_Flag_Hero_Damaged_03" type="MeshInstance3D" unique_id=843663405]
+gi_mode = 2
+mesh = ExtResource("1_2kho1")
+surface_material_override/0 = ExtResource("2_xftyd")
+

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c02vg81qycej3"]
+
+[ext_resource type="ArrayMesh" uid="uid://br770j2nsqbmt" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Noose_Knot_01.res" id="1_12cp1"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_csnbo"]
+
+[node name="SM_Prop_Noose_Knot_01" type="MeshInstance3D" unique_id=1170234374]
+gi_mode = 2
+mesh = ExtResource("1_12cp1")
+surface_material_override/0 = ExtResource("2_csnbo")
+

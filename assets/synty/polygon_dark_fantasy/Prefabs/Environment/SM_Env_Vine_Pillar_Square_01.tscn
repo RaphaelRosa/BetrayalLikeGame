@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dcok2nyul85ye"]
+
+[ext_resource type="ArrayMesh" uid="uid://dnu76xfdr7h3s" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Vine_Pillar_Square_01.res" id="1_ve0tn"]
+[ext_resource type="Material" uid="uid://dl1tkwwp12d1w" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Vines_01_mat.tres" id="2_n72ft"]
+
+[node name="SM_Env_Vine_Pillar_Square_01" type="MeshInstance3D" unique_id=186962276]
+gi_mode = 2
+mesh = ExtResource("1_ve0tn")
+surface_material_override/0 = ExtResource("2_n72ft")

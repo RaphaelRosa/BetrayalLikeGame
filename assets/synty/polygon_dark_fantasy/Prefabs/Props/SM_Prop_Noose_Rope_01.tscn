@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bukuknqrebq0e"]
+
+[ext_resource type="ArrayMesh" uid="uid://ccs4ukfit7ii" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Noose_Rope_01.res" id="1_6waye"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_gqecf"]
+
+[node name="SM_Prop_Noose_Rope_01" type="MeshInstance3D" unique_id=362253559]
+gi_mode = 2
+mesh = ExtResource("1_6waye")
+surface_material_override/0 = ExtResource("2_gqecf")
+

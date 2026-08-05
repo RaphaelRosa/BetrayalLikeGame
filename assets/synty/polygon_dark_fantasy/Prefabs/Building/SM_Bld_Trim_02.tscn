@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://mtaw4bm3s13s"]
+
+[ext_resource type="ArrayMesh" uid="uid://cu7wqhiari80b" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Trim_02.res" id="1_vnjcq"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_y4ybs"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="3_ymq8t"]
+[node name="SM_Bld_Trim_02" type="MeshInstance3D" unique_id=581962277]
+gi_mode = 2
+mesh = ExtResource("1_vnjcq")
+surface_material_override/0 = ExtResource("2_y4ybs")
+surface_material_override/1 = ExtResource("3_ymq8t")
+

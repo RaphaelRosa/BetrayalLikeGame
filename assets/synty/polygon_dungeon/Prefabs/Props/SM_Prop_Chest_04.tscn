@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://3i2pkt7srxux"]
+
+[ext_resource type="ArrayMesh" uid="uid://gw1xv154ke2w" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Chest_04.res" id="1_x3we2"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_vharb"]
+[ext_resource type="ArrayMesh" uid="uid://dnojxwdclbnp6" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Chest_04_Lid.res" id="3_vharb"]
+
+[node name="SM_Prop_Chest_04" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_x3we2")
+surface_material_override/0 = ExtResource("2_vharb")
+
+[node name="SM_Prop_Chest_04_Lid" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.33261e-10, 0.377927, -0.227922)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Chest_04_Lid"]
+gi_mode = 2
+mesh = ExtResource("3_vharb")
+surface_material_override/0 = ExtResource("2_vharb")
+

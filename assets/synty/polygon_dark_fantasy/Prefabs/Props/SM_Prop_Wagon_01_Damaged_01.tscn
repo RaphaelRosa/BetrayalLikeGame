@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cxwm5ogk0yxs7"]
+
+[ext_resource type="ArrayMesh" uid="uid://tk5mug61nyb5" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Wagon_01_Damaged_01.res" id="1_7eiby"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_hdl0j"]
+
+[node name="SM_Prop_Wagon_01_Damaged_01" type="MeshInstance3D" unique_id=1039398723]
+gi_mode = 2
+mesh = ExtResource("1_7eiby")
+surface_material_override/0 = ExtResource("2_hdl0j")
+

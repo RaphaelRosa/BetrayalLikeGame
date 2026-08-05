@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ca6lrlbjfh5ym"]
+
+[ext_resource type="ArrayMesh" uid="uid://dk82l38vweua2" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Scythe_01.res" id="1_nnhoc"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_aixb5"]
+
+[node name="SM_Wep_Scythe_01" type="MeshInstance3D" unique_id=491420404]
+gi_mode = 2
+mesh = ExtResource("1_nnhoc")
+surface_material_override/0 = ExtResource("2_aixb5")
+

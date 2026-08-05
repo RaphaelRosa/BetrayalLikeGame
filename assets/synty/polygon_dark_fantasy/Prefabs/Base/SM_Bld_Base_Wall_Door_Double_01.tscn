@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bsbe1fvr3ua66"]
+
+[ext_resource type="ArrayMesh" uid="uid://bdwitpkgnh4eu" path="res://assets/synty/polygon_dark_fantasy/Models/Base/extracted/SM_Bld_Base_Wall_Door_Double_01.res" id="1_e1lbq"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="2_qw77e"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="3_rr27c"]
+[node name="SM_Bld_Base_Wall_Door_Double_01" type="MeshInstance3D" unique_id=1012024902]
+gi_mode = 2
+mesh = ExtResource("1_e1lbq")
+surface_material_override/0 = ExtResource("2_qw77e")
+surface_material_override/1 = ExtResource("3_rr27c")
+surface_material_override/2 = ExtResource("2_qw77e")
+

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dsckwbxp53ydt"]
+
+[ext_resource type="ArrayMesh" uid="uid://gsvjeqghnqou" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Cage_Small_01.res" id="1_ks7oj"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_cm7ct"]
+[ext_resource type="ArrayMesh" uid="uid://pdac1ulvndyo" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Cage_Small_01_Gate_01.res" id="3_cm7ct"]
+
+[node name="SM_Prop_Cage_Small_01" type="MeshInstance3D" unique_id=1958515711]
+gi_mode = 2
+mesh = ExtResource("1_ks7oj")
+surface_material_override/0 = ExtResource("2_cm7ct")
+
+[node name="SM_Prop_Cage_Small_01_Gate_01" type="MeshInstance3D" parent="." unique_id=30744979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56022793, 0.64405686, 0.51718086)
+gi_mode = 2
+mesh = ExtResource("3_cm7ct")
+surface_material_override/0 = ExtResource("2_cm7ct")
+

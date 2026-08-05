@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmu7v34v26o40"]
+
+[ext_resource type="ArrayMesh" uid="uid://b8704quy2d2p6" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Skeleton_Slave_Shackles_02.res" id="1_hbony"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_erpwp"]
+
+[node name="SM_Prop_Skeleton_Slave_Shackles_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_hbony")
+surface_material_override/0 = ExtResource("2_erpwp")
+

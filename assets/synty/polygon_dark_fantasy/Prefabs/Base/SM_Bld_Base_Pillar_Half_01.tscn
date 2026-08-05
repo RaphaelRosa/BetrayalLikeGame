@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://kdho6h7vtx65"]
+
+[ext_resource type="ArrayMesh" uid="uid://bpvea2m418tyv" path="res://assets/Synty/PolygonDarkFantasy/Models/Base/extracted/SM_Bld_Base_Pillar_Half_01.res" id="1_5j8j5"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="2_02lvm"]
+
+[node name="SM_Bld_Base_Pillar_Half_01" type="MeshInstance3D" unique_id=543671232]
+gi_mode = 2
+mesh = ExtResource("1_5j8j5")
+surface_material_override/0 = ExtResource("2_02lvm")
+

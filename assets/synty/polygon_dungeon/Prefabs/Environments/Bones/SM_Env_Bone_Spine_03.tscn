@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://m42rb1rx30xl"]
+
+[ext_resource type="ArrayMesh" uid="uid://clywxtlnb3bhk" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Bone_Spine_03.res" id="1_xyspa"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_fhdy8"]
+
+[node name="SM_Env_Bone_Spine_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_xyspa")
+surface_material_override/0 = ExtResource("2_fhdy8")
+

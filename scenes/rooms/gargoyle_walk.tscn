@@ -1,0 +1,46 @@
+; Gargoyle Walk — a corridor watched from both sides. Doors at both ends and one
+; in the middle of the north wall, so the gargoyles sit off-centre of that opening.
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Rug_03.tscn" id="2_rug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Gargoyle_Statue_01.tscn" id="3_statue"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Gargoyle_01.tscn" id="4_gargoyle"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Torch_01.tscn" id="5_torch"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "gargoyle_walk"
+
+[node name="Runner" parent="." instance=ExtResource("2_rug")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6, 0.01, 2)
+
+[node name="StatueWest" parent="." instance=ExtResource("3_statue")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.2, 0, 3)
+
+[node name="StatueEast" parent="." instance=ExtResource("3_statue")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.8, 0, 3)
+
+[node name="GargoyleWest" parent="." instance=ExtResource("4_gargoyle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.6)
+
+[node name="GargoyleEast" parent="." instance=ExtResource("4_gargoyle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0.6)
+
+[node name="TorchWest" parent="." instance=ExtResource("5_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5, 0, 3)
+
+[node name="TorchWestLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.1, 2.8)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 2.2
+omni_range = 7
+
+[node name="TorchEast" parent="." instance=ExtResource("5_torch")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7, 0, 3)
+
+[node name="TorchEastLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.1, 2.8)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 2.2
+omni_range = 7

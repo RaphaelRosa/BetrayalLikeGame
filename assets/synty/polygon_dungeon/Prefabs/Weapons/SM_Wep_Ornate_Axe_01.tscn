@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d2e0m1ivro5a6"]
+
+[ext_resource type="ArrayMesh" uid="uid://8xnr2kdmtssh" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Ornate_Axe_01.res" id="1_6wipd"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_dr5gl"]
+
+[node name="SM_Wep_Ornate_Axe_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_6wipd")
+surface_material_override/0 = ExtResource("2_dr5gl")
+

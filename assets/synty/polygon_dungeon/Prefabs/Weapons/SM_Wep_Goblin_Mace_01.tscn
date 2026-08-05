@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ca8ylkga16mph"]
+
+[ext_resource type="ArrayMesh" uid="uid://tfb7h0k2gqbu" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Goblin_Mace_01.res" id="1_60yvj"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_dpiab"]
+
+[node name="SM_Wep_Goblin_Mace_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_60yvj")
+surface_material_override/0 = ExtResource("2_dpiab")
+

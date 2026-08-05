@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c8hveynox03wc"]
+
+[ext_resource type="ArrayMesh" uid="uid://cy3eg4lhpd5fn" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Prop_Organ_01.res" id="1_qrmim"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_k6wv0"]
+[node name="SM_Prop_Organ_01" type="MeshInstance3D" unique_id=1122369207]
+gi_mode = 2
+mesh = ExtResource("1_qrmim")
+surface_material_override/0 = ExtResource("2_k6wv0")
+

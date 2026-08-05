@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ddktiqn763br0"]
+
+[ext_resource type="ArrayMesh" uid="uid://xp6vin7dsxiv" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Boarded_Wood_04.res" id="1_c2m6y"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_vyc3d"]
+
+[node name="SM_Prop_Boarded_Wood_04" type="MeshInstance3D" unique_id=1092907873]
+gi_mode = 2
+mesh = ExtResource("1_c2m6y")
+surface_material_override/0 = ExtResource("2_vyc3d")
+

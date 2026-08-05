@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dm74lw6ed1udl"]
+
+[ext_resource type="ArrayMesh" uid="uid://3wohsx5703kf" path="res://assets/synty/polygon_dungeon/Models/SM_Env_GroundMound_Corner_01.res" id="1_3ap00"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_q87ir"]
+
+[node name="SM_Env_GroundMound_Corner_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_3ap00")
+surface_material_override/0 = ExtResource("2_q87ir")
+

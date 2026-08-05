@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dq2y1k8tsdmwu"]
+
+[ext_resource type="ArrayMesh" uid="uid://dij65yfqmgi0i" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Railing_Pillar_02.res" id="1_uhixi"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_33inx"]
+
+[node name="SM_Env_Railing_Pillar_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_uhixi")
+surface_material_override/0 = ExtResource("2_33inx")
+

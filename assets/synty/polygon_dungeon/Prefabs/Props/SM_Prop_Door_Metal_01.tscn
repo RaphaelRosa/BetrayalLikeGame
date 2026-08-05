@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ch7oewpk2vafi"]
+
+[ext_resource type="ArrayMesh" uid="uid://bvurt631ka5ce" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Door_Metal_01.res" id="1_swlv1"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_tke28"]
+
+[node name="SM_Prop_Door_Metal_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_swlv1")
+surface_material_override/0 = ExtResource("2_tke28")
+

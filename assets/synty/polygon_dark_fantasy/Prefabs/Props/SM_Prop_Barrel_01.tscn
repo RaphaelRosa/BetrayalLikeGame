@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b8ij0836bqeal"]
+
+[ext_resource type="ArrayMesh" uid="uid://3ruony31myhe" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Barrel_01.res" id="1_0gjli"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ukudl"]
+
+[node name="SM_Prop_Barrel_01" type="MeshInstance3D" unique_id=2007953075]
+gi_mode = 2
+mesh = ExtResource("1_0gjli")
+surface_material_override/0 = ExtResource("2_ukudl")
+

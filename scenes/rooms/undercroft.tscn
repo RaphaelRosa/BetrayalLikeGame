@@ -1,0 +1,54 @@
+; The Undercroft — storage. Crates stacked into the north-west corner, barrels
+; mid-room, two square columns holding up whatever is above.
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Wood_01.tscn" id="2_crate"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Wood_02.tscn" id="3_crate2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="4_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_Broken_01.tscn" id="5_broken"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Pillars/SM_Env_Pillar_Square_01.tscn" id="6_pillar"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Misc/SM_Env_Stone_Lantern_01.tscn" id="7_lantern"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "undercroft"
+
+[node name="CrateA" parent="." instance=ExtResource("2_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="CrateB" parent="." instance=ExtResource("3_crate2")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 2.15, 0, 1)
+
+[node name="CrateC" parent="." instance=ExtResource("3_crate2")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1, 0, 2.15)
+
+[node name="CrateTop" parent="." instance=ExtResource("2_crate")]
+transform = Transform3D(0.6598, 0, -0.2401, 0, 0.7, 0, 0.2401, 0, 0.6598, 1.55, 1.1, 1.55)
+
+[node name="BarrelA" parent="." instance=ExtResource("4_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 1)
+
+[node name="BarrelB" parent="." instance=ExtResource("4_barrel")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 4.9, 0, 1.05)
+
+[node name="BarrelC" parent="." instance=ExtResource("4_barrel")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 4.45, 0, 1.9)
+
+[node name="BrokenBarrel" parent="." instance=ExtResource("5_broken")]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 10.9, 0, 1.1)
+
+[node name="PillarWest" parent="." instance=ExtResource("6_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6.9)
+
+[node name="PillarEast" parent="." instance=ExtResource("6_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 6.9)
+
+[node name="Lantern" parent="." instance=ExtResource("7_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 6.9)
+
+[node name="LanternLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.7, 6.9)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.8
+omni_range = 7

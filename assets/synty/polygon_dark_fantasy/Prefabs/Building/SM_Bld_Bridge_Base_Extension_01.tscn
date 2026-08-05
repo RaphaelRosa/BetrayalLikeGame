@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bic6bk87a7i7c"]
+
+[ext_resource type="ArrayMesh" uid="uid://bukvlsw56l66k" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Bridge_Base_Extension_01.res" id="1_c5raq"]
+[ext_resource type="Material" uid="uid://bu2x5orxdspn8" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Stone_02_mat.tres" id="2_m1k8c"]
+
+[node name="SM_Bld_Bridge_Base_Extension_01" type="MeshInstance3D" unique_id=1535238124]
+gi_mode = 2
+mesh = ExtResource("1_c5raq")
+surface_material_override/0 = ExtResource("2_m1k8c")
+

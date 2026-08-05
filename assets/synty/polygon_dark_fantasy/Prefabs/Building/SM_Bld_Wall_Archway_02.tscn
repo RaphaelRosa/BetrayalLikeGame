@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ctlk1n5cbbvmf"]
+
+[ext_resource type="ArrayMesh" uid="uid://bvfwtgf7l2xid" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Wall_Archway_02.res" id="1_dx12j"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ybpyi"]
+[node name="SM_Bld_Wall_Archway_02" type="MeshInstance3D" unique_id=97104407]
+gi_mode = 2
+mesh = ExtResource("1_dx12j")
+surface_material_override/0 = ExtResource("2_ybpyi")
+

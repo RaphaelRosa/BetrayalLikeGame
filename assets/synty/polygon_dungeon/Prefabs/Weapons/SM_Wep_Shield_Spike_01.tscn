@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://2yu4n81col1u"]
+
+[ext_resource type="ArrayMesh" uid="uid://b6tv48usj5smt" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Shield_Spike_01.res" id="1_56qbl"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_cgg5q"]
+
+[node name="SM_Wep_Shield_Spike_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_56qbl")
+surface_material_override/0 = ExtResource("2_cgg5q")
+

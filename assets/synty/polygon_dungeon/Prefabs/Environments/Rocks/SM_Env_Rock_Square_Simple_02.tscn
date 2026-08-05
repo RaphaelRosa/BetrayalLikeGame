@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dt5iyko07poih"]
+
+[ext_resource type="ArrayMesh" uid="uid://bypjlt0g2imau" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Rock_Square_Simple_02.res" id="1_eipy1"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_5o0gd"]
+
+[node name="SM_Env_Rock_Square_Simple_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_eipy1")
+surface_material_override/0 = ExtResource("2_5o0gd")
+

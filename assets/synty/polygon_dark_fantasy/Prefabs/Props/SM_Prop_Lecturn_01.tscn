@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://iac6iay0dhj2"]
+
+[ext_resource type="ArrayMesh" uid="uid://p813gne0ekfy" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Lecturn_01.res" id="1_u2a77"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_pgjyh"]
+[ext_resource type="ArrayMesh" uid="uid://dgatcr4psgesn" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/Prop_Lecturn_01_Fabric_01.res" id="3_pgjyh"]
+
+[node name="SM_Prop_Lecturn_01" type="MeshInstance3D" unique_id=1306535883]
+gi_mode = 2
+mesh = ExtResource("1_u2a77")
+surface_material_override/0 = ExtResource("2_pgjyh")
+
+[node name="Prop_Lecturn_01_Fabric_01" type="MeshInstance3D" parent="." unique_id=1078296020]
+gi_mode = 2
+mesh = ExtResource("3_pgjyh")
+surface_material_override/0 = ExtResource("2_pgjyh")

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://vir2dnd14nkp"]
+
+[ext_resource type="ArrayMesh" uid="uid://ddex3y2sjsrbw" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Keg_01.res" id="1_q3au4"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_51u7v"]
+
+[node name="SM_Prop_Keg_01" type="MeshInstance3D" unique_id=1636369822]
+gi_mode = 2
+mesh = ExtResource("1_q3au4")
+surface_material_override/0 = ExtResource("2_51u7v")
+

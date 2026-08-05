@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cktdx0d6200kf"]
+
+[ext_resource type="ArrayMesh" uid="uid://b3kaqf2yp8vo2" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Boarded_Wood_02.res" id="1_kctri"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_08fly"]
+
+[node name="SM_Prop_Boarded_Wood_02" type="MeshInstance3D" unique_id=1307513966]
+gi_mode = 2
+mesh = ExtResource("1_kctri")
+surface_material_override/0 = ExtResource("2_08fly")
+

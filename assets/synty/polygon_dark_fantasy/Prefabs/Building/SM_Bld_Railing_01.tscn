@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bxlo7cp1aw4gp"]
+
+[ext_resource type="ArrayMesh" uid="uid://dxcawn620jrqe" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Railing_01.res" id="1_uscj1"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_tglxn"]
+
+[node name="SM_Bld_Railing_01" type="MeshInstance3D" unique_id=2107844095]
+gi_mode = 2
+mesh = ExtResource("1_uscj1")
+surface_material_override/0 = ExtResource("2_tglxn")
+

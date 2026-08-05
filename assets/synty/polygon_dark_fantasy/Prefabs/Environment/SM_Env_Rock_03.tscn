@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cwk5wr5dbt5ck"]
+
+[ext_resource type="ArrayMesh" uid="uid://clkdlb4ux8jr6" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Rock_03.res" id="1_etnp8"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_p8bt6"]
+
+[node name="SM_Env_Rock_03" type="MeshInstance3D" unique_id=2059852012]
+gi_mode = 2
+mesh = ExtResource("1_etnp8")
+surface_material_override/0 = ExtResource("2_p8bt6")
+

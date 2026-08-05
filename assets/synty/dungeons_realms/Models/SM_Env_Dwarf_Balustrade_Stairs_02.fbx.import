@@ -1,0 +1,313 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://cna6qmshw5mqb"
+path="res://.godot/imported/SM_Env_Dwarf_Balustrade_Stairs_02.fbx-ea4cc0e54510afeeea014c9a1ab1307f.scn"
+
+[deps]
+
+source_file="res://assets/synty/dungeons_realms/Models/SM_Env_Dwarf_Balustrade_Stairs_02.fbx"
+dest_files=["res://.godot/imported/SM_Env_Dwarf_Balustrade_Stairs_02.fbx-ea4cc0e54510afeeea014c9a1ab1307f.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=false
+meshes/create_shadow_meshes=false
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=false
+animation/fps=30
+animation/trimming=true
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Alt1": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.001": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.002": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.003": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.004": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.005": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.006": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.007": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.008": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.009": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.010": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.011": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.012": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.013": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.014": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.015": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.016": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.017": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.018": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.019": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.020": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.021": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.022": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.023": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.024": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.025": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.026": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.027": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.028": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.029": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.030": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.031": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.032": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.033": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.034": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.035": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.036": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.037": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.038": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.039": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.040": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.041": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.042": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.043": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.044": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.045": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.046": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.047": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.048": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.049": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.050": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.051": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.052": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.053": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.054": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.055": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.056": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.057": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.058": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.059": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt1.060": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt2": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Alt3": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"Material": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"default": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+},
+"lambert1": {
+"use_external/enabled": true,
+"use_external/path": "res://assets/synty/dungeons_realms/Materials/dungeons_realms_01_a.tres"
+}
+}
+}
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=0
+fbx/naming_version=2

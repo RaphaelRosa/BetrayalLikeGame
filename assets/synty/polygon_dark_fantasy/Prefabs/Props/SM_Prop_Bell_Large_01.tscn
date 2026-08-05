@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://blsxpwlmvntt1"]
+
+[ext_resource type="ArrayMesh" uid="uid://bf5v5fqpjb63w" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Bell_Large_01.res" id="1_qjax7"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_vvk4n"]
+[ext_resource type="ArrayMesh" uid="uid://dnx2ck76mebvy" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Bell_Large_01_Clapper_01.res" id="3_vvk4n"]
+
+[node name="SM_Prop_Bell_Large_01" type="MeshInstance3D" unique_id=2017597056]
+gi_mode = 2
+mesh = ExtResource("1_qjax7")
+surface_material_override/0 = ExtResource("2_vvk4n")
+
+[node name="SM_Prop_Bell_Large_01_Clapper_01" type="MeshInstance3D" parent="." unique_id=1991122437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.59023255, 0)
+gi_mode = 2
+mesh = ExtResource("3_vvk4n")
+surface_material_override/0 = ExtResource("2_vvk4n")

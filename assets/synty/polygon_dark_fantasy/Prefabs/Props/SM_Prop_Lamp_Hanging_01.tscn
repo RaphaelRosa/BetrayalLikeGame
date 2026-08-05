@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://nrl44mw1j8rn"]
+
+[ext_resource type="ArrayMesh" uid="uid://bqoiotrnjp0qt" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Lamp_Hanging_01.res" id="1_q3muh"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_wf5k4"]
+
+[node name="SM_Prop_Lamp_Hanging_01" type="MeshInstance3D" unique_id=275532775]
+gi_mode = 2
+mesh = ExtResource("1_q3muh")
+surface_material_override/0 = ExtResource("2_wf5k4")
+

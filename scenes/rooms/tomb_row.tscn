@@ -1,0 +1,52 @@
+; Row of Tombs — headstones along the unbroken north wall, a tomb at each end of
+; the room. The whole north side is wall, which is what makes the row possible.
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_Stone_01.tscn" id="2_stone1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_Stone_02.tscn" id="3_stone2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_Stone_03.tscn" id="4_stone3"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_01.tscn" id="5_tomb1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_02.tscn" id="6_tomb2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bone_Pile_01.tscn" id="7_bones"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candelabra_02.tscn" id="8_candelabra"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "tomb_row"
+
+[node name="StoneA" parent="." instance=ExtResource("3_stone2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1)
+
+[node name="StoneB" parent="." instance=ExtResource("2_stone1")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, 3.5, 0.04, 1)
+
+[node name="StoneC" parent="." instance=ExtResource("4_stone3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 1)
+
+[node name="StoneD" parent="." instance=ExtResource("2_stone1")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 8.4, 0.04, 1)
+
+[node name="StoneE" parent="." instance=ExtResource("3_stone2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 0, 1)
+
+[node name="TombWest" parent="." instance=ExtResource("5_tomb1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.01, 5.6)
+
+[node name="TombEast" parent="." instance=ExtResource("6_tomb2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, 5.6)
+
+[node name="Bones" parent="." instance=ExtResource("7_bones")]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 4, 0.12, 6.6)
+
+[node name="BonesTwo" parent="." instance=ExtResource("7_bones")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 8.2, 0.12, 6.8)
+
+[node name="Candelabra" parent="." instance=ExtResource("8_candelabra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 0, 1)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 1.9, 1.2)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 2.2
+omni_range = 9

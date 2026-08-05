@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://l5jinmj5n6f8"]
+
+[ext_resource type="ArrayMesh" uid="uid://dqh4vvvn05p5h" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Fence_Cemetary_02.res" id="1_nj4r5"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ofc80"]
+
+[node name="SM_Bld_Fence_Cemetary_02" type="MeshInstance3D" unique_id=1295387770]
+gi_mode = 2
+mesh = ExtResource("1_nj4r5")
+surface_material_override/0 = ExtResource("2_ofc80")
+

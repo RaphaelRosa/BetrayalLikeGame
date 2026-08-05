@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b3w4j33syaap5"]
+
+[ext_resource type="ArrayMesh" uid="uid://c3f13h0bsyam3" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Skull_Pile_03.res" id="1_rdkpu"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_hs3dh"]
+
+[node name="SM_Prop_Skull_Pile_03" type="MeshInstance3D" unique_id=527976091]
+gi_mode = 2
+mesh = ExtResource("1_rdkpu")
+surface_material_override/0 = ExtResource("2_hs3dh")
+

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bhl2xolesuckf"]
+
+[ext_resource type="ArrayMesh" uid="uid://bobmw8m4ewbyu" path="res://assets/Synty/PolygonDarkFantasy/Models/Base/extracted/SM_Bld_Base_Roof_Cap_Angle_01.res" id="1_arbcx"]
+[ext_resource type="Material" uid="uid://bu2x5orxdspn8" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Stone_02_mat.tres" id="2_ot04x"]
+
+[node name="SM_Bld_Base_Roof_Cap_Angle_01" type="MeshInstance3D" unique_id=1244612151]
+gi_mode = 2
+mesh = ExtResource("1_arbcx")
+surface_material_override/0 = ExtResource("2_ot04x")
+

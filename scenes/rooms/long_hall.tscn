@@ -1,0 +1,49 @@
+; Long Hall — a colonnade. Doors at both ends and one on the south side, so the
+; north wall is the only unbroken run and everything heavy goes against it — which
+; the barrel and the crate did not, and a barrel facing a brazier across a 4 m hall
+; closed it. The south half of the tile is the lane and stays empty. See `--nav`.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Rug_01.tscn" id="2_rug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Brazier_01.tscn" id="3_brazier"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Pillars/SM_Env_Pillar_Square_01.tscn" id="4_pillar"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Wood_01.tscn" id="6_crate"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "long_hall"
+
+[node name="Runner" parent="." instance=ExtResource("2_rug")]
+transform = Transform3D(0.82, 0, 0, 0, 0.82, 0, 0, 0, 0.82, 6, 0.01, 2)
+
+[node name="BrazierWest" parent="." instance=ExtResource("3_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1.05)
+
+[node name="BrazierWestLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.1, 1.05)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.4
+omni_range = 7.0
+
+[node name="BrazierEast" parent="." instance=ExtResource("3_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 1.05)
+
+[node name="BrazierEastLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.1, 1.05)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.4
+omni_range = 7.0
+
+[node name="PillarWest" parent="." instance=ExtResource("4_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 1)
+
+[node name="PillarEast" parent="." instance=ExtResource("4_pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, 1)
+
+[node name="Barrel" parent="." instance=ExtResource("5_barrel")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 3.3, 0, 1)
+
+[node name="Crate" parent="." instance=ExtResource("6_crate")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 8.8, 0, 0.95)

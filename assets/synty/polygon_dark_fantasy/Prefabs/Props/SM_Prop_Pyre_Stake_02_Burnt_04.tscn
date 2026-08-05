@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bqejxfpo3coo4"]
+
+[ext_resource type="ArrayMesh" uid="uid://dumgmfm05kfj" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Pyre_Stake_02_Burnt_04.res" id="1_cqrm1"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_efpw6"]
+
+[node name="SM_Prop_Pyre_Stake_02_Burnt_04" type="MeshInstance3D" unique_id=134566649]
+gi_mode = 2
+mesh = ExtResource("1_cqrm1")
+surface_material_override/0 = ExtResource("2_efpw6")
+

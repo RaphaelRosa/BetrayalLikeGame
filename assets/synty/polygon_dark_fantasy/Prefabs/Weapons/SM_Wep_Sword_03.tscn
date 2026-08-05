@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cu7px2jfy4ai0"]
+
+[ext_resource type="ArrayMesh" uid="uid://bvureqmvnrdmi" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Sword_03.res" id="1_st8kx"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_3qp6y"]
+
+[node name="SM_Wep_Sword_03" type="MeshInstance3D" unique_id=1994637]
+gi_mode = 2
+mesh = ExtResource("1_st8kx")
+surface_material_override/0 = ExtResource("2_3qp6y")
+

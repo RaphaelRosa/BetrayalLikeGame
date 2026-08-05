@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://menylk3rceqb"]
+
+[ext_resource type="ArrayMesh" uid="uid://b3m30fl4xmk8u" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Vase_Broken_01.res" id="1_w7a1v"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_063jg"]
+
+[node name="SM_Prop_Vase_Broken_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_w7a1v")
+surface_material_override/0 = ExtResource("2_063jg")
+

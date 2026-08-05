@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://kqcs1xcumyk5"]
+
+[ext_resource type="ArrayMesh" uid="uid://45xoon3iuvbv" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Trap_Wallslab_01.res" id="1_ici7d"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_6okl3"]
+
+[node name="SM_Env_Trap_Wallslab_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ici7d")
+surface_material_override/0 = ExtResource("2_6okl3")
+

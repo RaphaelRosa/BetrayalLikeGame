@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://chfgpgcydvqwr"]
+
+[ext_resource type="ArrayMesh" uid="uid://clk014o5arcj1" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Rock_Rectangle_07.res" id="1_crm1e"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_66v3x"]
+
+[node name="SM_Env_Rock_Rectangle_07" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_crm1e")
+surface_material_override/0 = ExtResource("2_66v3x")
+

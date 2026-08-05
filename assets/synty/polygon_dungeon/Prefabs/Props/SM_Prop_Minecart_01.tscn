@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://btlok2tpksol4"]
+
+[ext_resource type="ArrayMesh" uid="uid://dwieljxvu5tdx" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Minecart_01.res" id="1_mab2p"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_0s2wu"]
+[ext_resource type="ArrayMesh" uid="uid://d3jw8h1c8kh51" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Minecart_Wheel_01.res" id="3_0s2wu"]
+[ext_resource type="ArrayMesh" uid="uid://b8hj6rpsrupb8" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Minecart_Wheel_02.res" id="4_826wu"]
+
+[node name="SM_Prop_Minecart_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_mab2p")
+surface_material_override/0 = ExtResource("2_0s2wu")
+
+[node name="SM_Prop_Minecart_Wheel_01" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.211259, -0.33372)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Minecart_Wheel_01"]
+gi_mode = 2
+mesh = ExtResource("3_0s2wu")
+surface_material_override/0 = ExtResource("2_0s2wu")
+
+[node name="SM_Prop_Minecart_Wheel_02" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.211259, 0.339743)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Minecart_Wheel_02"]
+gi_mode = 2
+mesh = ExtResource("4_826wu")
+surface_material_override/0 = ExtResource("2_0s2wu")

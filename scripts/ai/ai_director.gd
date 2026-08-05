@@ -54,7 +54,9 @@ func request_turn(slot_id: int, context: Dictionary) -> void:
 	var my_token := _token
 	var action := agent.decide_turn(context)
 
-	await get_tree().create_timer(agent.think_time()).timeout
+	await get_tree().create_timer(agent.think_time(action)).timeout
+	# Deliberately re-checked after the wait, not before: cancel() bumps the token
+	# the moment a turn moves on.
 	# The turn may have been cancelled, or a human may have dropped into this
 	# seat, while we were "thinking".
 	if not is_inside_tree() or my_token != _token:

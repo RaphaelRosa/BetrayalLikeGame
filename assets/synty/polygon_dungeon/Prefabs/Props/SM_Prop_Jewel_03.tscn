@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxefc4sng1o8"]
+
+[ext_resource type="ArrayMesh" uid="uid://b28h6k24hxkpg" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Jewel_03.res" id="1_48c0j"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_6v0v5"]
+
+[node name="SM_Prop_Jewel_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_48c0j")
+surface_material_override/0 = ExtResource("2_6v0v5")
+

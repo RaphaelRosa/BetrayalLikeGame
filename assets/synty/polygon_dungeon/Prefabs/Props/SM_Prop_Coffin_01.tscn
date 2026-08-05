@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxgv8hy52bew7"]
+
+[ext_resource type="ArrayMesh" uid="uid://bwtd6e0vxxyax" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Coffin_01.res" id="1_hyvus"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_v5u5p"]
+[ext_resource type="ArrayMesh" uid="uid://d0i58louhwdhh" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Coffin_Lid_01.res" id="3_v5u5p"]
+
+[node name="SM_Prop_Coffin_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_hyvus")
+surface_material_override/0 = ExtResource("2_v5u5p")
+
+[node name="SM_Prop_Coffin_Lid_01" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51446, 0.491475, -0.52963)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Coffin_Lid_01"]
+gi_mode = 2
+mesh = ExtResource("3_v5u5p")
+surface_material_override/0 = ExtResource("2_v5u5p")

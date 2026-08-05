@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyy51fjyk4hgc"]
+
+[ext_resource type="ArrayMesh" uid="uid://c25r2viq247p3" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Stalagmite_02.res" id="1_teaqe"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_11fxo"]
+
+[node name="SM_Env_Stalagmite_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_teaqe")
+surface_material_override/0 = ExtResource("2_11fxo")
+

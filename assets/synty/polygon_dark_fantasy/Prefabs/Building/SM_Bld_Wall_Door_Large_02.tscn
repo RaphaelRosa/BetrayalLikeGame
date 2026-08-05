@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d18y36x26kc34"]
+
+[ext_resource type="ArrayMesh" uid="uid://c1qv6680ijx4v" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Wall_Door_Large_02.res" id="1_1dt0o"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="2_2sd1b"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="3_rh7eg"]
+[ext_resource type="ArrayMesh" uid="uid://cxyf6ikloxkyl" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Wall_Door_Large_02_Glass_01.res" id="4_2sd1b"]
+[ext_resource type="ArrayMesh" uid="uid://d4nafc6x4s6e3" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Wall_Door_Large_02_Door_01.res" id="6_rh7eg"]
+[ext_resource type="Material" uid="uid://cygy0qtqfg334" path="res://assets/synty/polygon_dark_fantasy/Materials/WindowGlass/Window_Glass_01_mat.tres" id="7_jmd2r"]
+[ext_resource type="ArrayMesh" uid="uid://cas7re0ekkc36" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Wall_Door_Large_02_Door_02.res" id="7_r1j8m"]
+[node name="SM_Bld_Wall_Door_Large_02" type="MeshInstance3D" unique_id=1632858256]
+gi_mode = 2
+mesh = ExtResource("1_1dt0o")
+surface_material_override/0 = ExtResource("2_2sd1b")
+surface_material_override/1 = ExtResource("2_2sd1b")
+surface_material_override/2 = ExtResource("3_rh7eg")
+
+[node name="SM_Bld_Wall_Door_Large_02_Glass_01" type="MeshInstance3D" parent="." unique_id=1819921767]
+gi_mode = 2
+mesh = ExtResource("4_2sd1b")
+surface_material_override/0 = ExtResource("7_jmd2r")
+
+[node name="SM_Bld_Wall_Door_Large_02_Door_01" type="MeshInstance3D" parent="." unique_id=576007555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3480692, 2.30015, 1.9073486e-05)
+gi_mode = 2
+mesh = ExtResource("6_rh7eg")
+surface_material_override/0 = ExtResource("3_rh7eg")
+
+[node name="SM_Bld_Wall_Door_Large_02_Door_02" type="MeshInstance3D" parent="." unique_id=1455359309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.149705, 2.30015, 1.9073486e-05)
+gi_mode = 2
+mesh = ExtResource("7_r1j8m")
+surface_material_override/0 = ExtResource("3_rh7eg")
+

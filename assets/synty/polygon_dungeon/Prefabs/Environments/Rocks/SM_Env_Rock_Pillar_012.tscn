@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://djfobpanfc3xd"]
+
+[ext_resource type="ArrayMesh" uid="uid://ob7m0ce2e23a" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Rock_Pillar_012.res" id="1_kkd3x"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_cunho"]
+
+[node name="SM_Env_Rock_Pillar_012" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_kkd3x")
+surface_material_override/0 = ExtResource("2_cunho")
+

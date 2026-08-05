@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxc0nc524dxq1"]
+
+[ext_resource type="ArrayMesh" uid="uid://dsbwukces76s3" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Tree_Dandelion_01.res" id="1_5d7km"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_vb0qs"]
+
+[node name="SM_Env_Tree_Dandelion_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_5d7km")
+surface_material_override/0 = ExtResource("2_vb0qs")
+

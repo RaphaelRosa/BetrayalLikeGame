@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://eonrntrfwtep"]
+
+[ext_resource type="ArrayMesh" uid="uid://d16fwdm7slbqp" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Wall_Alcove_01.res" id="1_myhfl"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_qwvcp"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="3_fotgn"]
+[node name="SM_Bld_Wall_Alcove_01" type="MeshInstance3D" unique_id=1287086156]
+gi_mode = 2
+mesh = ExtResource("1_myhfl")
+surface_material_override/0 = ExtResource("2_qwvcp")
+surface_material_override/1 = ExtResource("3_fotgn")
+surface_material_override/2 = ExtResource("3_fotgn")
+

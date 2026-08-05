@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bf8amavewejgu"]
+
+[ext_resource type="ArrayMesh" uid="uid://dqm2j3lc654d1" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Basement_Support_Beam_Bolt_01.res" id="1_k3hql"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_hbcee"]
+
+[node name="SM_Env_Basement_Support_Beam_Bolt_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_k3hql")
+surface_material_override/0 = ExtResource("2_hbcee")
+

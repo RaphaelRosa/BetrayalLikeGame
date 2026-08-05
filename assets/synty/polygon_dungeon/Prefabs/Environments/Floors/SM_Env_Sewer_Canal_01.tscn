@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://vrdyef2olxur"]
+
+[ext_resource type="ArrayMesh" uid="uid://h4b52fe4ttik" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Sewer_Canal_01.res" id="1_aujg8"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_drtqr"]
+
+[node name="SM_Env_Sewer_Canal_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_aujg8")
+surface_material_override/0 = ExtResource("2_drtqr")
+

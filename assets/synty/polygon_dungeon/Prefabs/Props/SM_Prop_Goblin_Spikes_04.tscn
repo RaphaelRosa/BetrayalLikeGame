@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdtalltqxns0t"]
+
+[ext_resource type="ArrayMesh" uid="uid://2nphhaqwuumg" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Goblin_Spikes_04.res" id="1_q8knh"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_7yxcr"]
+
+[node name="SM_Prop_Goblin_Spikes_04" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_q8knh")
+surface_material_override/0 = ExtResource("2_7yxcr")
+

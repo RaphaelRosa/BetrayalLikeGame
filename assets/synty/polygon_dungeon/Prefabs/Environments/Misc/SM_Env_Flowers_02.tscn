@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cd8uesrk833by"]
+
+[ext_resource type="ArrayMesh" uid="uid://bjf7sd8sxaq3j" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Flowers_02.res" id="1_410qv"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_0ore1"]
+
+[node name="SM_Env_Flowers_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_410qv")
+surface_material_override/0 = ExtResource("2_0ore1")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://byn4ftsro7u4l"]
+
+[ext_resource type="ArrayMesh" uid="uid://cy0t56j1pitew" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Skeleton_Cage_01.res" id="1_l8xny"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_lmbjk"]
+
+[node name="SM_Prop_Tech_Chamber_Skeleton_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_l8xny")
+surface_material_override/0 = ExtResource("2_lmbjk")
+

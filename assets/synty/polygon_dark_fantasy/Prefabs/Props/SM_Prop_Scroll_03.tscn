@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cjuahn23b8fvl"]
+
+[ext_resource type="ArrayMesh" uid="uid://b7t456cnetwjp" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Scroll_03.res" id="1_dkaxv"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_m4qse"]
+
+[node name="SM_Prop_Scroll_03" type="MeshInstance3D" unique_id=2039764734]
+gi_mode = 2
+mesh = ExtResource("1_dkaxv")
+surface_material_override/0 = ExtResource("2_m4qse")
+

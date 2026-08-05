@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://7cn4cbt8vb1i"]
+
+[ext_resource type="ArrayMesh" uid="uid://h2nyyv08gqjw" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Stone_Vessel_01.res" id="1_sulti"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_i4qp1"]
+
+[node name="SM_Env_Stone_Vessel_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_sulti")
+surface_material_override/0 = ExtResource("2_i4qp1")
+

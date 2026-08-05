@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c1ebmfrae01sj"]
+
+[ext_resource type="ArrayMesh" uid="uid://cpk1ng72v25f1" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Tomb_02.res" id="1_apf33"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_vnf01"]
+[ext_resource type="ArrayMesh" uid="uid://c0px6c8ugakql" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Tomb_02_Lid_01.res" id="3_vnf01"]
+
+[node name="SM_Prop_Tomb_02" type="MeshInstance3D" unique_id=1517403325]
+gi_mode = 2
+mesh = ExtResource("1_apf33")
+surface_material_override/0 = ExtResource("2_vnf01")
+
+[node name="SM_Prop_Tomb_02_Lid_01" type="MeshInstance3D" parent="." unique_id=2012662998]
+gi_mode = 2
+mesh = ExtResource("3_vnf01")
+surface_material_override/0 = ExtResource("2_vnf01")
+

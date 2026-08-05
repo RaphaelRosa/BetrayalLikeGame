@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://yfvuabnhtdi7"]
+
+[ext_resource type="ArrayMesh" uid="uid://d5uj35pocckw" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Sack_05.res" id="1_dylgo"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_3aycw"]
+
+[node name="SM_Prop_Sack_05" type="MeshInstance3D" unique_id=1211341220]
+gi_mode = 2
+mesh = ExtResource("1_dylgo")
+surface_material_override/0 = ExtResource("2_3aycw")
+

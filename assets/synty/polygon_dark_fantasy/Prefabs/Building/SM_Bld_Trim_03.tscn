@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dk1qqlon05e4b"]
+
+[ext_resource type="ArrayMesh" uid="uid://j1c6faigwsme" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Trim_03.res" id="1_nstch"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_gevir"]
+
+[node name="SM_Bld_Trim_03" type="MeshInstance3D" unique_id=1654575720]
+gi_mode = 2
+mesh = ExtResource("1_nstch")
+surface_material_override/0 = ExtResource("2_gevir")
+

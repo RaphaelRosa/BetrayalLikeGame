@@ -1,0 +1,40 @@
+; Armoury — racks on the two long walls, crates stacked in the east corner.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_WeaponRack_01.tscn" id="2_rack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Metal_01.tscn" id="3_metal"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Wood_01.tscn" id="4_wood"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candle_Stand_01.tscn" id="6_stand"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "armoury"
+
+[node name="RackNorth" parent="." instance=ExtResource("2_rack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 0.85)
+
+[node name="RackSouth" parent="." instance=ExtResource("2_rack")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.2, 0, 3.1)
+
+[node name="CrateMetal" parent="." instance=ExtResource("3_metal")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 6.9, 0, 3)
+
+[node name="CrateWood" parent="." instance=ExtResource("4_wood")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 5.75, 0, 3.05)
+
+[node name="CrateTop" parent="." instance=ExtResource("4_wood")]
+transform = Transform3D(0.4699, 0, 0.171, 0, 0.5, 0, -0.171, 0, 0.4699, 7.3, 0, 3.2)
+
+[node name="Barrel" parent="." instance=ExtResource("5_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 3.05)
+
+[node name="CandleStand" parent="." instance=ExtResource("6_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0.9)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.7, 0.9)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 1.6
+omni_range = 5.5

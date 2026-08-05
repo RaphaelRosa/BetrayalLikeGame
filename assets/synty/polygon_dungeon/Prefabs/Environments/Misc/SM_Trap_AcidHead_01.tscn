@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cpfby54lb34t4"]
+
+[ext_resource type="ArrayMesh" uid="uid://dyleg4lrbh0ks" path="res://assets/synty/polygon_dungeon/Models/SM_Trap_AcidHead_01.res" id="1_4ocjj"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_f08sh"]
+
+[node name="SM_Trap_AcidHead_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_4ocjj")
+surface_material_override/0 = ExtResource("2_f08sh")
+

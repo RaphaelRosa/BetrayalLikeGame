@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bsjj2w0megfx1"]
+
+[ext_resource type="ArrayMesh" uid="uid://upcfyc885q6k" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Door_01.res" id="1_3a3rk"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_p8ai4"]
+
+[node name="SM_Bld_Door_01" type="MeshInstance3D" unique_id=1043297510]
+gi_mode = 2
+mesh = ExtResource("1_3a3rk")
+surface_material_override/0 = ExtResource("2_p8ai4")
+

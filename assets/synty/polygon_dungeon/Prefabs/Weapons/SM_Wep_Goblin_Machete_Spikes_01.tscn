@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b40c327v1cw2f"]
+
+[ext_resource type="ArrayMesh" uid="uid://bokcpaj52lmgw" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Goblin_Machete_Spikes_01.res" id="1_c0a7e"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_nc4if"]
+
+[node name="SM_Wep_Goblin_Machete_Spikes_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_c0a7e")
+surface_material_override/0 = ExtResource("2_nc4if")
+

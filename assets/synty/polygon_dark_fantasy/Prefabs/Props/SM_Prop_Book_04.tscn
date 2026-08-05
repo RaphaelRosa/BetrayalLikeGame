@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bbn2foe2kpfu6"]
+
+[ext_resource type="ArrayMesh" uid="uid://c1swvsb4vl211" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Book_04.res" id="1_5t1mh"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_nfrst"]
+
+[node name="SM_Prop_Book_04" type="MeshInstance3D" unique_id=498367991]
+gi_mode = 2
+mesh = ExtResource("1_5t1mh")
+surface_material_override/0 = ExtResource("2_nfrst")
+

@@ -33,6 +33,24 @@ var wall_features: Array[Dictionary] = []
 
 var kind: StringName = &"chamber"
 
+## What is printed in the corner of the tile, from [RoomSymbol]: the card the
+## first explorer into this room has to draw. [constant RoomSymbol.NONE] for a
+## room where nothing happens, which is what makes the others mean something.
+##
+## Content, exactly like the footprint — it is fixed for the whole life of a
+## match and never crosses the wire. What the symbol makes you DRAW is a
+## server-only deck's business; see [code]docs/events.md[/code].
+var symbol: StringName = RoomSymbol.NONE
+
+## Optional scene dressing this room: props, lights, particles, anything.
+## Instantiated by [RoomView] and nothing else — the simulation never reads it,
+## and a room without one is drawn as the plain shell.
+##
+## Deliberately a path and not a [PackedScene]: an exported scene would be a hard
+## dependency, so loading the catalog would drag every mesh and material into the
+## headless harness. A string stays inert until [RoomView] asks for it.
+var art_path: String = ""
+
 
 static func from_dict(data: Dictionary) -> RoomDef:
 	var def := RoomDef.new()
@@ -40,6 +58,8 @@ static func from_dict(data: Dictionary) -> RoomDef:
 	def.display_name = String(data.get("name", ""))
 	def.size = data.get("size", Vector2i.ONE)
 	def.kind = data.get("kind", &"chamber")
+	def.symbol = data.get("symbol", RoomSymbol.NONE)
+	def.art_path = String(data.get("art", ""))
 	for socket: Vector3i in data.get("doors", []):
 		def.doors.append(socket)
 	for feature: Dictionary in data.get("wall_features", []):
@@ -86,6 +106,14 @@ func validation_errors() -> Array[String]:
 	var errors: Array[String] = []
 	if size.x < 1 or size.y < 1:
 		errors.append("%s: footprint %s is empty" % [id, size])
+	# A typo here is a room that draws nothing forever, which is indistinguishable
+	# from a room deliberately authored quiet.
+	if not RoomSymbol.is_known(symbol):
+		errors.append("%s: unknown symbol %s" % [id, symbol])
+	# Checked, never loaded — a typo here would otherwise only surface as a
+	# missing room the first time that room happens to be drafted.
+	if not art_path.is_empty() and not ResourceLoader.exists(art_path):
+		errors.append("%s: art scene %s does not exist" % [id, art_path])
 	var seen := {}
 	for entry: Array in _edges():
 		var cell: Vector2i = entry[0]
@@ -116,4 +144,5 @@ func _edges() -> Array[Array]:
 
 
 func describe() -> String:
-	return "%s (%dx%d, %d doors)" % [id, size.x, size.y, doors.size()]
+	return "%s (%dx%d, %d doors%s)" % [id, size.x, size.y, doors.size(),
+		", %s" % symbol if symbol != RoomSymbol.NONE else ""]

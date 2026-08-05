@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_game"]
 [ext_resource type="Script" path="res://scripts/match/match_controller.gd" id="2_match"]
 [ext_resource type="Script" path="res://scripts/ai/ai_director.gd" id="3_ai"]
 [ext_resource type="Script" path="res://scripts/board/board_view.gd" id="4_board"]
+[ext_resource type="Script" path="res://scripts/ui/framed_panel.gd" id="5_panel"]
 
 [sub_resource type="Environment" id="Environment_board"]
 background_mode = 1
@@ -41,6 +42,14 @@ projection = 1
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
+; mouse_filter = 2 (IGNORE) on every container, panel and label below. The HUD
+; covers the whole window and the board underneath has to stay clickable — a
+; full-screen Control at the default STOP swallows every board click. Only the
+; buttons take the mouse, and that is the rule, not a tuning choice.
+;
+; The card stage and the character sheet are added HERE in code, by game_hud.gd,
+; because both are built out of nodes whose shape depends on their contents. See
+; CardView and CharacterSheet.
 [node name="Root" type="Control" parent="HUD"]
 layout_mode = 3
 anchors_preset = 15
@@ -48,6 +57,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Margin" type="MarginContainer" parent="HUD/Root"]
 layout_mode = 1
@@ -56,82 +66,396 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 24
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 24
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+mouse_filter = 2
 
+; The whole HUD is one column: what is going on at the top, the board in the
+; middle with nothing over it, and everything you can DO along the bottom where a
+; hand rests. The middle row expands, which is what pushes the two apart.
 [node name="VBox" type="VBoxContainer" parent="HUD/Root/Margin"]
 layout_mode = 2
 theme_override_constants/separation = 10
+mouse_filter = 2
 
 [node name="HeaderRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
+mouse_filter = 2
 
-[node name="RoundLabel" type="Label" parent="HUD/Root/Margin/VBox/HeaderRow"]
+[node name="StatusPanel" type="PanelContainer" parent="HUD/Root/Margin/VBox/HeaderRow"]
+script = ExtResource("5_panel")
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="StatusMargin" type="MarginContainer" parent="HUD/Root/Margin/VBox/HeaderRow/StatusPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 10
+mouse_filter = 2
+
+[node name="StatusBox" type="VBoxContainer" parent="HUD/Root/Margin/VBox/HeaderRow/StatusPanel/StatusMargin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+mouse_filter = 2
+
+[node name="RoundLabel" type="Label" parent="HUD/Root/Margin/VBox/HeaderRow/StatusPanel/StatusMargin/StatusBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
 text = "Round – / –"
 
-[node name="TurnLabel" type="Label" parent="HUD/Root/Margin/VBox/HeaderRow"]
+; Whose turn it is, and the only label in the game that pulses — see
+; UiMotion.breathe, which marks exactly one thing and marks it only while it is
+; the local seat's turn.
+[node name="TurnLabel" type="Label" parent="HUD/Root/Margin/VBox/HeaderRow/StatusPanel/StatusMargin/StatusBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 22
 text = "Waiting for players…"
 
-[node name="Log" type="RichTextLabel" parent="HUD/Root/Margin/VBox"]
+[node name="HeaderSpring" type="Control" parent="HUD/Root/Margin/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+; The local seat's four numbers and the dread, on screen the whole time.
+; Deliberately NOT inside PawnRow with the satchel: that hides itself off-turn
+; because its buttons would be a lie, and a trait has no buttons. What a character
+; is worth is the thing a player most wants to watch while somebody else moves.
+;
+; The chips inside are built in code — one per Traits.ALL, so a fifth trait needs
+; no scene edit. See game_hud.gd.
+[node name="TraitPanel" type="PanelContainer" parent="HUD/Root/Margin/VBox/HeaderRow"]
+script = ExtResource("5_panel")
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="TraitMargin" type="MarginContainer" parent="HUD/Root/Margin/VBox/HeaderRow/TraitPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+mouse_filter = 2
+
+[node name="TraitRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox/HeaderRow/TraitPanel/TraitMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+mouse_filter = 2
+
+[node name="MiddleRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox"]
+layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
+
+; Hidden by default, and deliberately quiet when it is not: the board is the thing
+; worth looking at, and the log covered a third of it. It is a record of what has
+; already happened — everything needing a decision is in the rows below.
+[node name="Log" type="RichTextLabel" parent="HUD/Root/Margin/VBox/MiddleRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.78, 0.79, 0.84, 0.62)
+theme_override_font_sizes/normal_font_size = 13
 scroll_following = true
 
-[node name="DraftRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox"]
+; A drafted room has to be placed before anything else can happen, so while one is
+; pending the turn menu goes away rather than sitting there dead. The badge on the
+; left is what is printed in the room's corner — you are about to walk into it, and
+; knowing that is the difference between a placement and a decision.
+[node name="DraftPanel" type="PanelContainer" parent="HUD/Root/Margin/VBox"]
+script = ExtResource("5_panel")
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 12
+mouse_filter = 2
 
-[node name="DraftLabel" type="Label" parent="HUD/Root/Margin/VBox/DraftRow"]
+[node name="DraftMargin" type="MarginContainer" parent="HUD/Root/Margin/VBox/DraftPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+mouse_filter = 2
+
+[node name="DraftRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox/DraftPanel/DraftMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="DraftBadge" type="TextureRect" parent="HUD/Root/Margin/VBox/DraftPanel/DraftMargin/DraftRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="DraftLabel" type="Label" parent="HUD/Root/Margin/VBox/DraftPanel/DraftMargin/DraftRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
 theme_override_font_sizes/font_size = 18
 text = "Drafted —"
 
-[node name="RotateButton" type="Button" parent="HUD/Root/Margin/VBox/DraftRow"]
+[node name="RotateButton" type="Button" parent="HUD/Root/Margin/VBox/DraftPanel/DraftMargin/DraftRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Rotate"
 
-[node name="PlaceButton" type="Button" parent="HUD/Root/Margin/VBox/DraftRow"]
+[node name="PlaceButton" type="Button" parent="HUD/Root/Margin/VBox/DraftPanel/DraftMargin/DraftRow"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Place"
 
-[node name="RedraftButton" type="Button" parent="HUD/Root/Margin/VBox/DraftRow"]
+[node name="PawnPanel" type="PanelContainer" parent="HUD/Root/Margin/VBox"]
+script = ExtResource("5_panel")
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PawnMargin" type="MarginContainer" parent="HUD/Root/Margin/VBox/PawnPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+mouse_filter = 2
+
+[node name="PawnRow" type="VBoxContainer" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Re-draft"
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="MovesRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow"]
+layout_mode = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="MovesLabel" type="Label" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/MovesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
+text = "—"
+
+; One pip per action left, filled or spent. A budget you can count without reading
+; is a budget you check before every click instead of after — see game_hud.gd.
+[node name="ActionPips" type="HBoxContainer" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/MovesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+mouse_filter = 2
+
+[node name="SatchelRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="SatchelIcon" type="TextureRect" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/SatchelRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 22)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="SatchelLabel" type="Label" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/SatchelRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 13
+text = "Satchel"
+
+[node name="ItemButton0" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/SatchelRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+toggle_mode = true
+text = "—"
+
+[node name="ItemButton1" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/SatchelRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+toggle_mode = true
+text = "—"
+
+[node name="ItemButton2" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/SatchelRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(190, 42)
+layout_mode = 2
+toggle_mode = true
+text = "—"
+
+[node name="FloorRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="FloorLabel" type="Label" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/FloorRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 13
+text = "On the floor"
+
+[node name="FloorButton0" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/FloorRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="FloorButton1" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/FloorRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="FloorButton2" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/FloorRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="FloorButton3" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/FloorRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "—"
+
+[node name="FloorMoreLabel" type="Label" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/FloorRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+text = ""
+
+[node name="ItemRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="ItemLabel" type="Label" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ItemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 16
+text = "—"
+
+[node name="UseButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ItemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Use"
+
+[node name="GiveButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ItemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Give"
+
+[node name="DropButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ItemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Drop Here"
+
+[node name="CloseItemButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ItemRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close"
+
+; The menu and the prompt are the same row in two states, never both at once: once
+; a verb is chosen the only things left to do are pick a target or back out of it.
+[node name="ActionRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+mouse_filter = 2
+
+[node name="MoveButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "Move"
+
+[node name="OpenDoorButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "Open Door"
+
+; Hidden for the whole first half of a match. There is nothing to swing at until
+; the curse roll comes up short, and a verb that is never legal is worse than no
+; verb at all — see GameHud._render_pawn.
+[node name="AttackButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ActionRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "Attack"
+
+[node name="EndTurnButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+text = "End Turn"
+
+[node name="PromptLabel" type="Label" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ActionRow"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
+text = "—"
+
+[node name="CancelButton" type="Button" parent="HUD/Root/Margin/VBox/PawnPanel/PawnMargin/PawnRow/ActionRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(120, 48)
+layout_mode = 2
+text = "Cancel"
 
 [node name="ButtonRow" type="HBoxContainer" parent="HUD/Root/Margin/VBox"]
 layout_mode = 2
 theme_override_constants/separation = 12
+mouse_filter = 2
 
-[node name="ExploreButton" type="Button" parent="HUD/Root/Margin/VBox/ButtonRow"]
+[node name="SheetButton" type="Button" parent="HUD/Root/Margin/VBox/ButtonRow"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-disabled = true
-text = "Open a Door"
+size_flags_horizontal = 10
+toggle_mode = true
+text = "Character"
 
-[node name="EndTurnButton" type="Button" parent="HUD/Root/Margin/VBox/ButtonRow"]
+[node name="LogButton" type="Button" parent="HUD/Root/Margin/VBox/ButtonRow"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 3
-disabled = true
-text = "End Turn"
+toggle_mode = true
+text = "Log"
 
 [node name="LeaveButton" type="Button" parent="HUD/Root/Margin/VBox/ButtonRow"]
 unique_name_in_owner = true

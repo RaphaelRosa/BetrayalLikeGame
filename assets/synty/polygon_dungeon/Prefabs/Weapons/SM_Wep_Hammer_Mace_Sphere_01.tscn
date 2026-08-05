@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3t3na5lwa06x"]
+
+[ext_resource type="ArrayMesh" uid="uid://13tuq65on01k" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Hammer_Mace_Sphere_01.res" id="1_18p36"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_q121b"]
+
+[node name="SM_Wep_Hammer_Mace_Sphere_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_18p36")
+surface_material_override/0 = ExtResource("2_q121b")
+

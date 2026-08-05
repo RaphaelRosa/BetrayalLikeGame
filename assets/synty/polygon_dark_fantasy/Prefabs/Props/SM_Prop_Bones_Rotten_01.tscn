@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://nr1rhu0wc5k"]
+
+[ext_resource type="ArrayMesh" uid="uid://bd0grpk4c3hwf" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Bones_Rotten_01.res" id="1_eecnq"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_n3k1x"]
+
+[node name="SM_Prop_Bones_Rotten_01" type="MeshInstance3D" unique_id=1717761898]
+gi_mode = 2
+mesh = ExtResource("1_eecnq")
+surface_material_override/0 = ExtResource("2_n3k1x")
+

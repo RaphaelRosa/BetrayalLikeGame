@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://1543iudt0gjb"]
+
+[ext_resource type="ArrayMesh" uid="uid://cqx3krq1wps6a" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Alcove_01.res" id="1_iuiw8"]
+[ext_resource type="Material" uid="uid://dy24h357ehpml" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_02_mat.tres" id="2_0p7ek"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="3_hulmr"]
+[ext_resource type="Material" uid="uid://bsnb4hmv2eed0" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Roof_01_mat.tres" id="4_lapwe"]
+[ext_resource type="Material" uid="uid://bqdatr25h660d" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Wood_Floor_Boards_02_mat.tres" id="5_pwckj"]
+[ext_resource type="ArrayMesh" uid="uid://dkfjm0orn4dn2" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Alcove_01_Glass_01.res" id="6_0p7ek"]
+[ext_resource type="Material" uid="uid://cygy0qtqfg334" path="res://assets/synty/polygon_dark_fantasy/Materials/WindowGlass/Window_Glass_01_mat.tres" id="7_tptf5"]
+[node name="SM_Bld_Alcove_01" type="MeshInstance3D" unique_id=45964925]
+gi_mode = 2
+mesh = ExtResource("1_iuiw8")
+surface_material_override/0 = ExtResource("2_0p7ek")
+surface_material_override/1 = ExtResource("3_hulmr")
+surface_material_override/2 = ExtResource("4_lapwe")
+surface_material_override/3 = ExtResource("5_pwckj")
+
+[node name="SM_Bld_Alcove_01_Glass_01" type="MeshInstance3D" parent="." unique_id=563340401]
+gi_mode = 2
+mesh = ExtResource("6_0p7ek")
+surface_material_override/0 = ExtResource("7_tptf5")
+

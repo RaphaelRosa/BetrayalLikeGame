@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b47jnutnxtc3i"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgcuu7k7fju73" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Bowl_01.res" id="1_4vmqv"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_cg1rh"]
+
+[node name="SM_Prop_Bowl_01" type="MeshInstance3D" unique_id=1351371600]
+gi_mode = 2
+mesh = ExtResource("1_4vmqv")
+surface_material_override/0 = ExtResource("2_cg1rh")
+

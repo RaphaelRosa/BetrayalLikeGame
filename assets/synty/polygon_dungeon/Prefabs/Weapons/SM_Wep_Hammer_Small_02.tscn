@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://m0rso037dcw2"]
+
+[ext_resource type="ArrayMesh" uid="uid://cxss5mr4ftpjj" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Hammer_Small_02.res" id="1_wy8na"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_3s3ev"]
+
+[node name="SM_Wep_Hammer_Small_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_wy8na")
+surface_material_override/0 = ExtResource("2_3s3ev")
+

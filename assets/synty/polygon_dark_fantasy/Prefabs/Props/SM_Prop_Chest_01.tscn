@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dji6qjigjesig"]
+
+[ext_resource type="ArrayMesh" uid="uid://bv2x0gsipq0a4" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Chest_01.res" id="1_sl8kp"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_j8d5f"]
+[ext_resource type="ArrayMesh" uid="uid://c4ljtyxbnm2lo" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Chest_01_Lid_01.res" id="3_j8d5f"]
+[ext_resource type="ArrayMesh" uid="uid://7h3ye5xodpjk" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Chest_01_Latch_01.res" id="4_eb55x"]
+
+[node name="SM_Prop_Chest_01" type="MeshInstance3D" unique_id=955000053]
+gi_mode = 2
+mesh = ExtResource("1_sl8kp")
+surface_material_override/0 = ExtResource("2_j8d5f")
+
+[node name="SM_Prop_Chest_01_Lid_01" type="MeshInstance3D" parent="." unique_id=1222206697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012046814, 0.33719337, -0.205216)
+gi_mode = 2
+mesh = ExtResource("3_j8d5f")
+surface_material_override/0 = ExtResource("2_j8d5f")
+
+[node name="SM_Prop_Chest_01_Latch_01" type="MeshInstance3D" parent="SM_Prop_Chest_01_Lid_01" unique_id=862629617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00048493134, 0.018224508, 0.39808425)
+gi_mode = 2
+mesh = ExtResource("4_eb55x")
+surface_material_override/0 = ExtResource("2_j8d5f")

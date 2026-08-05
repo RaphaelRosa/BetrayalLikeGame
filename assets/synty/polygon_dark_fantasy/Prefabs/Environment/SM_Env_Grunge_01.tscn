@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dhi7pyuna8m7e"]
+
+[ext_resource type="ArrayMesh" uid="uid://ctxnh7wboh4g8" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Grunge_01.res" id="1_2ilxc"]
+[ext_resource type="Material" uid="uid://cd6sltcs0ufl4" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Grunge_01_mat.tres" id="2_uyty1"]
+
+[node name="SM_Env_Grunge_01" type="MeshInstance3D" unique_id=843130483]
+cast_shadow = 0
+gi_mode = 2
+mesh = ExtResource("1_2ilxc")
+surface_material_override/0 = ExtResource("2_uyty1")

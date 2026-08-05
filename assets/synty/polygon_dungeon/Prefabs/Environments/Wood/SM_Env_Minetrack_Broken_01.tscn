@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d35q05v81n7dm"]
+
+[ext_resource type="ArrayMesh" uid="uid://ba2ijcvqe3ani" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Minetrack_Broken_01.res" id="1_n7w3i"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_a2xyn"]
+
+[node name="SM_Env_Minetrack_Broken_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_n7w3i")
+surface_material_override/0 = ExtResource("2_a2xyn")
+

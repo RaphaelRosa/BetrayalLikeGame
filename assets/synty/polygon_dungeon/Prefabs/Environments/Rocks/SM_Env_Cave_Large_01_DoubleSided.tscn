@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dkk6y8s17whr3"]
+
+[ext_resource type="ArrayMesh" uid="uid://c2vydy4icbovu" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Cave_Large_01_DoubleSided.res" id="1_w6i64"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_oeare"]
+
+[node name="SM_Env_Cave_Large_01_DoubleSided" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_w6i64")
+surface_material_override/0 = ExtResource("2_oeare")
+

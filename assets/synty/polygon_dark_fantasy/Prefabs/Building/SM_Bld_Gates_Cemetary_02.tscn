@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bqnf0hpmnsarq"]
+
+[ext_resource type="ArrayMesh" uid="uid://cghwumfet5vgx" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Gates_Cemetary_02.res" id="1_68klx"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_eoul0"]
+[ext_resource type="ArrayMesh" uid="uid://cj4ijbgqeelbu" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Gates_Cemetary_02_Door_01.res" id="3_eoul0"]
+[ext_resource type="ArrayMesh" uid="uid://daoiqgw1imp5s" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Gates_Cemetary_02_Door_02.res" id="4_b0l3k"]
+
+[node name="SM_Bld_Gates_Cemetary_02" type="MeshInstance3D" unique_id=42304820]
+gi_mode = 2
+mesh = ExtResource("1_68klx")
+surface_material_override/0 = ExtResource("2_eoul0")
+
+[node name="SM_Bld_Gates_Cemetary_02_Door_01" type="MeshInstance3D" parent="." unique_id=966137869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29300016, 1.302, 0)
+gi_mode = 2
+mesh = ExtResource("3_eoul0")
+surface_material_override/0 = ExtResource("2_eoul0")
+
+[node name="SM_Bld_Gates_Cemetary_02_Door_02" type="MeshInstance3D" parent="." unique_id=1764905617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.42, 1.302, 0)
+gi_mode = 2
+mesh = ExtResource("4_b0l3k")
+surface_material_override/0 = ExtResource("2_eoul0")
+

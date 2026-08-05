@@ -32,34 +32,34 @@ an entire bug class (partial updates arriving out of order).
 
 ```mermaid
 flowchart TB
-    subgraph HOST["Host process — authority"]
-        direction TB
-        HS["Session (autoload)<br/>seats · phase · seed"]
-        HM["MatchController<br/>turn loop"]
-        HD["AIDirector → AIAgent × N<br/>SERVER ONLY"]
-        HU["UI: Lobby / HUD"]
-        HD -->|"action"| HM
-        HM <--> HS
-        HU -->|"intent"| HS
-    end
+	subgraph HOST["Host process — authority"]
+		direction TB
+		HS["Session (autoload)<br/>seats · phase · seed"]
+		HM["MatchController<br/>turn loop"]
+		HD["AIDirector → AIAgent × N<br/>SERVER ONLY"]
+		HU["UI: Lobby / HUD"]
+		HD -->|"action"| HM
+		HM <--> HS
+		HU -->|"intent"| HS
+	end
 
-    subgraph C1["Client process"]
-        CS1["Session (mirror)"]
-        CM1["MatchController"]
-        CU1["UI: Lobby / HUD"]
-        CU1 -->|"intent"| CS1
-        CM1 <--> CS1
-    end
+	subgraph C1["Client process"]
+		CS1["Session (mirror)"]
+		CM1["MatchController"]
+		CU1["UI: Lobby / HUD"]
+		CU1 -->|"intent"| CS1
+		CM1 <--> CS1
+	end
 
-    subgraph C2["Client process"]
-        CS2["Session (mirror)"]
-        CM2["MatchController"]
-    end
+	subgraph C2["Client process"]
+		CS2["Session (mirror)"]
+		CM2["MatchController"]
+	end
 
-    HS -. "_clt_* facts (authority)" .-> CS1
-    HS -. "_clt_* facts (authority)" .-> CS2
-    CS1 -. "_srv_* intents (any_peer)" .-> HS
-    CS2 -. "_srv_* intents (any_peer)" .-> HS
+	HS -. "_clt_* facts (authority)" .-> CS1
+	HS -. "_clt_* facts (authority)" .-> CS2
+	CS1 -. "_srv_* intents (any_peer)" .-> HS
+	CS2 -. "_srv_* intents (any_peer)" .-> HS
 ```
 
 Clients hold a **read-only mirror**. They never write session state; they ask.
@@ -139,13 +139,13 @@ the same screen.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> MENU
-    MENU --> LOBBY: host / join / solo
-    LOBBY --> IN_GAME: host starts (all humans ready)
-    IN_GAME --> POST_GAME: final round resolved
-    POST_GAME --> LOBBY: server, after ~5s
-    LOBBY --> MENU: leave / host quit
-    IN_GAME --> MENU: leave / host quit
+	[*] --> MENU
+	MENU --> LOBBY: host / join / solo
+	LOBBY --> IN_GAME: host starts (all humans ready)
+	IN_GAME --> POST_GAME: final round resolved
+	POST_GAME --> LOBBY: server, after ~5s
+	LOBBY --> MENU: leave / host quit
+	IN_GAME --> MENU: leave / host quit
 ```
 
 | Phase | Scene |
@@ -195,7 +195,7 @@ func request_set_ready(ready: bool) -> void:
 | `_clt_sync_state` | `Session` | **full snapshot**: phase, seed, seat count, all seats |
 | `_clt_all_in_scene` | `Session` | — (barrier released) |
 | `_clt_rejected` | `Session` | reason string |
-| `_srv_submit_action` | `MatchController` | action dictionary |
+| `_srv_submit_action` | `MatchController` | action dictionary — the ONE untrusted entry, however many verbs the UI grows |
 | `_clt_begin_turn` | `MatchController` | turn index, round |
 | `_clt_resolve_turn` | `MatchController` | seat, points, flavour |
 | `_clt_match_over` | `MatchController` | standings |
@@ -221,14 +221,14 @@ sequenceDiagram
     C->>S: _srv_hello(name)
 
     alt a free (AI) seat exists
-        S->>S: seat peer, inherit the seat's character
-        S-->>C: _clt_sync_state(snapshot)
-        Note over C: phase flips to LOBBY → Flow loads the lobby scene
-    else every seat holds a human
-        S-->>C: _clt_rejected("Match is full (3/3 players).")
-        Note over C: client closes its own socket, returns to MENU
-        S->>S: kick() after a 0.4s flush window
-    end
+		S->>S: seat peer, inherit the seat's character
+		S-->>C: _clt_sync_state(snapshot)
+		Note over C: phase flips to LOBBY → Flow loads the lobby scene
+	else every seat holds a human
+		S-->>C: _clt_rejected("Match is full (3/3 players).")
+		Note over C: client closes its own socket, returns to MENU
+		S->>S: kick() after a 0.4s flush window
+	end
 ```
 
 The flush window exists because closing the socket immediately would discard the
@@ -251,27 +251,27 @@ than in the match scene (which is exactly the thing that might not).
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    participant H as Host
-    participant S as Session (server)
-    participant A as Client A
-    participant B as Client B
+	autonumber
+	participant H as Host
+	participant S as Session (server)
+	participant A as Client A
+	participant B as Client B
 
-    H->>S: _srv_start_match / direct
-    S->>S: match_seed = randi(); phase = IN_GAME
-    S-->>H: _clt_sync_state
-    S-->>A: _clt_sync_state
-    S-->>B: _clt_sync_state
-    Note over H,B: every peer loads game.tscn independently
+	H->>S: _srv_start_match / direct
+	S->>S: match_seed = randi(); phase = IN_GAME
+	S-->>H: _clt_sync_state
+	S-->>A: _clt_sync_state
+	S-->>B: _clt_sync_state
+	Note over H,B: every peer loads game.tscn independently
 
-    H->>S: notify_scene_ready()
-    A->>S: _srv_scene_ready
-    B->>S: _srv_scene_ready
-    Note over S: all human seats accounted for
-    S-->>H: _clt_all_in_scene (deferred one frame)
-    S-->>A: _clt_all_in_scene
-    S-->>B: _clt_all_in_scene
-    Note over H,B: MatchController starts the turn loop
+	H->>S: notify_scene_ready()
+	A->>S: _srv_scene_ready
+	B->>S: _srv_scene_ready
+	Note over S: all human seats accounted for
+	S-->>H: _clt_all_in_scene (deferred one frame)
+	S-->>A: _clt_all_in_scene
+	S-->>B: _clt_all_in_scene
+	Note over H,B: MatchController starts the turn loop
 ```
 
 Two refinements that are easy to get wrong:
@@ -295,19 +295,22 @@ sequenceDiagram
     participant P as All peers
 
     M->>P: _clt_begin_turn(index, round)
-    Note over P: HUD enables its buttons only for the local seat
+    Note over P: every peer hands the seat its movement budget<br/>HUD enables its buttons only for the local seat
 
-    alt seat is human
-        P->>M: _srv_submit_action({kind:"explore"|"place"|"end_turn"|…})
-        M->>M: sender owns the active seat?
-    else seat is AI
-        M->>D: request_turn(slot, context)
-        D->>D: agent.decide_turn() then think_time() delay
-        D->>M: action_ready(slot, action)
+    loop until the turn ends — a turn is a budget of actions
+        alt seat is human
+            P->>M: _srv_submit_action({kind:"move"|"explore"|"place"|"end_turn"|…})
+            M->>M: sender owns the active seat?
+        else seat is AI
+            M->>D: request_turn(slot, context)
+            D->>D: agent.decide_turn() then think_time(action) delay
+            D->>M: action_ready(slot, action)
+        end
+
+        M->>M: _server_perform(slot, action)  ← single funnel
+        Note over M,P: "move" and "explore" cost one action each and NEITHER ends<br/>the turn — and "explore" walks the piece through into the room<br/>it revealed. It ends on "end_turn", or when the seat has no<br/>legal action left. See docs/board.md §5 and §6.
     end
 
-    M->>M: _server_perform(slot, action)  ← single funnel
-    Note over M,P: an "explore" action spends the turn on a draft first —<br/>see docs/board.md §5. It resolves when the room lands.
     M->>P: _clt_resolve_turn(slot, points, flavour)
     M->>P: _clt_begin_turn(next index, round)
 
@@ -325,6 +328,11 @@ land — an AI's action and a human's are the same dictionary.
 `AIDirector` guards its own asynchrony with a token: a think-timer that fires
 after the turn already moved on (or after a human dropped into that seat) is
 discarded rather than applied.
+
+An AI seat has no UI to press twice, so the server asks it again after every
+action it spends. That loop is bounded by the budget, which only ever goes down
+— and the agent only ever picks from options the server already narrowed to the
+legal ones, because a dropped AI action would be a turn nobody ends.
 
 ---
 
@@ -490,6 +498,19 @@ wait
 
 `--no-play` makes a client go unresponsive on its turn, which is how the AI
 takeover path gets exercised.
+
+**What to read in the output.** Every peer prints four fingerprints when the
+match ends, over state that is replayed from facts and never snapshotted:
+
+```
+BOARD   rooms and doors        BoardGrid.fingerprint()
+PAWNS   pieces and traits      PawnRoster.fingerprint()
+ITEMS   satchels and floors    Inventory.fingerprint()
+CURSES  the dread              CurseTrack.fingerprint()
+```
+
+All four must be identical across every peer. Any one of them differing means
+replay diverged, and *which* one narrows it to a system immediately.
 
 ### In the editor
 

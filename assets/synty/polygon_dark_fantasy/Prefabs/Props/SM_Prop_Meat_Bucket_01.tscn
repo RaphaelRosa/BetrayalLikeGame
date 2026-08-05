@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dgb0soy6hsm4x"]
+
+[ext_resource type="ArrayMesh" uid="uid://cr06ew14w6acr" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Meat_Bucket_01.res" id="1_g0wgt"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_lphst"]
+
+[node name="SM_Prop_Meat_Bucket_01" type="MeshInstance3D" unique_id=762353973]
+gi_mode = 2
+mesh = ExtResource("1_g0wgt")
+surface_material_override/0 = ExtResource("2_lphst")
+

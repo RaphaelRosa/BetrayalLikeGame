@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bhdsw8d6yudew"]
+
+[ext_resource type="ArrayMesh" uid="uid://cd0r82yts14wv" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Buttress_Pillar_01.res" id="1_sfab3"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="2_ijh6i"]
+
+[node name="SM_Bld_Buttress_Pillar_01" type="MeshInstance3D" unique_id=132820707]
+gi_mode = 2
+mesh = ExtResource("1_sfab3")
+surface_material_override/0 = ExtResource("2_ijh6i")
+

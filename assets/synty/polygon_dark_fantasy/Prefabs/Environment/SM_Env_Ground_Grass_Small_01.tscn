@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dicsm0r57mb42"]
+
+[ext_resource type="ArrayMesh" uid="uid://d0kb3ijsnv0by" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Ground_Grass_Small_01.res" id="1_kxd5c"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_3kh18"]
+
+[node name="SM_Env_Ground_Grass_Small_01" type="MeshInstance3D" unique_id=1622099618]
+gi_mode = 2
+mesh = ExtResource("1_kxd5c")
+surface_material_override/0 = ExtResource("2_3kh18")
+

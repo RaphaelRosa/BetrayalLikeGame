@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://b22ii8itvmh34"]
+
+[ext_resource type="ArrayMesh" uid="uid://br4ym6sakm2wo" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Wood_Bridge_Start_01.res" id="1_mb0pg"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_fccgi"]
+[node name="SM_Env_Wood_Bridge_Start_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_mb0pg")
+surface_material_override/0 = ExtResource("2_fccgi")
+

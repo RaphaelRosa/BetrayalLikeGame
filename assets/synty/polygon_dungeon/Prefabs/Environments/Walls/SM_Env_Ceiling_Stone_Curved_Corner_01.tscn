@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyqk1n3f8yab7"]
+
+[ext_resource type="ArrayMesh" uid="uid://dp58cbmo46qnh" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Ceiling_Stone_Curved_Corner_01.res" id="1_dfdyy"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_6c8og"]
+
+[node name="SM_Env_Ceiling_Stone_Curved_Corner_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_dfdyy")
+surface_material_override/0 = ExtResource("2_6c8og")
+

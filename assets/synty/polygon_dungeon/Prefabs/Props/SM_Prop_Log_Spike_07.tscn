@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://xkfotfjpcyh1"]
+
+[ext_resource type="ArrayMesh" uid="uid://ljyn140d8cjx" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Log_Spike_07.res" id="1_onkdv"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_bb1i0"]
+
+[node name="SM_Prop_Log_Spike_07" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_onkdv")
+surface_material_override/0 = ExtResource("2_bb1i0")
+

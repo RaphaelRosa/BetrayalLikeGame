@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2shwr2o5uuk2"]
+
+[ext_resource type="ArrayMesh" uid="uid://d4kel3sm31u6j" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Cave_Curved_Corner_01_DoubleSided.res" id="1_wto67"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_cqgra"]
+
+[node name="SM_Env_Cave_Curved_Corner_01_DoubleSided" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_wto67")
+surface_material_override/0 = ExtResource("2_cqgra")
+

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dafspec0lo5ie"]
+
+[ext_resource type="Texture2D" uid="uid://dqf7r5sxshnpn" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Stone_Wall_01.png" id="1_mi640"]
+[ext_resource type="Texture2D" uid="uid://bl5q4t2euxtjs" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Stonewall_04_Normals.png" id="2_w0bf6"]
+
+[resource]
+resource_name = "Stonewall_02_C_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_mi640")
+roughness = 0.8
+normal_enabled = true
+normal_texture = ExtResource("2_w0bf6")
+uv1_scale = Vector3(1, 1, 0)

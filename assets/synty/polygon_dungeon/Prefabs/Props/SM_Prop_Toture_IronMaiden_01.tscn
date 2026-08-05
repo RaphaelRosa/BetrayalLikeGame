@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://baraoh1qq442k"]
+
+[ext_resource type="ArrayMesh" uid="uid://dyvvi5nmh62ig" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Toture_IronMaiden_01.res" id="1_guqc4"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_q4f3m"]
+[ext_resource type="ArrayMesh" uid="uid://jcdutqwr2aia" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Toture_IronMaiden_Door_L.res" id="3_q4f3m"]
+[ext_resource type="ArrayMesh" uid="uid://cwdjkxgsvmxxu" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Toture_IronMaiden_Door_R.res" id="4_cyymg"]
+
+[node name="SM_Prop_Toture_IronMaiden_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_guqc4")
+surface_material_override/0 = ExtResource("2_q4f3m")
+
+[node name="SM_Prop_Toture_IronMaiden_Door_L" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.499071, 0.804738, -0.00224984)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Toture_IronMaiden_Door_L"]
+gi_mode = 2
+mesh = ExtResource("3_q4f3m")
+surface_material_override/0 = ExtResource("2_q4f3m")
+
+[node name="SM_Prop_Toture_IronMaiden_Door_R" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.570518, 0.804738, -0.00224984)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Toture_IronMaiden_Door_R"]
+gi_mode = 2
+mesh = ExtResource("4_cyymg")
+surface_material_override/0 = ExtResource("2_q4f3m")
+

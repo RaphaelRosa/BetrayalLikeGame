@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://mob1vydy3pi"]
+
+[ext_resource type="ArrayMesh" uid="uid://c1yvx7rifgd6p" path="res://assets/synty/polygon_dungeon/Models/SM_Env_BonePile_03.res" id="1_7lk5w"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_vsbul"]
+
+[node name="SM_Env_BonePile_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_7lk5w")
+surface_material_override/0 = ExtResource("2_vsbul")
+

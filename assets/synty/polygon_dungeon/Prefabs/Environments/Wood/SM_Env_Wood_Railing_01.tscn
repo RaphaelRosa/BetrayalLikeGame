@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvymasejxuda8"]
+
+[ext_resource type="ArrayMesh" uid="uid://ydele43a7py5" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Wood_Railing_01.res" id="1_o3th3"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_8adc4"]
+
+[node name="SM_Env_Wood_Railing_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_o3th3")
+surface_material_override/0 = ExtResource("2_8adc4")
+

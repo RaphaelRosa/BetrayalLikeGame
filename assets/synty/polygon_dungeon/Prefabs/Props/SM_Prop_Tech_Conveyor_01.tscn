@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://t10nc3pi3wge"]
+
+[ext_resource type="ArrayMesh" uid="uid://donnsi8bvatu1" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Tech_Conveyor_01.res" id="1_gmlik"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_8k1up"]
+
+[node name="SM_Prop_Tech_Conveyor_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_gmlik")
+surface_material_override/0 = ExtResource("2_8k1up")
+

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d3ojeuoywqsu"]
+
+[ext_resource type="ArrayMesh" uid="uid://b3qcba8kqb2q6" path="res://assets/synty/polygon_dark_fantasy/Models/Base/extracted/SM_Bld_Base_Roof_Straight_01.res" id="1_8yp8q"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_3oh8e"]
+[ext_resource type="Material" uid="uid://bsnb4hmv2eed0" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Roof_01_mat.tres" id="3_llm72"]
+[ext_resource type="Material" uid="uid://dpvxocog65dl3" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Wood_Floor_Boards_01_mat.tres" id="4_lgcpd"]
+[node name="SM_Bld_Base_Roof_Straight_01" type="MeshInstance3D" unique_id=985154233]
+gi_mode = 2
+mesh = ExtResource("1_8yp8q")
+surface_material_override/0 = ExtResource("2_3oh8e")
+surface_material_override/1 = ExtResource("3_llm72")
+surface_material_override/2 = ExtResource("4_lgcpd")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbtc2s0gbrlgk"]
+
+[ext_resource type="ArrayMesh" uid="uid://bcqi6yuiwu4o1" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Basement_Ceiling_01.res" id="1_g3is6"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_u8mog"]
+
+[node name="SM_Env_Basement_Ceiling_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_g3is6")
+surface_material_override/0 = ExtResource("2_u8mog")
+

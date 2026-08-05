@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bo35wkxp0pm8c"]
+
+[ext_resource type="ArrayMesh" uid="uid://nurk14pp4sti" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Ornate_Sword_01.res" id="1_a7c3x"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_dppua"]
+
+[node name="SM_Wep_Ornate_Sword_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_a7c3x")
+surface_material_override/0 = ExtResource("2_dppua")
+

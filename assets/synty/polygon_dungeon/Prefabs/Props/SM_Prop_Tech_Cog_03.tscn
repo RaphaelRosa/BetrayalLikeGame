@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://y1avdfip684l"]
+
+[ext_resource type="ArrayMesh" uid="uid://dtijghcxk2i2s" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Tech_Cog_03.res" id="1_cajm0"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_fo6cd"]
+
+[node name="SM_Prop_Tech_Cog_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_cajm0")
+surface_material_override/0 = ExtResource("2_fo6cd")
+

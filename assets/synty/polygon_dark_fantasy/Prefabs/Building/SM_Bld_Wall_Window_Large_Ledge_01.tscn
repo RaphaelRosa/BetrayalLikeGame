@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bxnah24hedtjy"]
+
+[ext_resource type="ArrayMesh" uid="uid://f47gp3x4g0r1" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Wall_Window_Large_Ledge_01.res" id="1_7wglo"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_sifx2"]
+
+[node name="SM_Bld_Wall_Window_Large_Ledge_01" type="MeshInstance3D" unique_id=666776802]
+gi_mode = 2
+mesh = ExtResource("1_7wglo")
+surface_material_override/0 = ExtResource("2_sifx2")
+

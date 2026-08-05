@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ces3ndunxgfn0"]
+
+[ext_resource type="ArrayMesh" uid="uid://dmyahy62uglmt" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Pitchfork_01.res" id="1_aptb0"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_gkd7t"]
+
+[node name="SM_Wep_Pitchfork_01" type="MeshInstance3D" unique_id=2077613114]
+gi_mode = 2
+mesh = ExtResource("1_aptb0")
+surface_material_override/0 = ExtResource("2_gkd7t")
+

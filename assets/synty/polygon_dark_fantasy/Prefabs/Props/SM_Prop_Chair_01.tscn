@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://boto6brg274rw"]
+
+[ext_resource type="ArrayMesh" uid="uid://cqtjqx3euowlh" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Chair_01.res" id="1_bbeju"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_vn3pf"]
+
+[node name="SM_Prop_Chair_01" type="MeshInstance3D" unique_id=1090886081]
+gi_mode = 2
+mesh = ExtResource("1_bbeju")
+surface_material_override/0 = ExtResource("2_vn3pf")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c816fhcxtn1xa"]
+
+[ext_resource type="ArrayMesh" uid="uid://b4cw6sckp6eo" path="res://assets/synty/polygon_dungeon/Models/SM_Trap_Swing_Blade_Housing_01.res" id="1_vddw5"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_11mr0"]
+
+[node name="SM_Trap_Swing_Blade_Housing_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_vddw5")
+surface_material_override/0 = ExtResource("2_11mr0")
+

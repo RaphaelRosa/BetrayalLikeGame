@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://iuysoxdv8wy3"]
+
+[ext_resource type="ArrayMesh" uid="uid://8gduwchrgwg2" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Lantern_01.res" id="1_ullqy"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_p3fm2"]
+[ext_resource type="ArrayMesh" uid="uid://dk4hjr1h2pjfr" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Lantern_01_Glow_01.res" id="3_p3fm2"]
+
+[node name="SM_Prop_Lantern_01" type="MeshInstance3D" unique_id=424252838]
+gi_mode = 2
+mesh = ExtResource("1_ullqy")
+surface_material_override/0 = ExtResource("2_p3fm2")
+
+[node name="SM_Prop_Lantern_01_Glow_01" type="MeshInstance3D" parent="." unique_id=940648282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7463112e-08, 0.3543606, 0.25832242)
+gi_mode = 2
+mesh = ExtResource("3_p3fm2")
+surface_material_override/0 = ExtResource("2_p3fm2")

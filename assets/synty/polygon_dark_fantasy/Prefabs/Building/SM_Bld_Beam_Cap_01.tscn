@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://chk7pndu6fqil"]
+
+[ext_resource type="ArrayMesh" uid="uid://c52ht5xnaobl7" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Beam_Cap_01.res" id="1_5gotp"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_dcjsg"]
+
+[node name="SM_Bld_Beam_Cap_01" type="MeshInstance3D" unique_id=492603102]
+gi_mode = 2
+mesh = ExtResource("1_5gotp")
+surface_material_override/0 = ExtResource("2_dcjsg")
+

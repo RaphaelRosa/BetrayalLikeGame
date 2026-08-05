@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cwtb8mkk6jj2q"]
+
+[ext_resource type="ArrayMesh" uid="uid://das2pe5nas206" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Buttress_Pillar_Cap_01.res" id="1_h20io"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_6gvmu"]
+[ext_resource type="Material" uid="uid://bsnb4hmv2eed0" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Roof_01_mat.tres" id="3_il28l"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="4_s5oqr"]
+
+[node name="SM_Bld_Buttress_Pillar_Cap_01" type="MeshInstance3D" unique_id=2112351743]
+gi_mode = 2
+mesh = ExtResource("1_h20io")
+surface_material_override/0 = ExtResource("2_6gvmu")
+surface_material_override/1 = ExtResource("3_il28l")
+surface_material_override/2 = ExtResource("4_s5oqr")
+

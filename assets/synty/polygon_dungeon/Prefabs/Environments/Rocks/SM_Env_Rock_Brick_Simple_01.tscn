@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://blcxbyov1lkx3"]
+
+[ext_resource type="ArrayMesh" uid="uid://c6mnalfk0mhop" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Rock_Brick_Simple_01.res" id="1_hdefa"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_rmynp"]
+
+[node name="SM_Env_Rock_Brick_Simple_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_hdefa")
+surface_material_override/0 = ExtResource("2_rmynp")
+

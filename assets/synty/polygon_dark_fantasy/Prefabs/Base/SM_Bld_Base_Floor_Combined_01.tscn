@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cd8waokxembrv"]
+
+[ext_resource type="ArrayMesh" uid="uid://8qobom1wedl0" path="res://assets/Synty/PolygonDarkFantasy/Models/Base/extracted/SM_Bld_Base_Floor_Combined_01.res" id="1_kh4si"]
+[ext_resource type="Material" uid="uid://dgce64ph5aoac" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Floor_Tiles_01_mat.tres" id="2_7clhj"]
+
+[node name="SM_Bld_Base_Floor_Combined_01" type="MeshInstance3D" unique_id=1467076176]
+gi_mode = 2
+mesh = ExtResource("1_kh4si")
+surface_material_override/0 = ExtResource("2_7clhj")
+surface_material_override/1 = ExtResource("2_7clhj")
+

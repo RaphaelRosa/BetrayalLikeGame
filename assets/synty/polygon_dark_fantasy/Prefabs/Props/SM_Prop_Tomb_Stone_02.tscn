@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dn430tk3w7tio"]
+
+[ext_resource type="ArrayMesh" uid="uid://blr832tn0t5rr" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Tomb_Stone_02.res" id="1_nhqbf"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_fhrob"]
+
+[node name="SM_Prop_Tomb_Stone_02" type="MeshInstance3D" unique_id=1706525873]
+gi_mode = 2
+mesh = ExtResource("1_nhqbf")
+surface_material_override/0 = ExtResource("2_fhrob")
+

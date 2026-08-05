@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cdws3a6jrwpsm"]
+
+[ext_resource type="ArrayMesh" uid="uid://c8ypoh8mptyqn" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Apple_Rotten_01.res" id="1_nkmvu"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_c60uj"]
+
+[node name="SM_Prop_Apple_Rotten_01" type="MeshInstance3D" unique_id=759924635]
+gi_mode = 2
+mesh = ExtResource("1_nkmvu")
+surface_material_override/0 = ExtResource("2_c60uj")
+

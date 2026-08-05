@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ccenw5w66us3v"]
+
+[ext_resource type="ArrayMesh" uid="uid://jd7kt2c7hy5p" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Goblin_Staff_01.res" id="1_v3ve7"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_u2m4t"]
+
+[node name="SM_Wep_Goblin_Staff_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_v3ve7")
+surface_material_override/0 = ExtResource("2_u2m4t")
+

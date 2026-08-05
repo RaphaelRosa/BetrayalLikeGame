@@ -1,0 +1,18 @@
+; The Bone Oracle — see scripts/data/character_catalog.gd.
+;
+; The wrapper exists so this scene owns how the model sits on its base: any
+; per-pack correction belongs here, with the pack, rather than inside a view that
+; has to work for every pack.
+;
+; This pack needs none. Its characters are authored facing +Z, which is already
+; PawnView's contract: the model's front is where it walks and where a portrait's
+; camera finds its face. A half-turn was applied here for a while on the
+; assumption they faced -Z, and the result was eight pieces that walked backwards
+; and turned their backs on the character select.
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/synty/fantasy_characters/Characters/SK_Character_Female_Witch.fbx" id="1_model"]
+
+[node name="PawnArt" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://ctt0vf2v7jep4"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgo3jefqdcegs" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Chain_07.res" id="1_ls0oq"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_gxvgj"]
+
+[node name="SM_Prop_Chain_07" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ls0oq")
+surface_material_override/0 = ExtResource("2_gxvgj")
+

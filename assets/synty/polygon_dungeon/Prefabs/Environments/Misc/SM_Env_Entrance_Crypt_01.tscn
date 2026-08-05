@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlx5tm2pbhr0i"]
+
+[ext_resource type="ArrayMesh" uid="uid://cswkss3froqtj" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Entrance_Crypt_01.res" id="1_okyi1"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_hoaof"]
+[node name="SM_Env_Entrance_Crypt_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_okyi1")
+surface_material_override/0 = ExtResource("2_hoaof")
+

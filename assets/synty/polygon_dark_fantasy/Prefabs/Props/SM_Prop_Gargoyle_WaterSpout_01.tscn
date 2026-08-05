@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dsm4r4uqk180r"]
+
+[ext_resource type="ArrayMesh" uid="uid://bip4rdf2j3etj" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Gargoyle_WaterSpout_01.res" id="1_wjg06"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_q4p2q"]
+
+[node name="SM_Prop_Gargoyle_WaterSpout_01" type="MeshInstance3D" unique_id=1089597447]
+gi_mode = 2
+mesh = ExtResource("1_wjg06")
+surface_material_override/0 = ExtResource("2_q4p2q")
+

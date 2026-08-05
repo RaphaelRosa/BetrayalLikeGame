@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://1ew5ki31cef3"]
+
+[ext_resource type="ArrayMesh" uid="uid://ct3ccrhqyig5u" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Bridge_Base_01.res" id="1_0ripa"]
+[ext_resource type="Material" uid="uid://bu2x5orxdspn8" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Stone_02_mat.tres" id="2_8spr1"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="3_1i80o"]
+[ext_resource type="Material" uid="uid://dgce64ph5aoac" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Floor_Tiles_01_mat.tres" id="4_an700"]
+[ext_resource type="Material" uid="uid://dy24h357ehpml" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_02_mat.tres" id="5_xkg8g"]
+
+[sub_resource type="Shader" id="Shader_rr3sr"]
+resource_name = "Unidot Hidden Shader"
+code = "shader_type spatial;render_mode unshaded;void vertex() {VERTEX=vec3(1.0);}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2t57s"]
+resource_name = "Unidot Hidden Material"
+render_priority = 0
+shader = SubResource("Shader_rr3sr")
+
+[node name="SM_Bld_Bridge_Base_01" type="MeshInstance3D" unique_id=2012901164]
+gi_mode = 2
+mesh = ExtResource("1_0ripa")
+surface_material_override/0 = ExtResource("2_8spr1")
+surface_material_override/1 = ExtResource("3_1i80o")
+surface_material_override/2 = ExtResource("4_an700")
+surface_material_override/3 = ExtResource("5_xkg8g")
+surface_material_override/4 = SubResource("ShaderMaterial_2t57s")
+

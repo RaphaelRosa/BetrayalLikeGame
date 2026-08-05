@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bpin0fkt50xjp"]
+
+[ext_resource type="ArrayMesh" uid="uid://1hd6muhscdbv" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Bridge_Ramp_01.res" id="1_2vp5j"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_yfv13"]
+[ext_resource type="Material" uid="uid://bu2x5orxdspn8" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Stone_02_mat.tres" id="3_i4moa"]
+[ext_resource type="Material" uid="uid://dgce64ph5aoac" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Floor_Tiles_01_mat.tres" id="4_hb4bn"]
+[ext_resource type="Material" uid="uid://dy24h357ehpml" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_02_mat.tres" id="5_1wgdm"]
+
+[node name="SM_Bld_Bridge_Ramp_01" type="MeshInstance3D" unique_id=398713334]
+gi_mode = 2
+mesh = ExtResource("1_2vp5j")
+surface_material_override/0 = ExtResource("2_yfv13")
+surface_material_override/1 = ExtResource("3_i4moa")
+surface_material_override/2 = ExtResource("4_hb4bn")
+surface_material_override/3 = ExtResource("5_1wgdm")
+

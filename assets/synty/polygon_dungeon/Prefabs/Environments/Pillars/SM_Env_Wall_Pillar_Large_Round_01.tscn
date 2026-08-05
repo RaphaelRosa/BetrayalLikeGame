@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://big6xpxmf4g0c"]
+
+[ext_resource type="ArrayMesh" uid="uid://bll1lx3o3t2vu" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Wall_Pillar_Large_Round_01.res" id="1_ejuui"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_22v6e"]
+
+[node name="SM_Env_Wall_Pillar_Large_Round_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ejuui")
+surface_material_override/0 = ExtResource("2_22v6e")
+

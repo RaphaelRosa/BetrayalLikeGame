@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://kut6xb4dysar"]
+
+[ext_resource type="ArrayMesh" uid="uid://c64mhmpesadlk" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Bridge_Railing_01_Damaged_02.res" id="1_hue6m"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_2asap"]
+
+[node name="SM_Bld_Bridge_Railing_01_Damaged_02" type="MeshInstance3D" unique_id=1372220047]
+gi_mode = 2
+mesh = ExtResource("1_hue6m")
+surface_material_override/0 = ExtResource("2_2asap")
+

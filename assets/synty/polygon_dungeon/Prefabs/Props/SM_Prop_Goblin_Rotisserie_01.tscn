@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dnnvhpoowtljx"]
+
+[ext_resource type="ArrayMesh" uid="uid://mwfxw3lphnq" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Goblin_Rotisserie_01.res" id="1_koc25"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_nbtbl"]
+
+[node name="SM_Prop_Goblin_Rotisserie_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_koc25")
+surface_material_override/0 = ExtResource("2_nbtbl")
+

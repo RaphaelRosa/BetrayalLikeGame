@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bta5p7wnchbmd"]
+
+[ext_resource type="Texture2D" uid="uid://cewmcdih1nrr7" path="res://assets/synty/polygon_dark_fantasy/Textures/Alts/PolygonDarkFantasy_02_C.png" id="1_yrdgl"]
+[ext_resource type="Texture2D" uid="uid://cghyuejgbpvsl" path="res://assets/synty/polygon_dark_fantasy/Textures/Emissive/PolygonDarkFantasy_02_C_Emissive.png" id="2_4ywkh"]
+[ext_resource type="Texture2D" uid="uid://wlx4ytpmmt2w" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/PolygonDarkFantasy_01_Normals.png" id="3_nf05g"]
+
+[resource]
+resource_name = "PolygonDarkFantasy_02_C_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_yrdgl")
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("2_4ywkh")
+normal_enabled = true
+normal_texture = ExtResource("3_nf05g")
+uv1_scale = Vector3(1, 1, 0)

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cy6fh16k6m75"]
+
+[ext_resource type="ArrayMesh" uid="uid://dv5gv7ljdnnw6" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Stool_Bar_01.res" id="1_wq2wn"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_m7l47"]
+
+[node name="SM_Prop_Stool_Bar_01" type="MeshInstance3D" unique_id=642467500]
+gi_mode = 2
+mesh = ExtResource("1_wq2wn")
+surface_material_override/0 = ExtResource("2_m7l47")
+

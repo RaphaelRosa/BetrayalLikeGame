@@ -1,0 +1,36 @@
+; The Cistern — standing water in the south-east quarter, everything dry pushed
+; back against the north and west walls.
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Floors/SM_Env_Sewer_Water_01.tscn" id="2_water"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Misc/SM_Env_Stone_Vessel_01.tscn" id="3_vessel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Misc/SM_Env_Stone_Fountain_01.tscn" id="4_fountain"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_Broken_01.tscn" id="6_broken"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Misc/SM_Env_Mushroom_Small_01.tscn" id="7_mushroom"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "cistern"
+
+[node name="Water" parent="." instance=ExtResource("2_water")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 4.2, 0.02, 4)
+
+[node name="Vessel" parent="." instance=ExtResource("3_vessel")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 1.3, 0, 6.5)
+
+[node name="Fountain" parent="." instance=ExtResource("4_fountain")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.6, 0, 1.2)
+
+[node name="Barrel" parent="." instance=ExtResource("5_barrel")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.1, 0, 1.2)
+
+[node name="BrokenBarrel" parent="." instance=ExtResource("6_broken")]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 2.2, 0, 0.95)
+
+[node name="MushroomA" parent="." instance=ExtResource("7_mushroom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.05, 0, 2.6)
+
+[node name="MushroomB" parent="." instance=ExtResource("7_mushroom")]
+transform = Transform3D(0.6634, 0, 0.2415, 0, 0.7, 0, -0.2415, 0, 0.6634, 6.6, 0, 3.3)

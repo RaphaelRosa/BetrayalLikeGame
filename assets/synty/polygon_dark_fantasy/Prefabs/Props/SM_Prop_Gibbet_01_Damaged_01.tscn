@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cp1k5n3d3boco"]
+
+[ext_resource type="ArrayMesh" uid="uid://dwdqm1f8kj0oc" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Gibbet_Cage_Broken_01.res" id="1_af7wl"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_4irtl"]
+
+[node name="SM_Prop_Gibbet_01_Damaged_01" type="MeshInstance3D" unique_id=846802213]
+gi_mode = 2
+mesh = ExtResource("1_af7wl")
+surface_material_override/0 = ExtResource("2_4irtl")
+

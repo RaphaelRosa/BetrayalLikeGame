@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bsnb4hmv2eed0"]
+
+[ext_resource type="Texture2D" uid="uid://cc8co4l58ht0r" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Roof_01.png" id="1_0wu7y"]
+[ext_resource type="Texture2D" uid="uid://c7u42jsjnk4v4" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Roof_01_Normals.png" id="2_ny75n"]
+
+[resource]
+resource_name = "Roof_01_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_0wu7y")
+roughness = 0.8
+normal_enabled = true
+normal_texture = ExtResource("2_ny75n")
+uv1_scale = Vector3(1, 1, 0)

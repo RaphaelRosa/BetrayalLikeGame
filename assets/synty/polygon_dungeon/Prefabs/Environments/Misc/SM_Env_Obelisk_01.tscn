@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bre3qvxwl8hkf"]
+
+[ext_resource type="ArrayMesh" uid="uid://behy1xpvia2gi" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Obelisk_01.res" id="1_gwpeb"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_xwydn"]
+
+[node name="SM_Env_Obelisk_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_gwpeb")
+surface_material_override/0 = ExtResource("2_xwydn")
+

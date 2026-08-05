@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cg4rb68cnqd5a"]
+
+[ext_resource type="ArrayMesh" uid="uid://bwqc635t3hqgs" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Stairs_01.res" id="1_2f6am"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_88wlt"]
+[node name="SM_Env_Stairs_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_2f6am")
+surface_material_override/0 = ExtResource("2_88wlt")
+

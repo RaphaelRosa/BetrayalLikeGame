@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://uqff6gnap64w"]
+
+[ext_resource type="ArrayMesh" uid="uid://b4lm0jg4xpopb" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Tech_Chamber_Broken_01.res" id="1_x0upp"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_e4eod"]
+[ext_resource type="ArrayMesh" uid="uid://bfrh0atfiwu4l" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Tech_Chamber_Broken_Glass.res" id="3_e4eod"]
+[ext_resource type="Material" uid="uid://uqbwf76geexc" path="res://assets/synty/polygon_dungeon/Materials/Misc/Dungeon_Material_Transparent_mat.tres" id="4_2j1so"]
+
+[node name="SM_Prop_Tech_Chamber_Broken_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_x0upp")
+surface_material_override/0 = ExtResource("2_e4eod")
+
+[node name="SM_Prop_Tech_Chamber_Broken_Glass" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.100929, -2.34899e-07)
+
+[node name="MeshRenderer" type="MeshInstance3D" parent="SM_Prop_Tech_Chamber_Broken_Glass"]
+gi_mode = 2
+mesh = ExtResource("3_e4eod")
+surface_material_override/0 = ExtResource("4_2j1so")

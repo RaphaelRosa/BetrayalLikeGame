@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dpb7sbp6ovsl4"]
+
+[ext_resource type="ArrayMesh" uid="uid://cjm7fcjgixfbb" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Gallows_01_Body_02.res" id="1_o2my1"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_cdrks"]
+
+[node name="SM_Prop_Gallows_01_Body_02" type="MeshInstance3D" unique_id=585665927]
+gi_mode = 2
+mesh = ExtResource("1_o2my1")
+surface_material_override/0 = ExtResource("2_cdrks")
+

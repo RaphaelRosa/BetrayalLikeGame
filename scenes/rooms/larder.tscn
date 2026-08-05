@@ -1,0 +1,46 @@
+; The Larder — stores. Two doors only, both on one half, so the far corner is the
+; part that reads as forgotten.
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Shelf_01.tscn" id="2_shelf"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Keg_01.tscn" id="3_keg"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="4_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Barrel_Open_01.tscn" id="5_open"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Sack_01.tscn" id="6_sack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Crate_02.tscn" id="7_crate"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Lantern_01.tscn" id="8_lantern"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "larder"
+
+[node name="Shelf" parent="." instance=ExtResource("2_shelf")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 2, 0, 0.9)
+
+[node name="Keg" parent="." instance=ExtResource("3_keg")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 6.6, 0, 1)
+
+[node name="Barrel" parent="." instance=ExtResource("4_barrel")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.95, 0, 3)
+
+[node name="BarrelOpen" parent="." instance=ExtResource("5_open")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 5.2, 0, 3)
+
+[node name="SackOne" parent="." instance=ExtResource("6_sack")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 6.9, 0.02, 3)
+
+[node name="SackTwo" parent="." instance=ExtResource("6_sack")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 6.3, 0.02, 3.2)
+
+[node name="Crate" parent="." instance=ExtResource("7_crate")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 4.2, 0, 0.95)
+
+[node name="Lantern" parent="." instance=ExtResource("8_lantern")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.3, 0.15, 2)
+
+[node name="LanternLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.9, 2)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 1.8
+omni_range = 7

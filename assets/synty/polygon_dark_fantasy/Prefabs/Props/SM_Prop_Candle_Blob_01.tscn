@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dtvnhwcypxg6t"]
+
+[ext_resource type="ArrayMesh" uid="uid://ce4wlxtj8tuja" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Candle_Blob_01.res" id="1_bm3gi"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_7fx4p"]
+
+[node name="SM_Prop_Candle_Blob_01" type="MeshInstance3D" unique_id=828556390]
+gi_mode = 2
+mesh = ExtResource("1_bm3gi")
+surface_material_override/0 = ExtResource("2_7fx4p")
+

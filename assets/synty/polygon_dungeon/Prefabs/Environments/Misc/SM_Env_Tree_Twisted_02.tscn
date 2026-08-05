@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://sxxt2lk2ufmw"]
+
+[ext_resource type="ArrayMesh" uid="uid://ds3wnv8s2nga5" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Tree_Twisted_02.res" id="1_4f1lu"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_c0chp"]
+
+[node name="SM_Env_Tree_Twisted_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_4f1lu")
+surface_material_override/0 = ExtResource("2_c0chp")
+

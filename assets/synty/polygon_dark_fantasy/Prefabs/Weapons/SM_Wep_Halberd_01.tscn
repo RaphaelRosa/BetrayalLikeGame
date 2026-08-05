@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://73g80e68masb"]
+
+[ext_resource type="ArrayMesh" uid="uid://yquwr40tdeqx" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Halberd_01.res" id="1_vayc0"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_spev6"]
+
+[node name="SM_Wep_Halberd_01" type="MeshInstance3D" unique_id=754208397]
+gi_mode = 2
+mesh = ExtResource("1_vayc0")
+surface_material_override/0 = ExtResource("2_spev6")
+

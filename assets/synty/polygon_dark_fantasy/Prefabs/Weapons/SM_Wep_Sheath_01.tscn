@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://vlxoatgve05t"]
+
+[ext_resource type="ArrayMesh" uid="uid://b84s2e7qw7d8y" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Wep_Sheath_01.res" id="1_uommm"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_tnh7v"]
+
+[node name="SM_Wep_Sheath_01" type="MeshInstance3D" unique_id=1892781988]
+gi_mode = 2
+mesh = ExtResource("1_uommm")
+surface_material_override/0 = ExtResource("2_tnh7v")
+

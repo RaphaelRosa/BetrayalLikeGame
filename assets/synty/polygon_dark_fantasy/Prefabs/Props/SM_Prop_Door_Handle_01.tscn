@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://xl6bgard8yob"]
+
+[ext_resource type="ArrayMesh" uid="uid://vbi750ta2bt" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Door_Handle_01.res" id="1_sq0br"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_vhvp3"]
+[ext_resource type="ArrayMesh" uid="uid://bpsj33fdvds5e" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Door_Handle_01_Handle_01.res" id="3_vhvp3"]
+
+[node name="SM_Prop_Door_Handle_01" type="MeshInstance3D" unique_id=1762420042]
+gi_mode = 2
+mesh = ExtResource("1_sq0br")
+surface_material_override/0 = ExtResource("2_vhvp3")
+
+[node name="SM_Prop_Door_Handle_01_Handle_01" type="MeshInstance3D" parent="." unique_id=37539540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.007185974, 0.048171405)
+gi_mode = 2
+mesh = ExtResource("3_vhvp3")
+surface_material_override/0 = ExtResource("2_vhvp3")

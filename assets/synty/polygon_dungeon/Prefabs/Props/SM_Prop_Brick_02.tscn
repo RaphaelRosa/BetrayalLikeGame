@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bg0cymqalbnko"]
+
+[ext_resource type="ArrayMesh" uid="uid://cor5t2kea8bis" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Brick_02.res" id="1_o1niy"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_t67mv"]
+
+[node name="SM_Prop_Brick_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_o1niy")
+surface_material_override/0 = ExtResource("2_t67mv")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://nu3ealvjqucq"]
+
+[ext_resource type="ArrayMesh" uid="uid://b5q2rdugnv78d" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Wall_Banner_03.res" id="1_ndabh"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_5irql"]
+
+[node name="SM_Prop_Wall_Banner_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ndabh")
+surface_material_override/0 = ExtResource("2_5irql")
+

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b5xuq7y1w06dg"]
+
+[ext_resource type="ArrayMesh" uid="uid://c24h8ev7qnx41" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Counter_Bar_01.res" id="1_30ncm"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_3rrhy"]
+
+[node name="SM_Prop_Counter_Bar_01" type="MeshInstance3D" unique_id=670576567]
+gi_mode = 2
+mesh = ExtResource("1_30ncm")
+surface_material_override/0 = ExtResource("2_3rrhy")
+

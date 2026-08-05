@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://boim5n446ycw2"]
+
+[ext_resource type="ArrayMesh" uid="uid://br4shc0p20k1j" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Trap_Spikes_01.res" id="1_w1o0l"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_l367d"]
+
+[node name="SM_Env_Trap_Spikes_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_w1o0l")
+surface_material_override/0 = ExtResource("2_l367d")
+

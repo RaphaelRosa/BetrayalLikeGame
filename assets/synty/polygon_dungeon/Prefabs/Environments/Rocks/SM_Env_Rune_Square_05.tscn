@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cv744qv71fyf0"]
+
+[ext_resource type="ArrayMesh" uid="uid://g3r5o2a6pnsk" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Rune_Square_05.res" id="1_ho2dr"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_5jo66"]
+
+[node name="SM_Env_Rune_Square_05" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ho2dr")
+surface_material_override/0 = ExtResource("2_5jo66")
+

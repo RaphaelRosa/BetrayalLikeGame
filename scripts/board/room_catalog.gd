@@ -42,6 +42,10 @@ const ENTRANCE: Dictionary = {
 	"name": "The Threshold",
 	"size": Vector2i(1, 3),
 	"kind": &"entrance",
+	# Silent, and it has to be: every seat begins standing here, so a symbol on it
+	# would fire for nobody (nothing is ever DISCOVERED here) or for everybody at
+	# once. The dungeon starts the moment you go through a door.
+	"symbol": RoomSymbol.NONE,
 	"doors": [
 		Vector3i(0, 0, _W), Vector3i(0, 1, _W), Vector3i(0, 2, _W),
 		Vector3i(0, 0, _E), Vector3i(0, 1, _E), Vector3i(0, 2, _E),
@@ -49,46 +53,75 @@ const ENTRANCE: Dictionary = {
 	"wall_features": [
 		{"cell": Vector2i(0, 2), "dir": _S, "feature": RoomDef.FEATURE_GATE},
 	],
+	"art": "res://scenes/rooms/threshold.tscn",
 }
 
 ## The draft deck's contents. Order here is irrelevant — [RoomDeck] shuffles it
 ## from the match seed.
+##
+## [b]Every room says what happens the first time somebody walks into it.[/b]
+## [code]symbol[/code] is a [RoomSymbol], and it is written out even when it is
+## [constant RoomSymbol.NONE] — a quiet room is a decision, not an omission. The
+## quiet ones are the corridors and landings: they are what lets a turn keep going
+## after a step, and they are the reason a symbol means anything.
+##
+## The spread is roughly the tabletop's — about a third of the deck curses, a
+## third split between events and items, and the rest silent. `--events` counts
+## it and complains if any one symbol disappears.
 const ROOMS: Array[Dictionary] = [
 	{
 		"id": &"long_hall", "name": "Long Hall", "size": Vector2i(3, 1),
 		"doors": [Vector3i(0, 0, _W), Vector3i(2, 0, _E), Vector3i(1, 0, _S)],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/long_hall.tscn",
 	},
 	{
 		"id": &"guard_post", "name": "Guard Post", "size": Vector2i(1, 1),
 		"doors": [Vector3i(0, 0, _W), Vector3i(0, 0, _N), Vector3i(0, 0, _E)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/guard_post.tscn",
 	},
 	{
 		"id": &"cistern", "name": "The Cistern", "size": Vector2i(2, 2),
 		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _N), Vector3i(1, 1, _E)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/cistern.tscn",
 	},
 	{
 		"id": &"armoury", "name": "Armoury", "size": Vector2i(2, 1),
 		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _E), Vector3i(0, 0, _N)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/armoury.tscn",
 	},
 	{
 		"id": &"crypt", "name": "Crypt", "size": Vector2i(2, 2),
 		"doors": [Vector3i(0, 1, _S), Vector3i(1, 0, _E), Vector3i(0, 0, _N)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/crypt.tscn",
 	},
 	{
 		"id": &"scriptorium", "name": "Scriptorium", "size": Vector2i(1, 2),
 		"doors": [Vector3i(0, 0, _N), Vector3i(0, 1, _S), Vector3i(0, 0, _E)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/scriptorium.tscn",
 	},
 	{
 		"id": &"kennel", "name": "The Kennel", "size": Vector2i(1, 1),
 		"doors": [Vector3i(0, 0, _N), Vector3i(0, 0, _S)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/kennel.tscn",
 	},
 	{
 		"id": &"shrine", "name": "Sunken Shrine", "size": Vector2i(2, 2),
 		"doors": [Vector3i(0, 0, _W), Vector3i(1, 1, _S), Vector3i(0, 0, _N)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/shrine.tscn",
 	},
 	{
 		"id": &"stairwell", "name": "Broken Stairwell", "size": Vector2i(1, 1),
 		"doors": [Vector3i(0, 0, _E), Vector3i(0, 0, _W), Vector3i(0, 0, _N)],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/stairwell.tscn",
 	},
 	{
 		"id": &"gallery", "name": "The Gallery", "size": Vector2i(3, 2),
@@ -96,10 +129,14 @@ const ROOMS: Array[Dictionary] = [
 			Vector3i(0, 0, _W), Vector3i(2, 1, _E),
 			Vector3i(1, 0, _N), Vector3i(1, 1, _S),
 		],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/gallery.tscn",
 	},
 	{
 		"id": &"oubliette", "name": "Oubliette", "size": Vector2i(1, 1),
 		"doors": [Vector3i(0, 0, _N)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/oubliette.tscn",
 	},
 	{
 		"id": &"refectory", "name": "Refectory", "size": Vector2i(2, 2),
@@ -107,30 +144,102 @@ const ROOMS: Array[Dictionary] = [
 			Vector3i(0, 0, _N), Vector3i(1, 0, _E),
 			Vector3i(1, 1, _S), Vector3i(0, 1, _W),
 		],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/refectory.tscn",
 	},
 	{
 		"id": &"workshop", "name": "Workshop", "size": Vector2i(2, 1),
 		"doors": [Vector3i(0, 0, _N), Vector3i(1, 0, _S)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/workshop.tscn",
 	},
 	{
 		"id": &"vault", "name": "The Vault", "size": Vector2i(2, 2),
 		"doors": [Vector3i(0, 0, _W)], "kind": &"treasure",
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/vault.tscn",
 	},
 	{
 		"id": &"passage", "name": "Narrow Passage", "size": Vector2i(1, 1),
 		"doors": [Vector3i(0, 0, _E), Vector3i(0, 0, _W)],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/passage.tscn",
 	},
 	{
 		"id": &"antechamber", "name": "Antechamber", "size": Vector2i(1, 2),
 		"doors": [Vector3i(0, 1, _S), Vector3i(0, 0, _E), Vector3i(0, 1, _W)],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/antechamber.tscn",
 	},
 	{
 		"id": &"undercroft", "name": "The Undercroft", "size": Vector2i(3, 2),
 		"doors": [Vector3i(0, 1, _W), Vector3i(2, 0, _N), Vector3i(2, 1, _E)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/undercroft.tscn",
 	},
 	{
 		"id": &"well_room", "name": "Well Room", "size": Vector2i(2, 2),
 		"doors": [Vector3i(0, 1, _S), Vector3i(1, 1, _E), Vector3i(0, 0, _W)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/well_room.tscn",
+	},
+
+	# The gothic half of the deck, dressed out of the Dark Fantasy pack. Same
+	# rules as everything above — these are rooms first and a theme second.
+	# They carry most of the curses because that is what they look like.
+	{
+		"id": &"chapel", "name": "The Chapel", "size": Vector2i(2, 3),
+		"doors": [Vector3i(0, 0, _N), Vector3i(1, 2, _S), Vector3i(0, 1, _W)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/chapel.tscn",
+	},
+	{
+		"id": &"ossuary", "name": "The Ossuary", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 0, _N), Vector3i(1, 1, _E), Vector3i(0, 1, _S)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/ossuary.tscn",
+	},
+	{
+		"id": &"gaol", "name": "The Gaol", "size": Vector2i(1, 3),
+		"doors": [Vector3i(0, 0, _N), Vector3i(0, 1, _E), Vector3i(0, 2, _S)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/gaol.tscn",
+	},
+	{
+		"id": &"ritual_chamber", "name": "Ritual Chamber", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _N)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/ritual_chamber.tscn",
+	},
+	{
+		"id": &"bell_tower", "name": "Foot of the Bell Tower", "size": Vector2i(1, 1),
+		"doors": [Vector3i(0, 0, _S), Vector3i(0, 0, _E)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/bell_tower.tscn",
+	},
+	{
+		"id": &"sanctum", "name": "The Sanctum", "size": Vector2i(1, 2),
+		"doors": [Vector3i(0, 0, _W), Vector3i(0, 1, _E), Vector3i(0, 0, _N)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/sanctum.tscn",
+	},
+	{
+		"id": &"gargoyle_walk", "name": "Gargoyle Walk", "size": Vector2i(3, 1),
+		"doors": [Vector3i(0, 0, _W), Vector3i(2, 0, _E), Vector3i(1, 0, _N)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/gargoyle_walk.tscn",
+	},
+	{
+		"id": &"larder", "name": "The Larder", "size": Vector2i(2, 1),
+		"doors": [Vector3i(0, 0, _S), Vector3i(1, 0, _E)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/larder.tscn",
+	},
+	{
+		"id": &"tomb_row", "name": "Row of Tombs", "size": Vector2i(3, 2),
+		"doors": [Vector3i(0, 0, _W), Vector3i(2, 1, _E), Vector3i(1, 1, _S)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/tomb_row.tscn",
 	},
 ]
 
@@ -183,6 +292,23 @@ static func display_name(room_id: StringName) -> String:
 	return def.display_name if def != null else "—"
 
 
+## What is printed in this room's corner, from [RoomSymbol]. The one question the
+## discovery draw asks, and answerable on any peer — a symbol is content.
+static func symbol_of(room_id: StringName) -> StringName:
+	var def := get_def(room_id)
+	return def.symbol if def != null else RoomSymbol.NONE
+
+
+## Every draftable room carrying [param symbol]. Authoring and the harness only —
+## the game never asks this, it asks one room at a time.
+static func rooms_with(symbol: StringName) -> Array[StringName]:
+	var out: Array[StringName] = []
+	for def in draftable():
+		if def.symbol == symbol:
+			out.append(def.id)
+	return out
+
+
 ## Authoring check, run by the `--board` harness. Catches duplicate ids and any
 ## malformed door or wall feature before they can produce an unplaceable deck.
 static func validation_errors() -> Array[String]:
@@ -196,4 +322,15 @@ static func validation_errors() -> Array[String]:
 		seen[room_id] = true
 	for def in _by_id.values():
 		errors.append_array(def.validation_errors())
+
+	# A symbol nothing carries is a whole card deck that never gets drawn from, and
+	# it would look exactly like a deck that was simply unlucky. The entrance is
+	# excluded on purpose: it is placed, never discovered.
+	for symbol in RoomSymbol.ALL:
+		if rooms_with(symbol).is_empty():
+			errors.append("no draftable room carries the %s symbol" % symbol)
+	if rooms_with(RoomSymbol.NONE).is_empty():
+		# Without a quiet room every discovery halts the turn, and a turn is never
+		# more than one door long — see docs/events.md §3.
+		errors.append("every draftable room carries a symbol; leave some rooms quiet")
 	return errors

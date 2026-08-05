@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cifnw1asv36ix"]
+
+[ext_resource type="ArrayMesh" uid="uid://dhx7rh0u47tik" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Ceiling_Stone_Pillar_01.res" id="1_kpd23"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_3dmo6"]
+
+[node name="SM_Env_Ceiling_Stone_Pillar_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_kpd23")
+surface_material_override/0 = ExtResource("2_3dmo6")
+

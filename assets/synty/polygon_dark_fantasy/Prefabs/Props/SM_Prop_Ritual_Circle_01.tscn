@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dcaxhanhvjj76"]
+
+[ext_resource type="ArrayMesh" uid="uid://cb3afhuc8ccea" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Prop_Ritual_Circle_01.res" id="1_dfm8o"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_758gc"]
+[node name="SM_Prop_Ritual_Circle_01" type="MeshInstance3D" unique_id=2096975598]
+gi_mode = 2
+mesh = ExtResource("1_dfm8o")
+surface_material_override/0 = ExtResource("2_758gc")
+

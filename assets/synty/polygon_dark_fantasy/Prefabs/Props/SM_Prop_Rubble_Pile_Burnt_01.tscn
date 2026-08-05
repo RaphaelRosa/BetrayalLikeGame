@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bxw7a1ek4vkp1"]
+
+[ext_resource type="ArrayMesh" uid="uid://cs2mg0hfq7cu0" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Rubble_Pile_Burnt_01.res" id="1_2dyre"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_tw8gb"]
+
+[node name="SM_Prop_Rubble_Pile_Burnt_01" type="MeshInstance3D" unique_id=1836320167]
+gi_mode = 2
+mesh = ExtResource("1_2dyre")
+surface_material_override/0 = ExtResource("2_tw8gb")
+

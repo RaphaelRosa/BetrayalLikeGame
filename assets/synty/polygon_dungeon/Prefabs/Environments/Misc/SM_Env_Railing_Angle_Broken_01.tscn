@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://byparkup1sru2"]
+
+[ext_resource type="ArrayMesh" uid="uid://bgjs3sdncghs1" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Railing_Angle_Broken_01.res" id="1_i5pnd"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_tgx0i"]
+
+[node name="SM_Env_Railing_Angle_Broken_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_i5pnd")
+surface_material_override/0 = ExtResource("2_tgx0i")
+

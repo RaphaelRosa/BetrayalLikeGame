@@ -1,0 +1,48 @@
+; The Threshold — the tile every match starts on. Both long walls are doors, at
+; z = 2, 6 and 10, so the only surfaces to dress against are the north end and the
+; south gate, and the heavy props sit in the two bands BETWEEN doorways (z ~ 4 and
+; z ~ 8). The runner down the middle is where the pieces stand.
+; Nothing heavier than the rug may cross the middle of this tile: six pieces start
+; here and every one of them leaves through one of the six doors. See `--nav`.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Rug_02.tscn" id="2_rug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Brazier_01.tscn" id="3_brazier"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_WeaponRack_01.tscn" id="4_rack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="5_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Wood_02.tscn" id="6_crate"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "threshold"
+
+[node name="Runner" parent="." instance=ExtResource("2_rug")]
+transform = Transform3D(0, 0, -0.9, 0, 0.9, 0, 0.9, 0, 0, 2, 0.01, 6)
+
+[node name="BrazierWest" parent="." instance=ExtResource("3_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0, 11.28)
+
+[node name="BrazierWestLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.1, 11.28)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.2
+omni_range = 6.5
+
+[node name="BrazierEast" parent="." instance=ExtResource("3_brazier")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 0, 11.28)
+
+[node name="BrazierEastLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 1.1, 11.28)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.2
+omni_range = 6.5
+
+[node name="Rack" parent="." instance=ExtResource("4_rack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.6)
+
+[node name="Barrel" parent="." instance=ExtResource("5_barrel")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 1, 0, 4)
+
+[node name="Crate" parent="." instance=ExtResource("6_crate")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 3, 0, 8.2)

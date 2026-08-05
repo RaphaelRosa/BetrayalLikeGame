@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1xp5inno0qci"]
+
+[ext_resource type="ArrayMesh" uid="uid://fbch70a78wgl" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Stone_Fountain_01.res" id="1_w2tu7"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_nqdu6"]
+
+[node name="SM_Env_Stone_Fountain_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_w2tu7")
+surface_material_override/0 = ExtResource("2_nqdu6")
+

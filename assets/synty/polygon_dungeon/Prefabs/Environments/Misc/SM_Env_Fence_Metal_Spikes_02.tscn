@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxkkw0ficcknu"]
+
+[ext_resource type="ArrayMesh" uid="uid://c4sqt8wecphe" path="res://assets/synty/polygon_dungeon/Models/SM_Env_SpikeFence_02.res" id="1_xvfw2"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_f5voy"]
+
+[node name="SM_Env_Fence_Metal_Spikes_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_xvfw2")
+surface_material_override/0 = ExtResource("2_f5voy")
+

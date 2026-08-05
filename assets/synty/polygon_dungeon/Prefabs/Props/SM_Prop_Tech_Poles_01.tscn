@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://djvjdvjacxxi8"]
+
+[ext_resource type="ArrayMesh" uid="uid://brvlo1qfnj14t" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Tech_Poles_01.res" id="1_i0uyu"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_mqkhn"]
+
+[node name="SM_Prop_Tech_Poles_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_i0uyu")
+surface_material_override/0 = ExtResource("2_mqkhn")
+

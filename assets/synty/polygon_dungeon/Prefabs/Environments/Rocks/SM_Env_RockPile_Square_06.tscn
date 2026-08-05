@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://l76tdndvk6hv"]
+
+[ext_resource type="ArrayMesh" uid="uid://cr652q1o6r5li" path="res://assets/synty/polygon_dungeon/Models/SM_Env_RockPile_Square_06.res" id="1_8cs1v"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_2o8gw"]
+
+[node name="SM_Env_RockPile_Square_06" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_8cs1v")
+surface_material_override/0 = ExtResource("2_2o8gw")
+

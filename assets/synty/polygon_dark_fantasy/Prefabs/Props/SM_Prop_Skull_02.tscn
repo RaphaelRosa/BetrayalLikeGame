@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://oiae2v8nwraw"]
+
+[ext_resource type="ArrayMesh" uid="uid://4wcaxiaivo1i" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Skull_02.res" id="1_c05w8"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_lqlxv"]
+
+[node name="SM_Prop_Skull_02" type="MeshInstance3D" unique_id=221499912]
+gi_mode = 2
+mesh = ExtResource("1_c05w8")
+surface_material_override/0 = ExtResource("2_lqlxv")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://brwu1x2yabay7"]
+
+[ext_resource type="ArrayMesh" uid="uid://b1k8y648c5und" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Pillar_Square_03.res" id="1_ipvcr"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_f20bx"]
+
+[node name="SM_Env_Pillar_Square_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ipvcr")
+surface_material_override/0 = ExtResource("2_f20bx")
+

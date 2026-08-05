@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://latcmlpg68k"]
+
+[ext_resource type="ArrayMesh" uid="uid://c44cwuw5inxin" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Tech_Pipe_01.res" id="1_pfesq"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_e1a0n"]
+
+[node name="SM_Prop_Tech_Pipe_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_pfesq")
+surface_material_override/0 = ExtResource("2_e1a0n")
+

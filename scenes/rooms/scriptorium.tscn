@@ -1,0 +1,47 @@
+; Scriptorium — bookcases down the long west wall, a working desk in the north
+; cell with the small stuff actually standing on it.
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bookcase_01.tscn" id="2_case1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bookcase_02.tscn" id="3_case2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bookcase_03.tscn" id="4_case3"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Table_Round_01.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Stool_01.tscn" id="6_stool"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Items/SM_Item_BookPile_01.tscn" id="7_books"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Items/SM_Item_Inkwell_01.tscn" id="8_ink"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candle_02.tscn" id="9_candle"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "scriptorium"
+
+[node name="BookcaseNorth" parent="." instance=ExtResource("2_case1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.95, 0, 2.2)
+
+[node name="BookcaseSouth" parent="." instance=ExtResource("3_case2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.95, 0, 3.4)
+
+[node name="BookcaseEast" parent="." instance=ExtResource("4_case3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.9, 0, 5.9)
+
+[node name="Desk" parent="." instance=ExtResource("5_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.7)
+
+[node name="Stool" parent="." instance=ExtResource("6_stool")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 1.35, 0, 1.6)
+
+[node name="Books" parent="." instance=ExtResource("7_books")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 1.3, 0.91, 1.5)
+
+[node name="Inkwell" parent="." instance=ExtResource("8_ink")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.91, 1.95)
+
+[node name="Candle" parent="." instance=ExtResource("9_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.91, 1.45)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.5, 1.7)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.6
+omni_range = 5.5

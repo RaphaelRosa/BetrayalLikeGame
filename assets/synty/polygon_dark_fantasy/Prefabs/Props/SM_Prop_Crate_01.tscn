@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://di87oqbv8vmi"]
+
+[ext_resource type="ArrayMesh" uid="uid://25ahdqt1xfws" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Crate_01.res" id="1_pslum"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_thx6d"]
+
+[node name="SM_Prop_Crate_01" type="MeshInstance3D" unique_id=1084894391]
+gi_mode = 2
+mesh = ExtResource("1_pslum")
+surface_material_override/0 = ExtResource("2_thx6d")
+

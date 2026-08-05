@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://beygbgq2l8jve"]
+
+[ext_resource type="ArrayMesh" uid="uid://cm3b3yo51xymu" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Wall_Ruin_04.res" id="1_poijl"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_ucf2r"]
+[ext_resource type="Material" uid="uid://c2mqn78tlc021" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Stucco_Brown_02_mat.tres" id="3_3rfkr"]
+
+[node name="SM_Bld_Wall_Ruin_04" type="MeshInstance3D" unique_id=1741911659]
+gi_mode = 2
+mesh = ExtResource("1_poijl")
+surface_material_override/0 = ExtResource("2_ucf2r")
+surface_material_override/1 = ExtResource("3_3rfkr")
+surface_material_override/2 = ExtResource("3_3rfkr")
+

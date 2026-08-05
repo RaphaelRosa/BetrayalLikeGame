@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://yhqh4p28n20h"]
+
+[ext_resource type="ArrayMesh" uid="uid://be37wjb1cyi2a" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Minetrack_Bridge_01.res" id="1_o0cyq"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_e1vc7"]
+
+[node name="SM_Env_Minetrack_Bridge_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_o0cyq")
+surface_material_override/0 = ExtResource("2_e1vc7")
+

@@ -30,20 +30,36 @@ static func build(board: BoardGrid, placed: DungeonRoom) -> RoomView:
 	for door in board.doors_of(placed.room_id):
 		if not door.is_sealed():
 			open_edges.append(Vector3i(door.cell.x, door.cell.y, door.dir))
-	return _make(placed, open_edges, _features_of(placed), false)
+	var def := RoomCatalog.get_def(placed.def_id)
+	return _make(def, placed, open_edges, _features_of(def, placed), false)
 
 
 ## A translucent preview of a placement that has not happened yet. Every socket
 ## is drawn open, because none of them have met anything to be sealed against.
 static func build_ghost(placement: RoomPlacement) -> RoomView:
-	var def := RoomCatalog.get_def(placement.def_id)
-	var preview := DungeonRoom.create(-1, def, placement.origin, placement.rotation)
-	return _make(preview, preview.sockets(def), _features_of(preview), true)
+	return _unplaced(RoomCatalog.get_def(placement.def_id),
+		placement.origin, placement.rotation, true)
 
 
-static func _features_of(placed: DungeonRoom) -> Dictionary[Vector3i, StringName]:
+## The bare shell of [param def] — floor plus walls, every socket open — at the
+## grid origin and unrotated, which is the space rooms are authored in.
+##
+## Editor-side scaffolding for [RoomArtScaffold]: it is the surface an art scene
+## is dressed on top of. The game never calls this. Takes the def rather than an
+## id so a room can be blocked out before it exists in [RoomCatalog].
+static func build_template(def: RoomDef) -> RoomView:
+	return _unplaced(def, Vector2i.ZERO, 0, false)
+
+
+static func _unplaced(def: RoomDef, origin: Vector2i, rotation: int, ghost: bool) -> RoomView:
+	var preview := DungeonRoom.create(-1, def, origin, rotation)
+	return _make(def, preview, preview.sockets(def), _features_of(def, preview), ghost)
+
+
+# Takes the def explicitly rather than looking it up: a scaffolded room may not
+# be in the catalog yet.
+static func _features_of(def: RoomDef, placed: DungeonRoom) -> Dictionary[Vector3i, StringName]:
 	var out: Dictionary[Vector3i, StringName] = {}
-	var def := RoomCatalog.get_def(placed.def_id)
 	if def == null:
 		return out
 	for feature in def.features_after(placed.rotation):
@@ -52,7 +68,7 @@ static func _features_of(placed: DungeonRoom) -> Dictionary[Vector3i, StringName
 	return out
 
 
-static func _make(placed: DungeonRoom, open_edges: Array[Vector3i],
+static func _make(def: RoomDef, placed: DungeonRoom, open_edges: Array[Vector3i],
 		wall_features: Dictionary[Vector3i, StringName], ghost: bool) -> RoomView:
 	var view := RoomView.new()
 	view.room = placed
@@ -62,7 +78,36 @@ static func _make(placed: DungeonRoom, open_edges: Array[Vector3i],
 	view.name = "Ghost" if ghost else "Room%d" % placed.room_id
 	view._add_floor()
 	view._add_walls()
+	# A ghost stays bare: it is a translucent "could go here", and dressing it
+	# would read as a room that has already been placed.
+	if not ghost:
+		view._add_art(def)
 	return view
+
+
+## The room's authored art scene, moved into place. Optional by design — a room
+## without one is the plain shell, which is how every room starts.
+##
+## The art only ever dresses: the floor, the walls and the sealed doors above are
+## still this view's job, because door state is decided per placement and a door
+## can be sealed by a room placed several rooms away, long after the art is fixed.
+func _add_art(def: RoomDef) -> void:
+	if def == null or def.art_path.is_empty():
+		return
+	var packed := ResourceLoader.load(def.art_path) as PackedScene
+	if packed == null:
+		push_warning("RoomView: %s has no art scene at %s" % [def.id, def.art_path])
+		return
+	var art := packed.instantiate()
+	if not art is Node3D:
+		push_warning("RoomView: art root of %s is %s, not a Node3D" % [def.id, art.get_class()])
+		art.free()
+		return
+	art.name = "Art"
+	# Authored unrotated at the grid origin, so it needs the whole placement
+	# transform. def.size is the UNROTATED footprint — room.size is already turned.
+	(art as Node3D).transform = BoardConfig.room_transform(def.size, room.origin, room.rotation)
+	add_child(art)
 
 
 func _add_floor() -> void:

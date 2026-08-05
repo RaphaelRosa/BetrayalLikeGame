@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0friuo543r1d"]
+
+[ext_resource type="ArrayMesh" uid="uid://bb2uwbt8612an" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Wall_Alcove_Round_01_Texture.res" id="1_rnxav"]
+[ext_resource type="Material" uid="uid://ci7j8xadyguua" path="res://assets/synty/polygon_dungeon/Materials/Misc/Dungeon_Material_TextureWalls_mat.tres" id="2_3o4m6"]
+
+[node name="SM_Env_Wall_Alcove_Round_01_Texture" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_rnxav")
+surface_material_override/0 = ExtResource("2_3o4m6")
+

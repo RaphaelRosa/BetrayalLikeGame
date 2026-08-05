@@ -1,0 +1,57 @@
+; The Chapel — a nave. Pews at both ends and nothing across the middle, because
+; the middle of a 2x3 room is where the pieces stand.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Rug_03.tscn" id="2_rug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Pew_01.tscn" id="3_pew"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Altar_Table_01.tscn" id="4_altar"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candelabra_02.tscn" id="5_candelabra"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Statue_01.tscn" id="6_statue"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "chapel"
+
+[node name="Aisle" parent="." instance=ExtResource("2_rug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.01, 6)
+
+[node name="PewNorthWest" parent="." instance=ExtResource("3_pew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 2.2)
+
+[node name="PewNorthEast" parent="." instance=ExtResource("3_pew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 2.2)
+
+[node name="PewNorthWest2" parent="." instance=ExtResource("3_pew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 3.5)
+
+[node name="PewNorthEast2" parent="." instance=ExtResource("3_pew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 3.5)
+
+[node name="PewSouthWest" parent="." instance=ExtResource("3_pew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 8.5)
+
+[node name="PewSouthEast" parent="." instance=ExtResource("3_pew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 8.5)
+
+[node name="Altar" parent="." instance=ExtResource("4_altar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 11)
+
+[node name="CandelabraWest" parent="." instance=ExtResource("5_candelabra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 11)
+
+[node name="CandelabraEast" parent="." instance=ExtResource("5_candelabra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 11)
+
+[node name="AltarLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.7, 10.8)
+light_color = Color(1, 0.83, 0.55, 1)
+light_energy = 2.6
+omni_range = 9
+
+; Its own mesh hangs below the floor plane; lifted so the plinth sits on the tile.
+[node name="StatueWest" parent="." instance=ExtResource("6_statue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.41, 1.1)
+
+[node name="StatueEast" parent="." instance=ExtResource("6_statue")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.8, 0.41, 1.1)

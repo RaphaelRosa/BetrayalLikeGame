@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://feyyvepaayxp"]
+
+[ext_resource type="ArrayMesh" uid="uid://d2m61a8e0grru" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Landslide_01.res" id="1_2cutv"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_g1fr5"]
+
+[node name="SM_Env_Landslide_01" type="MeshInstance3D" unique_id=1092360803]
+gi_mode = 2
+mesh = ExtResource("1_2cutv")
+surface_material_override/0 = ExtResource("2_g1fr5")
+

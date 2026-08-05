@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bijuvld4722nu"]
+
+[ext_resource type="Texture2D" uid="uid://dw2v4wt5clyp1" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Stucco_Brown_01.png" id="1_24yhe"]
+[ext_resource type="Texture2D" uid="uid://cbnq48fv2ug6m" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Stucco_01_Normals.png" id="2_mtm01"]
+
+[resource]
+resource_name = "Stucco_Brown_01_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_24yhe")
+roughness = 0.8
+normal_enabled = true
+normal_texture = ExtResource("2_mtm01")
+uv1_scale = Vector3(1, 1, 0)

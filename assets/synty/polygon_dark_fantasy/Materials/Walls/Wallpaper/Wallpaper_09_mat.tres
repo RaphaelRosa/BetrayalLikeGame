@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dhywienf3peou"]
+
+[ext_resource type="Texture2D" uid="uid://bfl52l8v8hgyy" path="res://assets/synty/polygon_dark_fantasy/Textures/Wallpaper/PolygonDarkFantasy_Rug_09.png" id="1_ero05"]
+
+[resource]
+resource_name = "Wallpaper_09_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_ero05")
+roughness = 0.8
+uv1_scale = Vector3(1, 1, 0)

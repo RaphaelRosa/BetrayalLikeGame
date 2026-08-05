@@ -1,0 +1,31 @@
+; Guard Post — one cell, three doors. The south wall is the only one left, so it
+; carries the rack and everything else tucks into the two south corners.
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_WeaponRack_01.tscn" id="2_rack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="3_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Stool_01.tscn" id="4_stool"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candle_Stand_01.tscn" id="5_stand"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "guard_post"
+
+[node name="Rack" parent="." instance=ExtResource("2_rack")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 3.2)
+
+[node name="Barrel" parent="." instance=ExtResource("3_barrel")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 0.9, 0, 3.05)
+
+[node name="Stool" parent="." instance=ExtResource("4_stool")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 3.2, 0, 2.9)
+
+[node name="CandleStand" parent="." instance=ExtResource("5_stand")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0.8)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.7, 0.8)
+light_color = Color(1, 0.78, 0.5, 1)
+light_energy = 1.4
+omni_range = 4.5

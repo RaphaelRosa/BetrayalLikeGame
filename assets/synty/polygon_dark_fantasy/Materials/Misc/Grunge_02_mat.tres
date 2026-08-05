@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bsnomds6qauw6"]
+
+[ext_resource type="Texture2D" uid="uid://qvwrpvxf36wv" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Grunge_01.png" id="1_skjyc"]
+[ext_resource type="Texture2D" uid="uid://bun58trlxjtc2" path="res://assets/synty/polygon_dark_fantasy/Textures/Misc/Grunge_01_Normal.png" id="2_tpj0r"]
+
+[resource]
+resource_name = "Grunge_02_mat"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+depth_draw_mode = 1
+albedo_color = Color(0.066037714, 0.066037714, 0.066037714, 0.70980394)
+albedo_texture = ExtResource("1_skjyc")
+metallic = 0.25599998
+roughness = 0.911
+normal_enabled = true
+normal_texture = ExtResource("2_tpj0r")
+uv1_scale = Vector3(1, 1, 0)

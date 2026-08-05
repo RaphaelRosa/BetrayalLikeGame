@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ckjwwkthdsjsp"]
+
+[ext_resource type="ArrayMesh" uid="uid://brl2dw8u0rst" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Wall_Archway_01.res" id="1_jb8go"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="2_2lsx8"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="3_1xmgk"]
+[node name="SM_Bld_Wall_Archway_01" type="MeshInstance3D" unique_id=616221884]
+gi_mode = 2
+mesh = ExtResource("1_jb8go")
+surface_material_override/0 = ExtResource("2_2lsx8")
+surface_material_override/1 = ExtResource("2_2lsx8")
+surface_material_override/2 = ExtResource("3_1xmgk")
+

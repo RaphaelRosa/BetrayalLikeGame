@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://yoibymcnseg8"]
+
+[ext_resource type="Material" uid="uid://dtbcjltrkrnck" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Water_01_mat.tres" id="1_mmh7d"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3ffou"]
+resource_name = "Plane"
+size = Vector2(10, 10)
+subdivide_width = 10
+subdivide_depth = 10
+
+[node name="SM_Env_OceanPlane_01" type="MeshInstance3D" unique_id=273057576]
+cast_shadow = 0
+gi_mode = 2
+mesh = SubResource("PlaneMesh_3ffou")
+surface_material_override/0 = ExtResource("1_mmh7d")
+

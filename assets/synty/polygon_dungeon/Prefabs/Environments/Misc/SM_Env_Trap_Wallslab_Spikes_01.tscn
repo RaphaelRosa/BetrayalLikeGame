@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://gag370m3f3d8"]
+
+[ext_resource type="ArrayMesh" uid="uid://dxnbdpry65j8d" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Trap_Wallslab_Spikes_01.res" id="1_14d0j"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_a0b4m"]
+
+[node name="SM_Env_Trap_Wallslab_Spikes_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_14d0j")
+surface_material_override/0 = ExtResource("2_a0b4m")
+

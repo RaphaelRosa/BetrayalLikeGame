@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cko62xdw2fnf0"]
+
+[ext_resource type="ArrayMesh" uid="uid://cvma8iq5sm70w" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Wood_Platform_01.res" id="1_4y4r7"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_s5ncv"]
+
+[node name="SM_Env_Wood_Platform_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_4y4r7")
+surface_material_override/0 = ExtResource("2_s5ncv")
+

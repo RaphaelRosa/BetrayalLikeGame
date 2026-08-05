@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dlbuww0diftk3"]
+
+[ext_resource type="ArrayMesh" uid="uid://bwsh28w33j02r" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Crate_Metal_Open_01.res" id="1_tth81"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_3n05i"]
+
+[node name="SM_Prop_Crate_Metal_Open_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_tth81")
+surface_material_override/0 = ExtResource("2_3n05i")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cc4e23yueawp4"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgyuuvuk75qyv" path="res://assets/synty/polygon_dungeon/Models/SM_Env_Ground_Pit_01.res" id="1_vwhp3"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_qal2b"]
+
+[node name="SM_Env_Ground_Pit_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_vwhp3")
+surface_material_override/0 = ExtResource("2_qal2b")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://cuq52ypssffwn"]
+
+[ext_resource type="ArrayMesh" uid="uid://cxj6su51gex48" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Lantern_02.res" id="1_tq0mp"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_w5n2p"]
+
+[node name="SM_Prop_Lantern_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_tq0mp")
+surface_material_override/0 = ExtResource("2_w5n2p")
+

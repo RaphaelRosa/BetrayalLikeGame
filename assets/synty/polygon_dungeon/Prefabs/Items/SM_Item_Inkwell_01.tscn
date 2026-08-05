@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://3huk6s8h5c3o"]
+
+[ext_resource type="ArrayMesh" uid="uid://clqjnhgnvwgvo" path="res://assets/synty/polygon_dungeon/Models/SM_Item_Inkwell_01.res" id="1_kspxr"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_vhygv"]
+
+[node name="SM_Item_Inkwell_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_kspxr")
+surface_material_override/0 = ExtResource("2_vhygv")
+

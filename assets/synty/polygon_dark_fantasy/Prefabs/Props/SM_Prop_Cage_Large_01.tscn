@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d4fp7rh61a48"]
+
+[ext_resource type="ArrayMesh" uid="uid://0bi4ugpiud3n" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Prop_Cage_Large_01.res" id="1_uakc7"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_7xo7c"]
+[ext_resource type="ArrayMesh" uid="uid://dnhpeihilp6b5" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Prop_Cage_Large_01_Door_01.res" id="3_7xo7c"]
+[node name="SM_Prop_Cage_Large_01" type="MeshInstance3D" unique_id=438263650]
+gi_mode = 2
+mesh = ExtResource("1_uakc7")
+surface_material_override/0 = ExtResource("2_7xo7c")
+
+[node name="SM_Prop_Cage_Large_01_Door_01" type="MeshInstance3D" parent="." unique_id=1498784368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63607407, 0.9844394, 1.5768287)
+gi_mode = 2
+mesh = ExtResource("3_7xo7c")
+surface_material_override/0 = ExtResource("2_7xo7c")
+

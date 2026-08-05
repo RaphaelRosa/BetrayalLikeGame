@@ -124,13 +124,19 @@ func taken_characters(excluding_slot_id: int = -1) -> Array[StringName]:
 	return taken
 
 
+## Whether the host may start.
+##
+## Only HUMAN seats are asked for a character. An AI seat is deliberately holding
+## none in the lobby — it is dealt one out of whatever is left the instant the
+## match begins ([method _server_assign_missing_characters]) — so requiring one
+## here would mean no match could ever start.
 func can_start_match() -> bool:
 	if phase != Phase.LOBBY or slots.size() != seat_count:
 		return false
 	for slot in slots:
-		if slot.character_id == &"":
-			return false
-		if slot.is_human() and not slot.is_ready:
+		if not slot.is_human():
+			continue
+		if slot.character_id == &"" or not slot.is_ready:
 			return false
 	return true
 
@@ -216,7 +222,10 @@ func server_open_lobby(host_name: String, requested_seats: int = NetConfig.DEFAU
 	slots[0].is_ready = false
 	_seated_peers[NetConfig.HOST_PEER_ID] = true
 
-	_server_assign_missing_characters()
+	# The host gets one because the host is a human. Every other seat is an AI and
+	# is deliberately left empty-handed until the match starts — see
+	# [method _server_deal_character].
+	_server_deal_character(slots[0])
 	phase = Phase.LOBBY
 	_server_broadcast()
 
@@ -225,8 +234,9 @@ func server_return_to_lobby() -> void:
 	if not Net.is_server():
 		return
 	for slot in slots:
-		# Characters carry over between matches; readiness does not.
+		# A human's character carries over between matches; readiness does not.
 		slot.is_ready = slot.is_ai()
+	_server_release_ai_characters()
 	phase = Phase.LOBBY
 	_peers_in_scene.clear()
 	_scene_barrier_released = false
@@ -258,18 +268,52 @@ func _find_free_seat() -> PlayerSlot:
 	return null
 
 
+## Hands every seat still without a character one of whatever is left.
+##
+## [b]Called at the START of a match and nowhere else.[/b] An AI seat holds no
+## character for the whole of the lobby, on purpose: seats are filled by AI by
+## default and there are only eight characters, so a table of six that assigned on
+## sight would have locked five of them away from the humans who had not arrived
+## yet. A player must never be told they cannot be The Warden because nobody is
+## sitting in seat four.
+##
+## Humans are served first regardless, since by here every human already has one
+## — see [method can_start_match], which will not let a match begin otherwise.
 func _server_assign_missing_characters() -> void:
-	var rng := RandomNumberGenerator.new()
 	for slot in slots:
-		if slot.character_id != &"":
-			continue
-		var free := Catalog.all_ids().filter(
-			func(id: StringName) -> bool: return not taken_characters().has(id)
-		)
-		if free.is_empty():
-			push_error("Session: character catalog is smaller than NetConfig.MAX_PLAYERS")
-			return
-		slot.character_id = free[rng.randi_range(0, free.size() - 1)]
+		_server_deal_character(slot)
+
+
+## Gives one seat a character out of whatever nobody is holding.
+##
+## Cannot fail in practice: [code]Catalog[/code] is validated to hold at least
+## [constant NetConfig.MAX_PLAYERS] characters and a table is never larger than
+## that, so there is always one left for the seat being dealt to.
+##
+## Dealt to a HUMAN the moment it sits down, and to an AI only when the match
+## starts. That asymmetry is the rule — a player is never made to wait behind an
+## empty seat for a character.
+func _server_deal_character(slot: PlayerSlot) -> void:
+	if slot.character_id != &"":
+		return
+	var free := Catalog.all_ids().filter(
+		func(id: StringName) -> bool: return not taken_characters().has(id)
+	)
+	if free.is_empty():
+		push_error("Session: character catalog is smaller than NetConfig.MAX_PLAYERS")
+		return
+	slot.character_id = free[RandomNumberGenerator.new().randi_range(0, free.size() - 1)]
+
+
+## Takes back every character no human is holding.
+##
+## Run whenever the lobby is (re)entered. A character an AI ended the last match
+## with belongs to nobody now, and leaving it claimed would shrink the pool a
+## little more after every match until a returning player could not pick at all.
+func _server_release_ai_characters() -> void:
+	for slot in slots:
+		if slot.is_ai():
+			slot.character_id = &""
 
 
 func _on_peer_joined(_peer_id: int) -> void:
@@ -286,11 +330,18 @@ func _on_peer_left(peer_id: int) -> void:
 	_peers_in_scene.erase(peer_id)
 	var slot := get_slot_for_peer(peer_id)
 	if slot != null:
-		# Drop-out: the seat keeps its character and is taken over by an AI, so
-		# the table always seats exactly seat_count players, mid-match included.
+		# Drop-out: an AI takes the seat over, so the table always seats exactly
+		# seat_count players, mid-match included.
+		#
+		# Whether the character goes with it depends on where we are, and the two
+		# answers are opposites for good reasons. MID-MATCH the seat MUST keep it:
+		# there is a pawn on the board built from it, with wounds and a satchel, and
+		# it belongs to the seat rather than to whoever was driving it. In the LOBBY
+		# there is no pawn, and holding a character for a player who has left would
+		# lock it away from the next one to arrive.
 		var character := slot.character_id
 		_make_ai(slot)
-		slot.character_id = character
+		slot.character_id = character if phase != Phase.LOBBY else &""
 		_server_broadcast()
 	# A departure can complete a pending scene-load barrier.
 	_server_check_scene_barrier()
@@ -345,12 +396,22 @@ func _server_seat_peer(peer_id: int, requested_name: String) -> void:
 		_server_reject(peer_id, "Match is full (%d/%d players)." % [seat_count, seat_count])
 		return
 
-	var character := slot.character_id # Taking over an AI keeps its character.
+	# Taking over an AI keeps whatever it was holding — which mid-match is the
+	# character its pawn is already built from, and in the lobby is nothing at all,
+	# because AI seats do not claim one until a match starts. So a player arriving
+	# in a lobby always has the whole remaining pool to choose from.
+	var character := slot.character_id
 	slot.peer_id = peer_id
 	slot.display_name = _sanitize_name(requested_name, slot.slot_id)
 	slot.character_id = character
 	slot.is_ready = false
 	_seated_peers[peer_id] = true
+
+	# A human always arrives holding something. Mid-match the seat already has one
+	# (its pawn is built from it); in the lobby it has none, and dealing one here
+	# means a player can ready up the moment they sit down rather than being
+	# stopped by a form they did not know they had to fill in.
+	_server_deal_character(slot)
 
 	if phase == Phase.IN_GAME:
 		# Mid-match drop-in: the newcomer must confirm its scene like everyone
@@ -404,7 +465,10 @@ func _server_set_seat_count(peer_id: int, count: int) -> void:
 		return # Too many humans seated; leave the table untouched.
 
 	seat_count = count
-	_server_assign_missing_characters()
+	# Resizing adds and removes AI seats, and an AI seat holds no character in the
+	# lobby — so there is nothing to assign, and a seat that has just been vacated
+	# by a shrink must give its character back to the pool.
+	_server_release_ai_characters()
 	_server_broadcast()
 
 
@@ -433,10 +497,16 @@ func _server_shrink_table(count: int) -> bool:
 	for i in displaced.size():
 		var from := displaced[i]
 		var to := vacancies[i]
-		# The human moves; the character belongs to the seat and stays put.
+		# The player takes their pick with them, character included. This only ever
+		# runs in the lobby — a table cannot be resized mid-match — so there is no
+		# pawn built from it yet and nothing is being moved out from under the
+		# board. The seat they are moving INTO is an AI seat, which holds no
+		# character to be overwritten. Leaving the pick behind would silently undo
+		# a choice somebody had already made because the host resized the table.
 		to.peer_id = from.peer_id
 		to.display_name = from.display_name
 		to.is_ready = from.is_ready
+		to.character_id = from.character_id
 
 	slots.resize(count)
 	return true
@@ -447,6 +517,10 @@ func _server_start_match(peer_id: int) -> void:
 		return # Only the host may start.
 	if not can_start_match():
 		return
+	# The one place AI seats are dealt characters. Every human has already chosen,
+	# so this only ever picks out of what nobody wanted — which is the whole point
+	# of leaving it until now.
+	_server_assign_missing_characters()
 	match_seed = randi()
 	phase = Phase.IN_GAME
 	_peers_in_scene.clear()

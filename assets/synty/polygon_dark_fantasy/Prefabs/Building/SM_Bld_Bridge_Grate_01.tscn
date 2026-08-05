@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://4mn8y7ra2k37"]
+
+[ext_resource type="ArrayMesh" uid="uid://dv22eyjst6nal" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Bridge_Grate_01.res" id="1_jti3c"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_0u7iy"]
+
+[node name="SM_Bld_Bridge_Grate_01" type="MeshInstance3D" unique_id=782185882]
+gi_mode = 2
+mesh = ExtResource("1_jti3c")
+surface_material_override/0 = ExtResource("2_0u7iy")
+

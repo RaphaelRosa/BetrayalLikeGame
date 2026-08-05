@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bcrco27el1vdv"]
+
+[ext_resource type="ArrayMesh" uid="uid://7eo0i32xfjcn" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Env_Vine_08.res" id="1_gbk0c"]
+[ext_resource type="Material" uid="uid://dl1tkwwp12d1w" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Vines_01_mat.tres" id="2_0q34v"]
+
+[node name="SM_Env_Vine_08" type="MeshInstance3D" unique_id=2115486782]
+gi_mode = 2
+mesh = ExtResource("1_gbk0c")
+surface_material_override/0 = ExtResource("2_0q34v")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7ia11wvejyy3"]
+
+[ext_resource type="ArrayMesh" uid="uid://b04ic1lveppfk" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Goblin_Tower_01.res" id="1_ojjmq"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_ys8eb"]
+
+[node name="SM_Prop_Goblin_Tower_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_ojjmq")
+surface_material_override/0 = ExtResource("2_ys8eb")
+

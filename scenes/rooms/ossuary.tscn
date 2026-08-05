@@ -1,0 +1,46 @@
+; The Ossuary — two tombs down the west wall and everything anybody ever swept
+; into a corner.
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_01.tscn" id="2_tomb1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_02.tscn" id="3_tomb2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Skull_Pile_01.tscn" id="4_skulls1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Skull_Pile_03.tscn" id="5_skulls3"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bone_Pile_01.tscn" id="6_bones"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Tomb_Stone_02.tscn" id="7_stone"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candelabra_Small_01.tscn" id="8_candles"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "ossuary"
+
+[node name="TombNorth" parent="." instance=ExtResource("2_tomb1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.01, 2)
+
+[node name="TombSouth" parent="." instance=ExtResource("3_tomb2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 5.8)
+
+[node name="SkullsNorth" parent="." instance=ExtResource("4_skulls1")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 6.9, 0.07, 1.2)
+
+[node name="SkullsSouth" parent="." instance=ExtResource("5_skulls3")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 6.9, 0.08, 6.5)
+
+[node name="Bones" parent="." instance=ExtResource("6_bones")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 3.2, 0.12, 7)
+
+[node name="BonesTwo" parent="." instance=ExtResource("6_bones")]
+transform = Transform3D(-0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, -0.9397, 5.2, 0.12, 0.95)
+
+[node name="Headstone" parent="." instance=ExtResource("7_stone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, 4)
+
+[node name="Candles" parent="." instance=ExtResource("8_candles")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 4)
+light_color = Color(0.74, 0.85, 1, 1)
+light_energy = 1.6
+omni_range = 7

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cnufsiuvmr6eo"]
+
+[ext_resource type="ArrayMesh" uid="uid://chjm5ofbild1c" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Ruin_01_ALT.res" id="1_5t2pg"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_8151y"]
+[node name="SM_Bld_Ruin_01_ALT" type="MeshInstance3D" unique_id=1649096035]
+gi_mode = 2
+mesh = ExtResource("1_5t2pg")
+surface_material_override/0 = ExtResource("2_8151y")
+

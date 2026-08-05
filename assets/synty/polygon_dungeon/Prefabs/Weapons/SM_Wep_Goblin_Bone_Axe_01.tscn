@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b73xcoglw38go"]
+
+[ext_resource type="ArrayMesh" uid="uid://c34j36kbo2igy" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Goblin_Bone_Axe_01.res" id="1_b7g7f"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_bgjee"]
+
+[node name="SM_Wep_Goblin_Bone_Axe_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_b7g7f")
+surface_material_override/0 = ExtResource("2_bgjee")
+

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://brw6cyoss7j2s"]
+
+[ext_resource type="ArrayMesh" uid="uid://citrc0gsknvbk" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Barrel_03.res" id="1_abch7"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_hccbp"]
+
+[node name="SM_Prop_Barrel_03" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_abch7")
+surface_material_override/0 = ExtResource("2_hccbp")
+

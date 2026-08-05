@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjyg1uvjvjuvt"]
+
+[ext_resource type="ArrayMesh" uid="uid://b1pgaljnhkte8" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Wall_Window_Huge_02.res" id="1_hhclh"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_rpdx8"]
+[ext_resource type="Material" uid="uid://y2gba4kps13y" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_02_mat.tres" id="3_yrmre"]
+[ext_resource type="ArrayMesh" uid="uid://bykv0mgsfxdcw" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Wall_Window_Huge_02_Glass_01.res" id="4_rpdx8"]
+[ext_resource type="Material" uid="uid://bb25luobgc36c" path="res://assets/synty/polygon_dark_fantasy/Materials/WindowGlass/Window_Glass_04_mat.tres" id="5_52eiw"]
+
+[node name="SM_Bld_Wall_Window_Huge_02" type="MeshInstance3D" unique_id=174883828]
+gi_mode = 2
+mesh = ExtResource("1_hhclh")
+surface_material_override/0 = ExtResource("2_rpdx8")
+surface_material_override/1 = ExtResource("3_yrmre")
+surface_material_override/2 = ExtResource("3_yrmre")
+
+[node name="SM_Bld_Wall_Window_Huge_02_Glass_01" type="MeshInstance3D" parent="." unique_id=74252418]
+gi_mode = 2
+mesh = ExtResource("4_rpdx8")
+surface_material_override/0 = ExtResource("5_52eiw")

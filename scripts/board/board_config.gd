@@ -62,6 +62,28 @@ const TILE_INSET := 0.22
 const DOOR_WIDTH_RATIO := 0.55
 const DOOR_THICKNESS := 0.07
 
+## Radius of the circle pieces sharing a tile stand on, as a fraction of the
+## room's shorter side.
+const PAWN_RING_RATIO := 0.26
+
+## How much floor a standing piece needs to itself, in metres. A shade wider than
+## the placeholder capsule, because the authored models are people with shoulders
+## and the point of the margin is that a piece looks like it CLEARED the barrel.
+##
+## Everything in [RoomNav] is a field of piece centres, which is what this buys:
+## walls and props are grown by this on the way in, so a path through the field is
+## already a path a body fits down.
+const PIECE_RADIUS := 0.42
+
+## How far apart two pieces sharing a tile must end up, in metres — a base's width,
+## so the discs touch and never overlap. Overlapping bases are the one crowding
+## artefact a player reads as a bug rather than as a crowd.
+const PAWN_APART := 1.05
+
+## How far in from a room's far corner dropped items are piled, as a fraction of
+## a cell.
+const DROPPED_CORNER_RATIO := 0.42
+
 #endregion
 
 
@@ -124,6 +146,20 @@ static func world_to_cell(point: Vector3) -> Vector2i:
 	return Vector2i(floori(point.x / CELL_SIZE), floori(point.z / CELL_SIZE))
 
 
+## Distance along a ray to the floor plane, or -1.0 if it never gets there —
+## parallel to the floor, or pointing away from it.
+##
+## Every floor surface is at [code]y == 0[/code], so this is the whole of the
+## maths behind clicking on the board: no collision shapes, no physics bodies,
+## and nothing for a room's art to accidentally block. Feed the point it gives
+## you to [method world_to_cell] and ask [BoardGrid] what is there.
+static func ray_floor_distance(from: Vector3, direction: Vector3) -> float:
+	if is_zero_approx(direction.y):
+		return -1.0
+	var distance := -from.y / direction.y
+	return distance if distance >= 0.0 else -1.0
+
+
 ## Centre of a whole rectangle of cells, on the floor plane.
 static func rect_center(rect: Rect2i, y: float = 0.0) -> Vector3:
 	return Vector3(
@@ -138,9 +174,84 @@ static func rect_extents(rect: Rect2i) -> Vector3:
 	return Vector3(rect.size.x * CELL_SIZE, 0.0, rect.size.y * CELL_SIZE)
 
 
+## Where a piece stands inside a room.
+##
+## A [Pawn] is in a ROOM, not on a cell, so several of them routinely share one
+## tile. They are spread around its centre on a small circle, indexed by a stable
+## order, so nobody is drawn inside anybody else. Purely presentational — the
+## simulation only ever knows which room a piece is in.
+static func pawn_stand(rect: Rect2i, index: int, count: int, y: float = 0.0) -> Vector3:
+	var center := rect_center(rect, y)
+	if count <= 1:
+		return center
+	var angle := TAU * float(index) / float(count)
+	return center + Vector3(cos(angle), 0.0, sin(angle)) * pawn_ring(rect, count)
+
+
+## Radius of the circle [method pawn_stand] arranges a crowd on.
+##
+## [b]The ring answers to the crowd, not only to the tile.[/b] A fraction of the
+## room is the look wanted — pieces gathered near the middle of a hall rather than
+## backed against its walls — but a fixed fraction seats a fixed number, and six
+## pieces on a one-cell room's ring stood inside each other. Neighbours on a ring
+## of N are [code]2 * r * sin(PI / N)[/code] apart, so the second term is that
+## solved for the radius at which their bases stop overlapping.
+##
+## Clamped to what the room actually has, so the answer to "six will not fit" is
+## never "then stand in the wall" — [RoomNav] takes it from there and moves the
+## ones the dressing is under.
+static func pawn_ring(rect: Rect2i, count: int) -> float:
+	if count <= 1:
+		return 0.0
+	# Sized off the SHORTER side, so a long corridor spreads its pieces no wider
+	# than it is deep and none of them end up standing in a wall.
+	var short := float(mini(rect.size.x, rect.size.y)) * CELL_SIZE
+	var wanted := short * PAWN_RING_RATIO
+	var needed := PAWN_APART / (2.0 * sin(PI / float(count)))
+	var room_for := short * 0.5 - (TILE_INSET + WALL_THICKNESS + PIECE_RADIUS)
+	return minf(maxf(wanted, needed), maxf(room_for, 0.0))
+
+
+## Where things left on a room's floor are piled.
+##
+## Off to one corner rather than the middle, because the middle is where the
+## pieces stand — a pile under somebody's feet reads as part of them.
+static func dropped_spot(rect: Rect2i, y: float = 0.0) -> Vector3:
+	var inset := CELL_SIZE * DROPPED_CORNER_RATIO
+	var corner := cell_corner(rect.position + rect.size, y)
+	return corner - Vector3(inset, 0.0, inset)
+
+
 ## Turns a grid step into its world direction on the floor plane.
 static func step_to_world(direction: int) -> Vector3:
 	var grid_step := step(direction)
 	return Vector3(grid_step.x, 0.0, grid_step.y)
+
+
+## Where a room's own authored space lands on the board once placed.
+##
+## Room art is built unrotated with its footprint starting at the grid origin —
+## the same space [RoomDef] doors are written in. This is the transform that puts
+## it where [param origin] and [param rotation] say, and it is the ONLY place
+## that maths is written down. [param size] is the room's UNROTATED footprint.
+##
+## Composes with the cell maths above rather than duplicating it: for every cell,
+## [code]room_transform(...) * cell_center(cell)[/code] equals
+## [code]cell_center(origin + rotate_cell(cell, size, rotation))[/code], which is
+## what the `--board` harness asserts.
+static func room_transform(size: Vector2i, origin: Vector2i, rotation: int) -> Transform3D:
+	var turns := posmod(rotation, ROTATIONS)
+	# Quarter turns are clockwise on the grid, which is negative about world +Y.
+	var basis := Basis(Vector3.UP, -TAU * 0.25 * turns)
+	var span_x := size.x * CELL_SIZE
+	var span_z := size.y * CELL_SIZE
+	# Turning about the origin sweeps the footprint out of the +X/+Z quadrant.
+	# This brings its minimum corner back to (0,0) before the placement offset.
+	var correction := Vector3.ZERO
+	match turns:
+		1: correction = Vector3(span_z, 0.0, 0.0)
+		2: correction = Vector3(span_x, 0.0, span_z)
+		3: correction = Vector3(0.0, 0.0, span_x)
+	return Transform3D(basis, correction + cell_corner(origin))
 
 #endregion

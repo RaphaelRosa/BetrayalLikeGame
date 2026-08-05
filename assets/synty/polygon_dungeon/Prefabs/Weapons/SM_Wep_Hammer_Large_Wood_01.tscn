@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://7w5v3un00gxo"]
+
+[ext_resource type="ArrayMesh" uid="uid://dremst0ax3piv" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Hammer_Large_Wood_01.res" id="1_h3dkd"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_y3n3o"]
+
+[node name="SM_Wep_Hammer_Large_Wood_01" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_h3dkd")
+surface_material_override/0 = ExtResource("2_y3n3o")
+

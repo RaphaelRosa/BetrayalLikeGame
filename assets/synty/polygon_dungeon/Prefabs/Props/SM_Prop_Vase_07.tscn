@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqc0i2wxs7kwm"]
+
+[ext_resource type="ArrayMesh" uid="uid://dtrc164uh466y" path="res://assets/synty/polygon_dungeon/Models/SM_Prop_Vase_07.res" id="1_4k735"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_bks8i"]
+
+[node name="SM_Prop_Vase_07" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_4k735")
+surface_material_override/0 = ExtResource("2_bks8i")
+

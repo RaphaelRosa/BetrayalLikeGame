@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bkcdvipcaffw4"]
+
+[ext_resource type="ArrayMesh" uid="uid://c0ai4x30qiag8" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Bld_Topper_Base_03.res" id="1_duq2q"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_daw6s"]
+
+[node name="SM_Bld_Topper_Base_03" type="MeshInstance3D" unique_id=1118331399]
+gi_mode = 2
+mesh = ExtResource("1_duq2q")
+surface_material_override/0 = ExtResource("2_daw6s")
+

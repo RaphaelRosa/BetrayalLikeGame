@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://blmvd7253k4db"]
+
+[ext_resource type="ArrayMesh" uid="uid://tx8h2sif0pvv" path="res://assets/synty/polygon_dungeon/Models/SM_Env_GlowingOrb_04.res" id="1_h8068"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_86t6q"]
+
+[node name="SM_Env_GlowingOrb_04" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_h8068")
+surface_material_override/0 = ExtResource("2_86t6q")
+

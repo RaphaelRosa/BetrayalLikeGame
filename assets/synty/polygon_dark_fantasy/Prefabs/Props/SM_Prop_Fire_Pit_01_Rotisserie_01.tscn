@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c8c4rjhdudxf1"]
+
+[ext_resource type="ArrayMesh" uid="uid://duaj0gvlnymq1" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Fire_Pit_01_Rotisserie_01.res" id="1_mhkxa"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_sj6k6"]
+[ext_resource type="ArrayMesh" uid="uid://cllp7hoyxw4vs" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Fire_Pit_01_Rotisserie_01_Pig.res" id="3_sj6k6"]
+
+[node name="SM_Prop_Fire_Pit_01_Rotisserie_01" type="MeshInstance3D" unique_id=1563156427]
+gi_mode = 2
+mesh = ExtResource("1_mhkxa")
+surface_material_override/0 = ExtResource("2_sj6k6")
+
+[node name="SM_Prop_Fire_Pit_01_Rotisserie_01_Pig" type="MeshInstance3D" parent="." unique_id=1050390593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3184097, 1.3237752, 0.06596469)
+gi_mode = 2
+mesh = ExtResource("3_sj6k6")
+surface_material_override/0 = ExtResource("2_sj6k6")
+

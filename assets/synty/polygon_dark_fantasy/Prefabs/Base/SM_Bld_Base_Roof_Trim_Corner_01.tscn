@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ciau5sbus1ff0"]
+
+[ext_resource type="ArrayMesh" uid="uid://botaxpl0ydi0n" path="res://assets/Synty/PolygonDarkFantasy/Models/Base/extracted/SM_Bld_Base_Roof_Trim_Corner_01.res" id="1_bnbgk"]
+[ext_resource type="Material" uid="uid://ses7qtgtqyxd" path="res://assets/synty/polygon_dark_fantasy/Materials/Walls/Brick_Small_01_mat.tres" id="2_ngd18"]
+
+[node name="SM_Bld_Base_Roof_Trim_Corner_01" type="MeshInstance3D" unique_id=1072015400]
+gi_mode = 2
+mesh = ExtResource("1_bnbgk")
+surface_material_override/0 = ExtResource("2_ngd18")
+

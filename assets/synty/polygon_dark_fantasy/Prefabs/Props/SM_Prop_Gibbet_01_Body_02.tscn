@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dv35da07accd2"]
+
+[ext_resource type="ArrayMesh" uid="uid://bcf72yyhimq3g" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Gibbet_01_Body_02.res" id="1_pdujg"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_pjydy"]
+
+[node name="SM_Prop_Gibbet_01_Body_02" type="MeshInstance3D" unique_id=484566127]
+gi_mode = 2
+mesh = ExtResource("1_pdujg")
+surface_material_override/0 = ExtResource("2_pjydy")
+

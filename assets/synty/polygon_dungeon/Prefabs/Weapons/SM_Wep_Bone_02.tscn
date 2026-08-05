@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8smsk8v22hp6"]
+
+[ext_resource type="ArrayMesh" uid="uid://dyl3c02fibsgk" path="res://assets/synty/polygon_dungeon/Models/SM_Wep_Bone_02.res" id="1_210td"]
+[ext_resource type="Material" uid="uid://dqhxcvoo6n4sc" path="res://assets/synty/polygon_dungeon/Materials/Dungeon_Material_01_mat.tres" id="2_qm04c"]
+
+[node name="SM_Wep_Bone_02" type="MeshInstance3D"]
+gi_mode = 2
+mesh = ExtResource("1_210td")
+surface_material_override/0 = ExtResource("2_qm04c")
+

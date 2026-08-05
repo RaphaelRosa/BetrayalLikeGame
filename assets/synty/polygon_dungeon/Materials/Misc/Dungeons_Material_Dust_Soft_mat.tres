@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://c5gxqdmhsrb2a"]
+
+[ext_resource type="Texture2D" uid="uid://cjpe53e81nh0f" path="res://assets/synty/polygon_dungeon/Textures/Misc/Dungeons_Texture_Soft_Particle.png" id="1_j5rxb"]
+
+[resource]
+resource_name = "Dungeons_Material_Dust_Soft_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_j5rxb")
+roughness = 0.5
+uv1_scale = Vector3(1, 1, 0)

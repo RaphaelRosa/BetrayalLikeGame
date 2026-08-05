@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://b02b1x2sqmkif"]
+
+[ext_resource type="Texture2D" uid="uid://kd8lcf4mqpvt" path="res://assets/synty/polygon_dungeon/Textures/Alternatives/Dungeons_Texture_02_C.png" id="1_gywk2"]
+[ext_resource type="Texture2D" uid="uid://ccyj6sluvb047" path="res://assets/synty/polygon_dungeon/Textures/Emmisive/Emmisive_04.png" id="2_w7jee"]
+
+[resource]
+resource_name = "Dungeon_Material_02_C_mat"
+depth_draw_mode = 1
+albedo_texture = ExtResource("1_gywk2")
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_operator = 1
+emission_texture = ExtResource("2_w7jee")
+uv1_scale = Vector3(1, 1, 0)

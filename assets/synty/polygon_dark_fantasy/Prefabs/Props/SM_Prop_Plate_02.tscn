@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bcd0dqv0qe1hj"]
+
+[ext_resource type="ArrayMesh" uid="uid://ua5mu87a0gut" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Plate_02.res" id="1_keiog"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_6r5y4"]
+
+[node name="SM_Prop_Plate_02" type="MeshInstance3D" unique_id=699722292]
+gi_mode = 2
+mesh = ExtResource("1_keiog")
+surface_material_override/0 = ExtResource("2_6r5y4")
+

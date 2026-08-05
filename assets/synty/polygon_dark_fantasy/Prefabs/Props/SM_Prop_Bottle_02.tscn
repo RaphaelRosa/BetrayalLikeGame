@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cf1hie1g1htl1"]
+
+[ext_resource type="ArrayMesh" uid="uid://ddrrgtrrl16nj" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Bottle_02.res" id="1_eakfw"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_hmeiw"]
+
+[node name="SM_Prop_Bottle_02" type="MeshInstance3D" unique_id=306363165]
+gi_mode = 2
+mesh = ExtResource("1_eakfw")
+surface_material_override/0 = ExtResource("2_hmeiw")
+

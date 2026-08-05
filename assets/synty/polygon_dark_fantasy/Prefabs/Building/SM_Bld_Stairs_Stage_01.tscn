@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://yq585sfqrejb"]
+
+[ext_resource type="ArrayMesh" uid="uid://capaeolloo0ev" path="res://assets/synty/polygon_dark_fantasy/Models/extracted/SM_Bld_Stairs_Stage_01.res" id="1_op160"]
+[ext_resource type="Material" uid="uid://bu2x5orxdspn8" path="res://assets/synty/polygon_dark_fantasy/Materials/Misc/Stone_02_mat.tres" id="2_nrja2"]
+[node name="SM_Bld_Stairs_Stage_01" type="MeshInstance3D" unique_id=5730777]
+gi_mode = 2
+mesh = ExtResource("1_op160")
+surface_material_override/0 = ExtResource("2_nrja2")
+

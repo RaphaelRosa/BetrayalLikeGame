@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cf4lub4mwimw5"]
+
+[ext_resource type="ArrayMesh" uid="uid://cofyffgjcyaxl" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Desk_Reading_01.res" id="1_cq4c7"]
+[ext_resource type="Material" uid="uid://dmgr6oke0mvkm" path="res://assets/synty/polygon_dark_fantasy/Materials/Alts/PolygonDarkFantasy_01_A_mat.tres" id="2_om23b"]
+[ext_resource type="ArrayMesh" uid="uid://dtmgcie2xm2be" path="res://assets/Synty/PolygonDarkFantasy/Models/extracted/SM_Prop_Desk_Reading_01_Lid_01.res" id="3_om23b"]
+
+[node name="SM_Prop_Desk_Reading_01" type="MeshInstance3D" unique_id=698778607]
+gi_mode = 2
+mesh = ExtResource("1_cq4c7")
+surface_material_override/0 = ExtResource("2_om23b")
+
+[node name="SM_Prop_Desk_Reading_01_Lid_01" type="MeshInstance3D" parent="." unique_id=2072822087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02014711, 1.1851711, -0.2544898)
+gi_mode = 2
+mesh = ExtResource("3_om23b")
+surface_material_override/0 = ExtResource("2_om23b")
+
