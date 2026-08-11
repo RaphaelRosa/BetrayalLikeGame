@@ -1,0 +1,68 @@
+; The Rookery — no bird prop in the pack, so the birds are told by their furniture:
+; hung cages and a tall aviary at the far end, ropes and a chain continuing the
+; tower upward the way Bell Tower's rope does, and the droppings-and-leavings
+; clutter of bone piles and a dropped carcass under the west-wall perch.
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Cage_Small_01.tscn" id="2_cage_small"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Cage_Large_01.tscn" id="3_cage_large"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Rope_Hanging_01.tscn" id="4_rope"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chain_01.tscn" id="5_chain"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bone_Pile_01.tscn" id="6_bones"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Animal_Dead_01.tscn" id="7_carcass"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Sack_01.tscn" id="8_sack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Crate_01.tscn" id="9_crate"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Torch_01.tscn" id="10_torch"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "rookery"
+
+[node name="Crate" parent="." instance=ExtResource("9_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0.9)
+
+[node name="CageOnCrate" parent="." instance=ExtResource("2_cage_small")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.9, 0.7, 0.96)
+
+[node name="CageEastCellOne" parent="." instance=ExtResource("2_cage_small")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.12, 1.6, 1.5)
+
+[node name="CageEastCellTwo" parent="." instance=ExtResource("2_cage_small")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.12, 1.6, 6.5)
+
+[node name="AviaryCage" parent="." instance=ExtResource("3_cage_large")]
+transform = Transform3D(-0.7071, 0.0, -0.7071, 0.0, 1.0, 0.0, 0.7071, 0.0, -0.7071, 2.1, 0.0, 6.1)
+
+[node name="PerchRopeOne" parent="." instance=ExtResource("4_rope")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.6, 2.5)
+
+[node name="PerchRopeTwo" parent="." instance=ExtResource("4_rope")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 2.6, 5.5)
+
+[node name="CageChain" parent="." instance=ExtResource("5_chain")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.4, 6)
+
+[node name="BonePileCellOne" parent="." instance=ExtResource("6_bones")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 3.2)
+
+[node name="BonePileCellTwo" parent="." instance=ExtResource("6_bones")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, 7.2)
+
+[node name="DroppedPrey" parent="." instance=ExtResource("7_carcass")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 2.7)
+
+[node name="NestSackOne" parent="." instance=ExtResource("8_sack")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 2.5, 0.02, 0.8)
+
+[node name="NestSackTwo" parent="." instance=ExtResource("8_sack")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.0, 0.02, 1.0)
+
+[node name="Torch" parent="." instance=ExtResource("10_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.7, 0, 4)
+
+[node name="TorchLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.1, 4)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 2.4
+omni_range = 7

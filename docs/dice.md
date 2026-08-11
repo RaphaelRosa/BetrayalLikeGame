@@ -169,7 +169,7 @@ an AI presses its own after a think delay. The server still rolls; it simply doe
 not roll until it is asked. Between the faces going out and the rung being
 broadcast there is a deliberate `MatchController.ROLL_BEAT`, so the dice land, sit
 there long enough to be added up, and only then mean something. See
-[ui.md](ui.md) §5 for the three states a card passes through and what tells them
+[ui.md](ui.md) §6 for the three states a card passes through and what tells them
 apart.
 
 Three things are deliberately **not** on the wire:
@@ -225,10 +225,14 @@ cards roll whatever they name, for whatever they name it for, and act on the run
 the total reached — [events.md](events.md) §4 is the shape.
 
 **Scoring is still the placeholder it always was** — a turn is worth what the seat
-rolls at the end of it regardless of what was done with the turn. What is no
-longer a placeholder is anything underneath it: the machinery is exercised on
-every turn of every match, and the event deck is now a second, much more varied
-caller of the same two doors.
+rolls at the end of it — **except a turn that drew a card, which throws no score
+dice at all and is worth the card**. The discovery ritual ends card → curse roll
+→ transition, and a trait roll thrown after the curse roll read as the card's
+dice landing out of order. `_card_turn` mirrors the decision on every peer
+(cleared by `_clt_begin_turn`, set by `_clt_draw_card`), and `--flow` asserts
+nothing rolls once a turn's card is done. The machinery still gets exercised on
+every cardless turn, and the event deck is a second, much more varied caller of
+the same two doors.
 
 The points do not cross the wire. They are `last_roll.total()`, and the roll was
 already broadcast.

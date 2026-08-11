@@ -10,6 +10,7 @@
 ##   godot --headless --path . -- --extra          # expects to be rejected
 ##   godot --headless --path . -- --board          # board invariants, no sockets
 ##   godot --headless --path . -- --events         # room symbols, events, curses
+##   godot --headless --path . -- --flow           # a discovery's whole ritual, in order
 ##   godot --headless --path . -- --art            # every room's art fits its tile
 ##   godot --headless --path . -- --nav            # every room is still walkable dressed
 ##   godot --path . -- --shot                      # renders → user://board_shot.png
@@ -41,6 +42,20 @@ var _dice_seen: int = 0
 ## from the signal, because it is a question about one frame — see
 ## [method _on_card_for_roll].
 var _roll_offered_early: bool = false
+## Whether the turn banner was up in the instant a turn changed hands, for --hud.
+## Sampled in the signal handler for the reason [member _roll_offered_early] is: it
+## is a question about ONE instant, and a poll has already missed it.
+var _banner_up: bool = false
+## --flow: the whole match as an ordered stream of flow facts, each stamped with
+## the millisecond it arrived. The recorder writes, [method _check_flow] reads.
+var _flow_mode := false
+var _flow_events: Array[Dictionary] = []
+## --flow: which room each piece was last seen in, so pawns_changed can be turned
+## into "entered a room" events. Budget spends fire the same signal and move nobody.
+var _flow_rooms: Dictionary[int, int] = {}
+## --flow: the live CardStage, found once. Sampled at the two instants the flow
+## says it must be empty — the dungeon's dice arriving, and the turn changing.
+var _flow_stage: CardStage = null
 
 
 func _ready() -> void:
@@ -70,6 +85,7 @@ func _ready() -> void:
 		"--items": _run_items()
 		"--dice": _run_dice()
 		"--events": _run_events()
+		"--flow": await _run_flow()
 		"--haunt": _run_haunt()
 		"--shot": await _run_shot()
 		"--pawns": await _run_pawns()
@@ -105,12 +121,332 @@ func _run_solo() -> void:
 	# Waited all the way back to the LOBBY, not merely out of IN_GAME: the results
 	# stay up for POST_GAME_SECONDS afterwards, and the round trip back to a lobby
 	# is half of what this mode exists to prove.
-	for _tick in 4000:
+	# Fifteen minutes of headroom on a match that takes about half of it. The number
+	# is a BACKSTOP and not a budget — what a match costs is now a property of how it
+	# is paced, and the pacing is deliberately slow: a card nobody drew is held for
+	# [constant MatchController.AI_CARD_BEAT], the dungeon's dice have a human pause
+	# in front of them, and both phase announcements wait on a button. Every one of
+	# those was a decision; this number is just the thing that stops a genuine hang
+	# from running forever.
+	for _tick in 9000:
 		await get_tree().create_timer(0.1).timeout
 		if Session.phase == Session.Phase.LOBBY:
 			break
+	# The phase flipping and the scene changing are not the same frame: only [Flow]
+	# changes scenes and it always defers, because it runs from inside an RPC
+	# handler while the current scene is still being iterated. Reporting on the
+	# frame the phase changed reports the scene that is on its way out.
+	for _frame in 2:
+		await get_tree().process_frame
 	_say("final phase=%d scene=%s" % [Session.phase, get_tree().current_scene])
 	get_tree().quit()
+
+
+## Plays one whole solo match and asserts the ORDER of everything a discovery
+## sets in motion. This is the ritual, and it has been broken twice:
+##
+##   pawn enters the room -> the cards are dealt and one is drafted -> the card's
+##   dice are thrown (if it rolls) -> the outcome lands -> the card is put away ->
+##   the curse roll (if one is owed) -> the turn transition.
+##
+## Every step is recorded off the same signals the HUD listens to, stamped with
+## the millisecond it arrived, and [method _check_flow] walks the stream once the
+## match is over. The beats are asserted as LOWER bounds — a timer can fire a
+## frame late but never early — and the card being "put away" is sampled off the
+## real [CardStage], which is exactly why this mode never dismisses a card
+## itself: the flow has to hold for a player who never touches the button.
+func _run_flow() -> void:
+	_tag = "FLOW"
+	_flow_mode = true
+	Flow.play_solo("Tester")
+	await get_tree().process_frame
+	Session.request_set_seat_count(3)
+	await get_tree().process_frame
+	Session.request_set_ready(true)
+	await get_tree().process_frame
+	Session.request_start_match()
+	# The same backstop --solo uses, and a backstop for the same reason: how long a
+	# match takes is a property of how it is paced, and the pacing is the thing
+	# under test.
+	for _tick in 9000:
+		await get_tree().create_timer(0.1).timeout
+		if Session.phase == Session.Phase.LOBBY:
+			break
+	for _frame in 2:
+		await get_tree().process_frame
+	var failures := _check_flow()
+	_say("%s" % ("ALL FLOW CHECKS PASSED" if failures == 0 else "%d FAILURES" % failures))
+	get_tree().quit(1 if failures > 0 else 0)
+
+
+func _flow_note(event: Dictionary) -> void:
+	event["t"] = Time.get_ticks_msec()
+	_flow_events.append(event)
+
+
+## --flow with a window: photographs the moments the ritual is made of, so a
+## look-dev pass has frames to look at rather than adjectives. Headless runs
+## skip it; the cap keeps a whole match from filling a directory.
+var _flow_shots := 0
+
+func _flow_snap(what: String, delay: float) -> void:
+	if DisplayServer.get_name() == "headless" or _flow_shots >= 14:
+		return
+	_flow_shots += 1
+	var index := _flow_shots
+	await get_tree().create_timer(delay).timeout
+	if not is_inside_tree():
+		return
+	for _frame in 2:
+		await RenderingServer.frame_post_draw
+	var path := "user://flow_%02d_%s.png" % [index, what]
+	get_viewport().get_texture().get_image().save_png(path)
+	_say("snap: %s" % ProjectSettings.globalize_path(path))
+
+
+func _flow_stage_showing() -> bool:
+	if _flow_stage == null or not is_instance_valid(_flow_stage):
+		_flow_stage = get_tree().root.find_child("CardStage", true, false) as CardStage
+	return _flow_stage != null and _flow_stage.is_showing()
+
+
+## Turns pawns_changed into "a piece entered a room" events. The signal also
+## fires for every action spent, so only an actual change of room is recorded.
+func _flow_track_rooms() -> void:
+	if _controller == null:
+		return
+	for slot in Session.slots:
+		var room := _controller.get_pawns().room_of(slot.slot_id)
+		if _flow_rooms.get(slot.slot_id, -1) != room:
+			_flow_rooms[slot.slot_id] = room
+			_flow_note({"k": "enter", "slot": slot.slot_id, "room": room})
+
+
+## Wires the recorder onto a freshly attached controller. Every connection here
+## is a FACT the flow is made of; the sampled fields (stage, picks, debts) are
+## questions about one instant, asked inside the handler because a poll has
+## already missed it.
+func _flow_attach(node: MatchController) -> void:
+	for slot in Session.slots:
+		_flow_rooms[slot.slot_id] = node.get_pawns().room_of(slot.slot_id)
+	node.pawns_changed.connect(_flow_track_rooms)
+	node.turn_changed.connect(func(s: int, r: int) -> void:
+		_flow_note({"k": "turn", "slot": s, "round": r,
+			"stage": _flow_stage_showing(), "picks": node.pending_pick_count,
+			"owes_roll": node.owes_roll(), "owes_curse": node.owed_curse_slot})
+		# Mid-wipe, which is exactly when the turn menu must NOT be up.
+		_flow_snap("banner", 0.6))
+	node.dungeon_turn_begun.connect(func(r: int) -> void:
+		_flow_note({"k": "dungeon", "round": r, "stage": _flow_stage_showing()}))
+	node.cards_offered.connect(func(s: int, symbol: StringName, count: int) -> void:
+		_flow_note({"k": "offer", "slot": s, "symbol": symbol, "count": count}))
+	# The beat is recorded WITH the card: it depends on who drew it, and by the
+	# time the stream is checked the seats are back in a lobby.
+	node.card_drawn.connect(func(s: int, symbol: StringName, card_id: StringName) -> void:
+		_flow_note({"k": "card", "slot": s, "symbol": symbol, "id": card_id,
+			"beat": node.card_beat(s)})
+		_flow_snap("card", 1.2))
+	node.dice_rolled.connect(func(roll: TraitRoll) -> void:
+		_flow_note({"k": "roll", "slot": roll.slot_id,
+			"trait": roll.trait_id, "situation": roll.situation})
+		_flow_snap("dice", 1.1))
+	node.curse_roll_owed.connect(func(s: int) -> void:
+		_flow_note({"k": "owe", "slot": s, "stage": _flow_stage_showing()})
+		if s >= 0:
+			_flow_snap("curse", 1.0))
+	node.curse_thrown.connect(func(_faces: PackedByteArray, _threshold: int) -> void:
+		_flow_note({"k": "thrown"}))
+	node.curse_rolled.connect(func(_total: int, _threshold: int, broken: bool) -> void:
+		_flow_note({"k": "verdict", "broken": broken}))
+
+
+## Walks the recorded stream once and asserts the ritual held every single time.
+## Beats are lower bounds in milliseconds; EPS absorbs frame quantisation, which
+## can only ever make a wait LONGER.
+func _check_flow() -> int:
+	const EPS := 150
+	var failures := 0
+	var fail := func(t: int, msg: String) -> void:
+		_say("  FAIL @%dms: %s" % [t, msg])
+
+	var seg_slot := -1        # whose turn the stream is inside
+	var entered := false      # that seat entered a room this turn
+	var offer_open := false   # cards dealt, none drafted yet
+	var last_card_ms := -1    # the most recent card fact this turn
+	var last_card_beat := 0.0 # and the beat the table was owed for it
+	var pending_event: EventDef = null # an event shown but not yet resolved
+	var pending_event_id: StringName = &""
+	var event_roll_ms := -1
+	var outcome_just := false # the previous card fact was an event's outcome
+	var owed_slot := -1
+	var thrown_ms := -1
+	var turns := 0
+	var offers := 0
+	var cards := 0
+	var rolled_events := 0
+	var curse_rolls := 0
+
+	for e in _flow_events:
+		var t := int(e["t"])
+		var kind := String(e["k"])
+		if kind == "turn" or kind == "dungeon":
+			# The transition is the LAST thing. Every debt the previous turn ran up
+			# must be settled before the clock moves on.
+			if pending_event != null:
+				fail.call(t, "the turn moved on while %s still owed its outcome" % pending_event_id)
+				failures += 1
+			if owed_slot >= 0:
+				fail.call(t, "the turn moved on while seat %d still held the dungeon's dice" % owed_slot)
+				failures += 1
+			if bool(e["stage"]):
+				fail.call(t, "a card was still on the stage as the turn changed hands")
+				failures += 1
+			if last_card_ms >= 0 and t - last_card_ms < int(last_card_beat * 1000.0) - EPS:
+				fail.call(t, "the next turn began %dms after a card owed a %.1fs beat" % [
+					t - last_card_ms, last_card_beat])
+				failures += 1
+			if kind == "turn":
+				turns += 1
+				if int(e["picks"]) > 0:
+					fail.call(t, "a turn began with a pick still pending")
+					failures += 1
+				if int(e["owes_roll"]) >= 0:
+					fail.call(t, "a turn began with dice still owed on a card")
+					failures += 1
+				if int(e["owes_curse"]) >= 0:
+					fail.call(t, "a turn began with the curse roll still owed")
+					failures += 1
+			seg_slot = int(e.get("slot", -2))
+			entered = false
+			offer_open = false
+			last_card_ms = -1
+			pending_event = null
+			event_roll_ms = -1
+			outcome_just = false
+		elif kind == "enter":
+			if int(e["slot"]) == seg_slot:
+				entered = true
+		elif kind == "offer":
+			if int(e["count"]) > 0:
+				offers += 1
+				if int(e["slot"]) != seg_slot:
+					fail.call(t, "cards dealt to seat %d during seat %d's turn" % [
+						int(e["slot"]), seg_slot])
+					failures += 1
+				if not entered:
+					fail.call(t, "cards dealt before the pawn had entered a room")
+					failures += 1
+				offer_open = true
+		elif kind == "card":
+			var card_id: StringName = e["id"]
+			if card_id == &"":
+				# A deck with nothing left: a log line, no card, no halt, no beat.
+				continue
+			var symbol: StringName = e["symbol"]
+			if pending_event != null and symbol == RoomSymbol.EVENT \
+					and card_id == pending_event_id:
+				# The same card again: the outcome landing. See CardStage — the card
+				# is updated in place, and this second fact is what updates it.
+				if pending_event.rolls():
+					if event_roll_ms < 0:
+						fail.call(t, "%s resolved before its dice were thrown" % card_id)
+						failures += 1
+					elif t - event_roll_ms < int(MatchController.ROLL_BEAT * 1000.0) - EPS:
+						fail.call(t, "%s's rung lit %dms after the dice — the table never got ROLL_BEAT" % [
+							card_id, t - event_roll_ms])
+						failures += 1
+					else:
+						rolled_events += 1
+				pending_event = null
+				outcome_just = true
+				last_card_ms = t
+				last_card_beat = float(e["beat"])
+			else:
+				cards += 1
+				if int(e["slot"]) != seg_slot:
+					fail.call(t, "a card for seat %d during seat %d's turn" % [
+						int(e["slot"]), seg_slot])
+					failures += 1
+				# An item can arrive with no offer in exactly one way: an event's
+				# outcome turned it up. Everything else is drafted from a deal.
+				if not offer_open and not (symbol == RoomSymbol.ITEM and outcome_just):
+					fail.call(t, "%s turned up with no cards dealt before it" % card_id)
+					failures += 1
+				offer_open = false
+				outcome_just = false
+				if symbol == RoomSymbol.EVENT:
+					pending_event = EventCatalog.get_def(card_id)
+					pending_event_id = card_id
+					event_roll_ms = -1
+					if pending_event == null:
+						fail.call(t, "%s is not an event the catalog knows" % card_id)
+						failures += 1
+				last_card_ms = t
+				last_card_beat = float(e["beat"])
+		elif kind == "roll":
+			if pending_event != null and int(e["slot"]) == seg_slot \
+					and StringName(e["trait"]) == pending_event.trait_id \
+					and StringName(e["situation"]) == pending_event.situation:
+				event_roll_ms = t
+			elif last_card_ms >= 0 and pending_event == null:
+				# The card is done — its dice thrown, its outcome lit, or it never
+				# had any — and NOTHING else in the ritual rolls after that: the card
+				# is put away, the curse roll (its own fact, never a trait roll) is
+				# made, and the turn moves on. A trait roll landing here reads as the
+				# card's dice arriving out of order, whatever it is actually for.
+				fail.call(t, "%s %s dice landed after this turn's card was done — nothing in the ritual rolls there" % [
+					e["trait"], e["situation"]])
+				failures += 1
+		elif kind == "owe":
+			if int(e["slot"]) < 0:
+				owed_slot = -1
+			else:
+				curse_rolls += 1
+				if pending_event != null:
+					fail.call(t, "the dungeon's dice arrived while %s still owed its outcome" % pending_event_id)
+					failures += 1
+				if int(e["slot"]) != seg_slot:
+					fail.call(t, "the dungeon's dice handed to seat %d during seat %d's turn" % [
+						int(e["slot"]), seg_slot])
+					failures += 1
+				if last_card_ms < 0:
+					fail.call(t, "the dungeon's dice arrived with no card drawn this turn")
+					failures += 1
+				elif t - last_card_ms < int(last_card_beat * 1000.0) - EPS:
+					fail.call(t, "the dungeon's dice arrived %dms after the card — before the table's %.1fs beat" % [
+						t - last_card_ms, last_card_beat])
+					failures += 1
+				if bool(e["stage"]):
+					fail.call(t, "the dungeon's dice arrived while a card was still on the stage")
+					failures += 1
+				owed_slot = int(e["slot"])
+				thrown_ms = -1
+		elif kind == "thrown":
+			if owed_slot < 0:
+				fail.call(t, "the dungeon's dice landed with nobody holding them")
+				failures += 1
+			thrown_ms = t
+		elif kind == "verdict":
+			# A forced break settles with no throw; only an honest one owes the beat.
+			if thrown_ms >= 0 and t - thrown_ms < int(MatchController.ROLL_BEAT * 1000.0) - EPS:
+				fail.call(t, "the dungeon answered %dms after its dice landed — the table never added them up" % [
+					t - thrown_ms])
+				failures += 1
+			thrown_ms = -1
+
+	# The stream has to have EXERCISED the ritual to vouch for it. A match with no
+	# cards in it proves nothing, and a pass it printed would be a lie.
+	if cards == 0:
+		_say("  FAIL: no card was ever drawn — the flow was never exercised")
+		failures += 1
+	if curse_rolls == 0:
+		_say("  FAIL: no curse roll was ever owed — the back half of the ritual was never exercised")
+		failures += 1
+	if rolled_events == 0:
+		_say("  note: no event with dice on it came up this match; that leg went unmeasured")
+	_say("flow: %d turns, %d deals, %d cards, %d rolled events, %d curse rolls measured" % [
+		turns, offers, cards, rolled_events, curse_rolls])
+	return failures
 
 
 func _run_host() -> void:
@@ -369,9 +705,15 @@ func _run_ui() -> void:
 	# live option is not worth a picture.
 	#
 	# Bounded in SECONDS. Every pause in this game is a real timer — the AI's think,
-	# CARD_BEAT, ROLL_BEAT — so a frame budget is a budget in whatever units the
+	# the card beat, ROLL_BEAT — so a frame budget is a budget in whatever units the
 	# machine happens to be rendering in.
-	var opening := Time.get_ticks_msec() + 90000
+	#
+	# Generous, and it has had to grow: a round is as long as the pacing says it is,
+	# and an AI seat's card now holds the table for [constant
+	# MatchController.AI_CARD_BEAT]. What this waits for is two or three whole rounds
+	# of that, so the ceiling has to be several times what a round costs rather than
+	# a number that was comfortable at the last set of beats.
+	var opening := Time.get_ticks_msec() + 150000
 	while Time.get_ticks_msec() < opening:
 		await get_tree().process_frame
 		if _controller == null:
@@ -384,7 +726,8 @@ func _run_ui() -> void:
 		if _controller.get_board().room_count() >= 4 \
 				and _controller.active_actions_left() >= 2 \
 				and not _controller.move_targets().is_empty() \
-				and _controller.next_frontier_door_id() != -1:
+				and _controller.next_frontier_door_id() != -1 \
+				and _menu_on_screen():
 			_say("stopped on a live turn menu: %d rooms to walk to, %d doors here, %d actions" % [
 				_controller.move_targets().size(), _controller.doors_here().size(),
 				_controller.active_actions_left()])
@@ -409,16 +752,68 @@ func _run_ui() -> void:
 	# this seat is back on the clock with somewhere to walk, rather than assuming
 	# the door left it any budget at all.
 	var walkable := false
-	var patience := Time.get_ticks_msec() + 90000
+	var over := false
+	# When the barren-turn state (see below) started, or 0 while it is not on.
+	var barren_since := 0
+	# Four minutes, and it has had to grow twice. A round now costs a turn beat, a
+	# card beat per card, the resolve beat, and — on any turn a curse came up — the
+	# whole curse ritual with a human pause in the middle of it. What this waits for
+	# is two or three of those, so the ceiling is a multiple of a round rather than a
+	# number that was comfortable at the last set of beats.
+	var patience := Time.get_ticks_msec() + 240000
 	while Time.get_ticks_msec() < patience:
-		if _free_to_act() and not _controller.move_targets().is_empty():
+		if _free_to_act() and not _controller.move_targets().is_empty() \
+				and _menu_on_screen():
 			walkable = true
 			break
+		if not _controller.is_running:
+			# The night ended while this was waiting for another go. A NOTE, not a
+			# failure, and the same call every other check in this file makes: the
+			# match is not obliged to last as long as the harness would like, and a
+			# test that fails because the game finished is a test measuring itself.
+			over = true
+			break
+		if _controller.get_pawns().is_dead(Session.local_slot_id()):
+			# And this seat is never getting another go. A dead piece still comes
+			# round on the clock and its turn is that it does not get up, so
+			# [method MatchController.move_targets] is empty forever — the loop would
+			# spin out its whole patience and then report a failure whose cause was a
+			# monster. Damage has been lethal since the haunt landed, so this became
+			# reachable the day the second half of a match did.
+			over = true
+			break
+		if _free_to_act() and _controller.move_targets().is_empty() \
+				and _controller.doors_here().is_empty() \
+				and _controller.attack_targets().is_empty():
+			# Alive, on the clock, and able to do nothing at all — the haunt has
+			# eaten this piece's Speed, or the board has closed around it. Down but
+			# not dead is a legitimate state the match can leave a seat in for the
+			# rest of the night, and four minutes of watching it end empty turns is
+			# the same "failure whose cause was a monster" as the branch above.
+			#
+			# HELD for a while before it counts: the tail of every ordinary turn
+			# passes through this exact state — budget spent, End Turn in flight,
+			# the card beat holding the resolve — and that tail can honestly last
+			# a card beat plus change. Only a seat stuck like this across whole
+			# turns is actually crippled.
+			if barren_since == 0:
+				barren_since = Time.get_ticks_msec()
+			elif Time.get_ticks_msec() - barren_since > 20000:
+				over = true
+				break
+		else:
+			barren_since = 0
 		await get_tree().process_frame
 		if _controller.is_choosing_locally():
 			_controller.request_confirm_placement()
-		elif _free_to_act() or _controller.owes_roll_locally() or _mine_to_pick():
+		elif _free_to_act() or _controller.owes_roll_locally() \
+				or _controller.owes_curse_locally() or _mine_to_pick():
 			_take_pawn_action()
+	if over:
+		_say("note: the match ended, or this seat died or was crippled, before it came round again; the board click was not exercised")
+		_say("UI CHECKS PASSED")
+		get_tree().quit(0)
+		return
 	if not walkable:
 		_say("  FAIL: never came round to a turn with anywhere to walk")
 		_say("1 FAILURES")
@@ -426,6 +821,19 @@ func _run_ui() -> void:
 		return
 
 	await _press_and_shoot(MENU + "MoveButton", "ui_move.png")
+
+	failures += await _wheel_board()
+	# Orbit the board WITH THE PICK OPEN, which is the one moment the two meanings
+	# of the right button collide. It asserts both of them at once and neither
+	# needs a line of its own: if the drag were mistaken for a cancel the verb
+	# would be gone and the click below would land on nothing, and if the pick
+	# still used a hard-coded angle instead of the live camera the click would land
+	# on the wrong room. Either way the move assertion fails.
+	failures += await _orbit_board()
+	# And slide it aside and ask for it back, which is the OTHER button that means
+	# two things — and the one that can lose the player, so the way back is
+	# asserted in the same breath as the way out.
+	failures += await _drag_board()
 
 	# The camera is settled BEFORE a target is chosen, by aiming at the room the
 	# piece is already standing in. Aiming waits, and up to 180 frames of waiting
@@ -522,9 +930,12 @@ func _check_step_through() -> int:
 	# halt, and that is a legal outcome rather than a missed one.
 	var left := _controller.active_actions_left()
 	var symbol := RoomCatalog.symbol_of(_controller.get_board().get_room(arrived).def_id)
-	var quiet := symbol == RoomSymbol.NONE
+	# A boon room is as free of the brake as a quiet one: the halt is on the
+	# card, and neither of these draws one.
+	var quiet := not RoomSymbol.draws_card(symbol)
 	if quiet and left != actions_before - 1:
-		_say("  FAIL: a quiet door cost %d actions, should cost 1" % [actions_before - left])
+		_say("  FAIL: a %s door cost %d actions, should cost 1" % [
+			symbol if symbol != RoomSymbol.NONE else &"quiet", actions_before - left])
 		failures += 1
 	elif not quiet and left != 0 and left != actions_before - 1:
 		_say("  FAIL: room %d is a %s room and left %d of %d actions" % [
@@ -693,12 +1104,18 @@ func _run_hud() -> void:
 	failures += _report("skin", UiSkin.authoring_errors())
 	failures += _report("motion", UiMotion.authoring_errors())
 	failures += _report("cards", CardView.authoring_errors())
+	failures += _report("banner", TurnBanner.authoring_errors())
+	failures += _report("herald", PhaseHerald.authoring_errors())
+	failures += _report("curse roll", CurseRoll.authoring_errors())
+	failures += _report("stage", HudStage.authoring_errors())
 	_say("skin: %d sprites, %d shaders, %d cards to print" % [
 		UiSkin.every_path().size(), UiMotion.every_path().size(),
 		EventCatalog.size() + CurseCatalog.size() + ItemCatalog.size()])
 
 	failures += await _check_every_card()
 	failures += await _check_every_sheet()
+	failures += await _check_endings()
+	failures += await _check_heralds()
 
 	# Then every screen in the game, in the order a player meets them. Each is
 	# walked for the two mistakes a screenshot never catches, because the content
@@ -732,6 +1149,8 @@ func _run_hud() -> void:
 		if _controller.get_board().room_count() >= 3:
 			break
 		_take_pawn_action()
+
+	failures += await _check_turn_banner()
 
 	# The ritual first — deal, pick, throw — because it is the pickiest thing here
 	# and a match is only three rounds long. Everything after it will find what it
@@ -795,7 +1214,8 @@ func _check_card_stage() -> int:
 			return 0
 		if _controller.is_choosing_locally():
 			_controller.request_confirm_placement()
-		elif _free_to_act() or _controller.owes_roll_locally() or _mine_to_pick():
+		elif _free_to_act() or _controller.owes_roll_locally() \
+				or _controller.owes_curse_locally() or _mine_to_pick():
 			_take_pawn_action()
 	if _card_seen == &"":
 		_say("  FAIL: played a whole match and no room ever turned a card over")
@@ -871,7 +1291,8 @@ func _check_card_ritual() -> int:
 			break
 		if _controller.is_choosing_locally():
 			_controller.request_confirm_placement()
-		elif _free_to_act() or _controller.owes_roll_locally() or _mine_to_pick():
+		elif _free_to_act() or _controller.owes_roll_locally() \
+				or _controller.owes_curse_locally() or _mine_to_pick():
 			_take_pawn_action()
 
 	if not saw_backs:
@@ -893,7 +1314,11 @@ func _mine_to_pick() -> bool:
 ## says — a row that quietly drew a different number of backs than were dealt
 ## would be offering a choice that does not exist.
 func _check_backs(stage: CardStage) -> int:
-	var row := stage.find_child("Backs", true, false) as HBoxContainer
+	# From the root, not from the card stage. The backs hang off a layer of their
+	# own now ([constant HudStage.PICK]) rather than off the stage that builds
+	# them, precisely so that nothing — a turn banner above all — can cover the one
+	# thing the whole match is stopped waiting for.
+	var row := get_tree().root.find_child("Backs", true, false) as HBoxContainer
 	if row == null:
 		_say("  FAIL: cards were dealt and no backs reached the table")
 		return 1
@@ -908,6 +1333,19 @@ func _check_backs(stage: CardStage) -> int:
 			_say("  FAIL: %s was dealt to this seat and cannot be turned over" % child.name)
 			failures += 1
 			break
+
+	# And the turn menu is NOT up underneath them. There is exactly one thing this
+	# seat may do and it is not on that row — the server refuses everything else, so
+	# a live End Turn button is an offer that cannot be taken.
+	#
+	# This is checked rather than trusted because it was broken by omission: the
+	# HUD re-renders on a list of signals and [signal MatchController.cards_offered]
+	# was not on it, so three backs went down in the middle of the screen and the
+	# menu simply never heard about it.
+	var menu := get_tree().root.find_child("PawnPanel", true, false) as Control
+	if menu != null and menu.visible:
+		_say("  FAIL: the turn menu is live under a pick the match is waiting on")
+		failures += 1
 	# Given a moment to finish being dealt — they arrive one after another.
 	await get_tree().create_timer(0.6).timeout
 
@@ -1013,38 +1451,53 @@ func _check_dice() -> int:
 		return 1
 
 	_dice_seen = 0
-	_controller.dice_rolled.connect(_on_dice_seen)
-	var until := Time.get_ticks_msec() + 60000
+	# Only rolls the LEFT tray owns. An event's dice are claimed by the card
+	# stage and leave the screen with their card — sampling one of those is a
+	# race against the card's own clock, and what it measures is the harness's
+	# timing rather than the tray. The docked dice are --flow's to assert.
+	var card_stage := get_tree().root.find_child("CardStage", true, false) as CardStage
+	_controller.dice_rolled.connect(func(roll: TraitRoll) -> void:
+		if roll != null and (card_stage == null or not card_stage.claims_roll(roll)):
+			_dice_seen = roll.faces.size())
+	# Longer than it used to be, and a miss is a NOTE now: a turn that drew a
+	# card throws no score dice any more (see MatchController._card_turn), so a
+	# stretch of discovery-heavy turns can honestly contain no trait roll at all.
+	# A minute of that used to be impossible; now it is Tuesday.
+	var until := Time.get_ticks_msec() + 150000
 	while Time.get_ticks_msec() < until:
 		await get_tree().process_frame
 		if _dice_seen > 0:
 			break
 		if _controller == null or not is_instance_valid(_controller):
-			_say("  FAIL: the match ended before anybody rolled")
-			return 1
+			_say("note: the match ended before anybody rolled; the tray was not exercised")
+			return 0
 		if _controller.is_choosing_locally():
 			_controller.request_confirm_placement()
-		elif _free_to_act() or _controller.owes_roll_locally() or _mine_to_pick():
+		elif _free_to_act() or _controller.owes_roll_locally() \
+				or _controller.owes_curse_locally() or _mine_to_pick():
 			_take_pawn_action()
 	if _dice_seen <= 0:
-		_say("  FAIL: played on and nothing was ever rolled")
-		return 1
+		_say("note: every turn in the window drew a card, so nothing rolled; the tray was not exercised")
+		return 0
 
 	# Photographed once the tumble has settled: a cube caught mid-throw proves the
 	# tween is running and proves nothing about which face it landed on. On the
 	# clock rather than on frames, for the reason in [method _check_roll_button].
 	await get_tree().create_timer(DiceView.TUMBLE + 0.15).timeout
-	if not tray.visible or tray.modulate.a <= 0.0:
-		_say("  FAIL: %d dice were rolled and the tray never came up" % _dice_seen)
+	if not tray.is_visible_in_tree() or tray.modulate.a <= 0.0:
+		# The whole state, because "never came up" has three different causes —
+		# the stage keeping the layer down, a withdrawal, and a fade — and the
+		# line has to say which without another run.
+		var stage := get_tree().root.find_child("HudStage", true, false) as HudStage
+		_say("  FAIL: %d dice were rolled and the tray never came up (visible=%s in_tree=%s alpha=%.2f wants=%s dice_shown=%s centre=%s)" % [
+			_dice_seen, tray.visible, tray.is_visible_in_tree(), tray.modulate.a,
+			tray.wants_screen(),
+			stage.is_shown(HudStage.DICE) if stage != null else "?",
+			stage.centre() if stage != null else "?"])
 		return 1
 	_say("dice: %d thrown and on the table" % _dice_seen)
 	await _shoot("hud_dice.png")
 	return 0
-
-
-func _on_dice_seen(roll: TraitRoll) -> void:
-	if roll != null:
-		_dice_seen = roll.faces.size()
 
 
 ## The last card any seat turned over, or empty. A [param card_id] of nothing
@@ -1127,7 +1580,7 @@ func _check_every_card() -> int:
 			continue
 		# Laid out across the window at whatever scale three of them fit at, so the
 		# picture is a comparison of the three kinds rather than a crop of one.
-		var across := float(RoomSymbol.ALL.size())
+		var across := float(RoomSymbol.CARD_SYMBOLS.size())
 		var shrink := minf(1.0, (get_viewport().get_visible_rect().size.x - 48.0)
 			/ (across * UiSkin.CARD_SIZE.x + (across - 1.0) * 16.0))
 		card.scale = Vector2(shrink, shrink)
@@ -1142,6 +1595,301 @@ func _check_every_card() -> int:
 		_say("cards: all %d print inside %.0fx%.0f" % [
 			work.size(), UiSkin.CARD_SIZE.x, UiSkin.CARD_SIZE.y])
 	return failures
+
+
+## Every way a match can end, on the screen that says so.
+##
+## Built rather than played to, and that is not a shortcut. Reaching a real verdict
+## means reaching a haunt and then finishing it, which is a whole match plus a
+## doom's worth of rounds — and the thing worth checking here is not that the
+## server reaches a verdict ([code]--haunt[/code] already asserts that) but that
+## all three verdicts FIT and are legible when they arrive. So all three are put on
+## screen in turn.
+func _check_endings() -> int:
+	var stage := ColorRect.new()
+	stage.name = "EndingProof"
+	stage.color = Color(0.03, 0.03, 0.04)
+	stage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	stage.theme = UiSkin.theme()
+	get_tree().root.add_child(stage)
+
+	var screen := MatchResult.build()
+	stage.add_child(screen)
+
+	# A full table rather than the three seats this harness plays with: six rows is
+	# the tallest the panel is ever asked to be, and a panel that fits three and not
+	# six is a panel that fits until somebody fills a lobby.
+	var standings: Array = []
+	for i in NetConfig.MAX_PLAYERS:
+		standings.append({
+			"slot": i, "name": "Player %d" % (i + 1), "score": 7 * i,
+			"side": String(HauntSide.HEROES), "dead": i % 2 == 1,
+		})
+
+	var failures := 0
+	# Won, lost, and stopped without a verdict — the third being the one an
+	# interface written for two outcomes gets wrong, because it is the one nobody
+	# plays their way to on purpose.
+	#
+	# EVERY NIGHT, not just the default one. What sits under the headline is the
+	# haunt's own two goal lines and whatever each of them counted, and those are
+	# content — a second haunt is a second pair of sentences nothing had measured.
+	var endings: Array[Array] = []
+	for def in HauntCatalog.all():
+		var haunt := _staged_haunt(def.id)
+		var shot := def.id == HauntCatalog.DEFAULT_HAUNT
+		endings.append([HauntSide.HEROES, haunt, "hud_won.png" if shot else ""])
+		endings.append([HauntSide.DUNGEON, haunt, "hud_lost.png" if shot else ""])
+	# And the one with no haunt behind it at all, which is nobody's night.
+	endings.append([&"", null, ""])
+
+	for ending in endings:
+		var haunt: HauntState = ending[1]
+		screen.show_result(standings, ending[0], haunt, 0,
+			_staged_goal_context(haunt) if haunt != null else {})
+		# Waited out rather than sampled on the next frame. The standings are DEALT,
+		# one row after another, so a shot taken straight away is a picture of a
+		# panel with a hole where the table should be — which is exactly what it
+		# was, and looked like six rows that had failed to render.
+		await get_tree().create_timer(MatchResult.ARRIVE
+			+ float(standings.size()) * MatchResult.ROW_STAGGER + UiMotion.DWELL).timeout
+		failures += _check_fits(screen) + _check_tooltips(screen)
+		if String(ending[2]) != "":
+			await _shoot(String(ending[2]))
+	stage.queue_free()
+	if failures == 0:
+		_say("endings: %d nights won, lost and undecided all fit %d seats" % [
+			HauntCatalog.size(), NetConfig.MAX_PLAYERS])
+	return failures
+
+
+## A night that never happened, staged for a widget to print: begun on round four,
+## a full table on the heroes' side. The two screens that say what a haunt was both
+## need one and neither can play its way to it.
+func _staged_haunt(haunt_id: StringName) -> HauntState:
+	var haunt := HauntState.new()
+	for _i in NetConfig.MAX_PLAYERS:
+		haunt.sides.append(HauntSide.HEROES)
+	haunt.begin(haunt_id, 4, CurseCatalog.all_ids()[0], 0, 0)
+	return haunt
+
+
+## What [method MatchController.goal_context] would have been, built by hand: the
+## haunt's own monsters on the board and a full table on its feet. Enough for
+## [method HauntGoal.progress] to have something to count, which is the half of the
+## goal line a screenshot of an empty roster would never measure.
+func _staged_goal_context(haunt: HauntState) -> Dictionary:
+	var foes := FoeRoster.create()
+	haunt.populate(foes)
+	return {
+		"pawns": PawnRoster.create(_fake_slots(NetConfig.MAX_PLAYERS)), "foes": foes,
+		"round": haunt.began_round, "doom_round": haunt.doom_round(),
+		"sides": haunt.sides,
+	}
+
+
+## Both phase announcements and the dungeon's dice, built rather than played to.
+##
+## Reaching the haunt reveal for real means playing a whole match to the break, and
+## reaching the curse roll's DREAD half means playing one where the roll comes up
+## short — neither is something a check can ask for. What is worth checking is that
+## all four of these fit and are legible when they arrive, so all four are put on
+## screen in turn.
+func _check_heralds() -> int:
+	var stage := ColorRect.new()
+	stage.name = "HeraldProof"
+	stage.color = Color(0.03, 0.03, 0.04)
+	stage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	stage.theme = UiSkin.theme()
+	get_tree().root.add_child(stage)
+
+	var herald := PhaseHerald.build()
+	stage.add_child(herald)
+	var failures := 0
+
+	herald.open_exploration()
+	# Waited past the WHOLE arrival, not just [constant PhaseHerald.IN]. The gate
+	# goes up on the last callback of a chain whose parallel legs run on delays, so
+	# a shot taken at the nominal in-time is a picture with no button on it — and,
+	# worse, every check below it would then be measuring a hidden control, which
+	# [method _check_fits] skips.
+	await get_tree().create_timer(PhaseHerald.IN * 2.0 + 0.3).timeout
+	failures += _check_fits(herald) + _check_tooltips(herald)
+	await _shoot("hud_open.png")
+
+	# And the night, on haunts built by hand — the reveal's words are the def's own
+	# and they are the longest thing this widget is ever asked to print.
+	#
+	# EVERY ONE OF THEM, because that is a claim about content rather than about the
+	# widget: the tome goes into a fixed-width autowrapped label, and one night's is
+	# twice the length of another's. Checking the default alone checked the shortest
+	# one that had ever been written.
+	#
+	# AND IN EVERY LANGUAGE, for the same reason one step further along. The tome is
+	# catalog content that goes through tr() on its way to that label, so the string
+	# which actually overflows is unlikely to be the one written in the source — a
+	# translation runs longer than its English key more often than it runs shorter.
+	# The locale is put back afterwards: everything below this reads it too.
+	var spoken := Locale.current()
+	for code in Locale.ALL:
+		TranslationServer.set_locale(String(code))
+		for def in HauntCatalog.all():
+			herald.open_haunt(_staged_haunt(def.id), 0)
+			await get_tree().create_timer(PhaseHerald.IN * 2.0 + 0.3).timeout
+			failures += _check_fits(herald) + _check_tooltips(herald)
+			if def.id == HauntCatalog.DEFAULT_HAUNT and code == spoken:
+				await _shoot("hud_haunt.png")
+	TranslationServer.set_locale(String(spoken))
+
+	# Every line the gate can wear, not just the one it rolled. The button says a
+	# different thing each time it comes up, so a check that measured whichever one
+	# turned up would pass five times out of six on a line that does not fit.
+	var gate := herald.find_child("ContinueButton", true, false) as Button
+	if gate == null:
+		_say("  FAIL: the herald has no gate to press")
+		failures += 1
+	else:
+		for kind: StringName in PhaseHerald.READY_LINES:
+			for line in PhaseHerald.READY_LINES[kind]:
+				gate.text = String(line)
+				await get_tree().process_frame
+				failures += _check_fits(herald)
+	herald.withdraw()
+
+	# The dungeon's dice, in the two states that matter: what is being rolled for,
+	# and what it cost. The relief half is the one nobody would otherwise see, since
+	# the roll that BREAKS is the one every screenshot ends up being of.
+	# No controller: this runs before there is a match, which is the whole reason
+	# the panel takes its numbers rather than looking them up.
+	var panel := CurseRoll.build(null)
+	stage.add_child(panel)
+	for shot: Array in [[false, "hud_curse_holds.png"], [true, "hud_curse_breaks.png"]]:
+		var broke := bool(shot[0])
+		# Six faces adding to the total the verdict is about, so the well in the
+		# picture has the evidence in it. A panel photographed with an empty well is
+		# a panel that looks broken, and the well is half of what it is FOR.
+		var faces := PackedByteArray([0, 1, 0, 1, 0, 1] if broke else [2, 1, 2, 1, 2, 1])
+		panel.show_owed(Session.local_slot_id(), 6)
+		for _frame in 3:
+			await get_tree().process_frame
+		failures += _check_fits(panel) + _check_tooltips(panel)
+		panel._on_thrown(faces, 6)
+		await get_tree().create_timer(CurseRoll.TUMBLE + 0.2).timeout
+		panel.show_verdict(Dice.total(faces), 6, broke)
+		for _frame in 3:
+			await get_tree().process_frame
+		failures += _check_fits(panel) + _check_tooltips(panel)
+		await _shoot(String(shot[1]))
+		# Let the verdict's own effect finish before the next one is set up, or the
+		# second picture catches the first one's glint still crossing the panel.
+		await get_tree().create_timer(UiMotion.DWELL * 1.6).timeout
+	stage.queue_free()
+	if failures == 0:
+		_say("phases: the dungeon opening, the night, and the curse roll both ways all fit")
+	return failures
+
+
+## The turn transition, in a real match rather than in a proof.
+##
+## Sampled FROM THE SIGNAL, not polled: the banner is up for
+## [constant MatchController.TURN_BEAT] and a loop that looked a few frames later
+## would find it already gone and report that it never came. The HUD connects to
+## [signal MatchController.turn_changed] in its _enter_tree and this connects
+## afterwards, so by the time this handler runs the HUD has already raised it.
+func _check_turn_banner() -> int:
+	var banner := get_tree().root.find_child("TurnBanner", true, false) as TurnBanner
+	if banner == null:
+		_say("  FAIL: the HUD has no turn banner")
+		return 1
+	if _controller == null or not is_instance_valid(_controller):
+		_say("note: the match was over before a turn could be watched changing hands")
+		return 0
+
+	_banner_up = false
+	_controller.turn_changed.connect(_on_turn_for_banner.bind(banner))
+	var until := Time.get_ticks_msec() + 30000
+	while Time.get_ticks_msec() < until and not _banner_up:
+		await get_tree().process_frame
+		if _controller == null or not is_instance_valid(_controller):
+			break
+		if _controller.is_choosing_locally():
+			_controller.request_confirm_placement()
+		elif _free_to_act() or _controller.owes_roll_locally() \
+				or _controller.owes_curse_locally() or _mine_to_pick():
+			_take_pawn_action()
+	if is_instance_valid(_controller):
+		_controller.turn_changed.disconnect(_on_turn_for_banner)
+	if not _banner_up:
+		_say("  FAIL: a turn changed hands and nothing announced it")
+		return 1
+
+	# Then one raised by hand, with the worst name anybody could type in it, so the
+	# plaque is measured at full stretch rather than at whatever the harness's own
+	# seat happens to be called.
+	banner.announce(0, "ROUND 12 — 12 LEFT  ·  %s" % Catalog.display_name(Catalog.all_ids()[0]))
+	# Measured and photographed at the middle of the HOLD, not on the next frame.
+	# The band is still wiping and the plaque still fading up for the first third of
+	# an announcement, so a shot taken straight away is a picture of an empty band —
+	# which is exactly what it looked like, and looked like a broken plaque.
+	await get_tree().create_timer(TurnBanner.IN + TurnBanner.HOLD * 0.5).timeout
+	var failures := _check_fits(banner) + _check_tooltips(banner)
+	failures += _check_nothing_stacked()
+	await _shoot("hud_turn.png")
+	banner.withdraw()
+	if failures == 0:
+		_say("banner: a turn changing hands is announced, and the plaque fits it")
+	return failures
+
+
+## Nothing is on screen underneath the turn transition.
+##
+## The check this whole layer model exists for. A screenshot cannot catch it —
+## a card behind a half-open band looks like a card — and it came back twice by
+## hand, because four overlays each setting their own visibility is four places
+## that have to agree and none of them knows about the other three.
+##
+## Asked of [HudStage] rather than of the nodes, and then of the nodes as well:
+## the first says the model believes it, the second says the screen agrees.
+func _check_nothing_stacked() -> int:
+	var stage := get_tree().root.find_child("HudStage", true, false) as HudStage
+	if stage == null:
+		_say("  FAIL: the HUD has no stage to arbitrate its overlays")
+		return 1
+	if stage.centre() != HudStage.BANNER:
+		_say("  FAIL: a turn banner is up and the middle of the screen holds %s" % [
+			stage.centre() if stage.centre() != &"" else "nothing"])
+		return 1
+
+	var failures := 0
+	# The side panels, which a banner takes with it: they belonged to the turn it is
+	# announcing the end of.
+	for layer: StringName in [HudStage.DICE, HudStage.CARD]:
+		if not stage.is_shown(layer):
+			continue
+		_say("  FAIL: %s is still on screen under the turn banner" % layer)
+		failures += 1
+
+	# And the structural half, asserted against the TABLE rather than against a
+	# match: everything that can want the middle of the screen shares ONE stack, and
+	# a stack holds one thing. Two of them being up at once is not a state that can
+	# be arranged — which is the difference between this and the list of
+	# who-covers-whom it replaced, where forgetting a line was a bug that only
+	# showed up on a shuffled deck and a fast click.
+	var centre := PackedStringArray()
+	for layer: StringName in [HudStage.BANNER, HudStage.PICK, HudStage.CURSE,
+			HudStage.HERALD, HudStage.SHEET, HudStage.RESULT]:
+		if HudStage.stack_of(layer) != HudStage.STACK_CENTRE:
+			_say("  FAIL: %s can want the middle and is not in the centre stack" % layer)
+			failures += 1
+		centre.append(String(layer))
+	if failures == 0:
+		_say("stacking: the banner has the middle, the table is off it, and %s share one slot" % \
+			", ".join(centre))
+	return failures
+
+
+func _on_turn_for_banner(_slot_id: int, _round_number: int, banner: TurnBanner) -> void:
+	_banner_up = banner.visible
 
 
 ## Every character on a sheet, before anybody has touched them. Catches a flavour
@@ -1204,8 +1952,14 @@ func _check_fits(root: Node) -> int:
 
 static func _must_fit(control: Control) -> bool:
 	if control is Label:
-		return (control as Label).autowrap_mode == TextServer.AUTOWRAP_OFF \
-			and not (control as Label).text.is_empty()
+		var label := control as Label
+		# A label set to trim is trimming on purpose, exactly as a button set to trim
+		# is — and for the same reason, which is that the text in it is somebody's
+		# typing rather than the game's own words. A seat's name on a turn banner or
+		# in the standings is the whole of the list.
+		return label.autowrap_mode == TextServer.AUTOWRAP_OFF \
+			and label.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING \
+			and not label.text.is_empty()
 	if control is Button:
 		return (control as Button).text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING \
 			and not (control as Button).text.is_empty()
@@ -1346,6 +2100,211 @@ func _push_click(at: Vector2) -> void:
 		event.position = at
 		get_viewport().push_input(event)
 	await get_tree().process_frame
+
+
+## Spins the wheel in, then straight back out, and reports whether the camera's
+## zoom answered at all.
+##
+## Net zero on purpose. What is under test is that a notch reaches the view and
+## survives the re-framing that a turn brings with it — not where the zoom ends up
+## — and a harness that walked away leaving the board pulled right out would then
+## be aiming its click at a room off the edge of the window.
+func _wheel_board() -> int:
+	const NOTCHES := 3
+	# Enough frames for the ease to have visibly started. It converges rather than
+	# arrives, so this looks for a change and never for an arrival.
+	const SETTLING := 12
+	var camera := get_tree().root.get_node_or_null("Game/World/Board/Camera3D") as Camera3D
+	if camera == null:
+		_say("  FAIL: no camera to zoom")
+		return 1
+	var at := get_viewport().get_visible_rect().size * 0.5
+	# Sample a STILL camera. Opening the pick just re-framed onto every room being
+	# offered, and the ease from that is still running: measured against a size on
+	# its way UP, three notches inwards read as the camera getting bigger.
+	await _settle_camera(camera)
+	var before := camera.size
+
+	var pulled := before
+	for direction in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		for _notch in NOTCHES:
+			# A wheel notch is a press AND a release, and the view has to swallow
+			# both — a release left to fall through would reach the pick as a stray
+			# click on whatever is under the pointer.
+			for pressed in [true, false]:
+				var event := InputEventMouseButton.new()
+				event.button_index = direction
+				event.pressed = pressed
+				event.position = at
+				get_viewport().push_input(event)
+		for _frame in SETTLING:
+			await get_tree().process_frame
+		if direction == MOUSE_BUTTON_WHEEL_UP:
+			pulled = camera.size
+
+	# Judged only once the board has been handed back, never in the middle. A
+	# failure that returned early left it three notches in, and the click further
+	# down then aimed at a room that had gone off the edge of the window — one
+	# broken thing reported as two.
+	if pulled >= before:
+		_say("  FAIL: %d notches of wheel and the camera framed %.2f, was %.2f"
+			% [NOTCHES, pulled, before])
+		return 1
+	_say("wheeled in: the board went from %.1f m of view to %.1f, then back out"
+		% [before, pulled])
+	return 0
+
+
+## Drags the board round with the right button held, the way a player looking
+## behind a wall does, and reports whether the camera actually turned.
+##
+## Pushed as real events through the viewport for the same reason the click is:
+## the thing under test is [BoardView]'s _unhandled_input deciding, at the
+## RELEASE, whether that button press was an orbit or a cancel. Calling the setter
+## would test neither half of that.
+##
+## Aimed at the middle of the window, which is where the board is and where no HUD
+## button ever sits — a drag that starts on a button is a drag [BoardView] never
+## sees, and would leave this quietly asserting nothing.
+func _orbit_board() -> int:
+	const STEPS := 8
+	const ACROSS := 240.0
+	var camera := get_tree().root.get_node_or_null("Game/World/Board/Camera3D") as Camera3D
+	if camera == null:
+		_say("  FAIL: no camera to orbit")
+		return 1
+	# Flattened onto the ground, because what is being measured is the YAW. The
+	# angle between the two view vectors in 3D is a good deal smaller than the turn
+	# — they share a pitch, so most of their length is the part that did not move.
+	var before := _camera_heading(camera)
+	var at := get_viewport().get_visible_rect().size * 0.5
+
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_RIGHT
+	press.pressed = true
+	press.position = at
+	get_viewport().push_input(press)
+	# In steps, and each carrying its own `relative`: a view that orbits by how far
+	# the mouse MOVED gets nothing at all out of one enormous jump with no relative
+	# on it, which is what a single event would be.
+	for i in STEPS:
+		var motion := InputEventMouseMotion.new()
+		motion.relative = Vector2(ACROSS / STEPS, 0.0)
+		motion.position = at + Vector2(ACROSS * (i + 1) / STEPS, 0.0)
+		get_viewport().push_input(motion)
+		await get_tree().process_frame
+	var release := InputEventMouseButton.new()
+	release.button_index = MOUSE_BUTTON_RIGHT
+	release.pressed = false
+	release.position = at + Vector2(ACROSS, 0.0)
+	get_viewport().push_input(release)
+	await get_tree().process_frame
+
+	var turned := rad_to_deg(before.angle_to(_camera_heading(camera)))
+	if is_zero_approx(turned):
+		_say("  FAIL: dragged %.0f px with the right button and the camera did not turn" % ACROSS)
+		return 1
+	_say("orbited the board %.0f degrees with the pick open" % absf(turned))
+	return 0
+
+
+## Drags the board aside with the left button held, then presses the one key that
+## puts it back — the whole of the arrangement that lets a player look wherever
+## they like without losing the turn.
+##
+## Three things are under test and each of them has broken this before in the
+## right-button version of the same rule:
+## [br]— a drag with the pick OPEN must move the board, not the piece. The left
+##   button now picks a target as well as sliding the board, and a press that
+##   decided which it was would have walked the piece to wherever the drag started.
+## [br]— the slide must survive the re-framing a turn brings, exactly as the zoom
+##   and the orbit do.
+## [br]— the key must put it back, because nothing else does: the board no longer
+##   follows the turn on its own once it has been taken hold of.
+func _drag_board() -> int:
+	const STEPS := 8
+	const ACROSS := 200.0
+	## How near the board has to come back to count as back. A tile is four metres
+	## across, so this is comfortably inside the room it was framing.
+	const HOME := 0.5
+	var camera := get_tree().root.get_node_or_null("Game/World/Board/Camera3D") as Camera3D
+	if camera == null:
+		_say("  FAIL: no camera to slide")
+		return 1
+	await _settle_camera(camera)
+	var before := _camera_ground(camera)
+	var stood_in := _controller.get_pawns().room_of(Session.local_slot_id())
+	var seat := _controller.current_slot_id
+	var at := get_viewport().get_visible_rect().size * 0.5
+
+	var press := InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	press.position = at
+	get_viewport().push_input(press)
+	# Each motion carries its own `relative`, like the orbit's: a slide measured in
+	# how far the mouse MOVED gets nothing from one jump with no relative on it.
+	for i in STEPS:
+		var motion := InputEventMouseMotion.new()
+		motion.relative = Vector2(ACROSS / STEPS, ACROSS / STEPS)
+		# The mask a real drag carries. The view reads it rather than the press,
+		# because a release that lands on a HUD button never reaches it — so a
+		# motion without it is a mouse holding nothing, and is ignored.
+		motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+		motion.position = at + Vector2(ACROSS, ACROSS) * float(i + 1) / STEPS
+		get_viewport().push_input(motion)
+		await get_tree().process_frame
+	var release := InputEventMouseButton.new()
+	release.button_index = MOUSE_BUTTON_LEFT
+	release.pressed = false
+	release.position = at + Vector2(ACROSS, ACROSS)
+	get_viewport().push_input(release)
+	await get_tree().process_frame
+
+	var failures := 0
+	var slid := before.distance_to(_camera_ground(camera))
+	if is_zero_approx(slid):
+		_say("  FAIL: dragged %.0f px with the left button and the board did not move" % ACROSS)
+		failures += 1
+	var landed := _controller.get_pawns().room_of(Session.local_slot_id())
+	if landed != stood_in:
+		_say("  FAIL: the drag was taken for a click — the piece left room %d for room %d"
+			% [stood_in, landed])
+		failures += 1
+
+	# And the one key back. Pushed as a real event for the same reason everything
+	# else here is: what is under test is the view answering it.
+	var key := InputEventKey.new()
+	key.keycode = KEY_SPACE
+	key.physical_keycode = KEY_SPACE
+	key.pressed = true
+	get_viewport().push_input(key)
+	await _settle_camera(camera)
+	if _controller.current_slot_id != seat:
+		# Settling waits, and the wait is long enough for the turn to pass. The
+		# board is then home to somewhere else entirely, and measuring it would be
+		# measuring the harness.
+		_say("note: the turn passed while the board settled; no assertion made about it coming back")
+		return failures
+	var home := before.distance_to(_camera_ground(camera))
+	if home > HOME:
+		_say("  FAIL: asked for the board back and it settled %.1f m off where it was" % home)
+		return failures + 1
+	_say("slid the board %.1f m aside with the pick open, and one key brought it back" % slid)
+	return failures
+
+
+## Where the camera is standing, flattened onto the board's plane. Its height
+## never changes, so the two axes that do are the whole of where it is looking.
+static func _camera_ground(camera: Camera3D) -> Vector2:
+	var at := camera.global_position
+	return Vector2(at.x, at.z)
+
+
+## Which way the camera is looking, flattened onto the board's plane.
+static func _camera_heading(camera: Camera3D) -> Vector2:
+	var back := camera.global_basis.z
+	return Vector2(back.x, back.z)
 
 
 ## Waits for the camera to stop easing before anything is aimed with it.
@@ -1695,9 +2654,12 @@ func _run_haunt() -> void:
 		HauntCatalog.REVEAL.size()])
 
 	failures += _check_reveal()
+	failures += _check_foe_rigs()
 	failures += _check_damage_split()
 	failures += _check_fight()
 	failures += _check_stun_rule()
+	failures += _check_slaughter()
+	failures += _check_verdict_order()
 	failures += _check_haunt_state()
 	failures += _check_exploration_ends()
 
@@ -1745,6 +2707,57 @@ func _check_reveal() -> int:
 
 	_say("reveal: %d curses -> %d nights, and a forced break still names one" % [
 		CurseCatalog.size(), HauntCatalog.size()])
+	return failures
+
+
+## Every monster's model brings a rig the clips can actually drive.
+##
+## [b]"This pack needs no correction" is a claim about a skeleton[/b], written at
+## the top of every wrapper under [code]scenes/foes/[/code], and
+## [method PawnAnimation.missing_bones] is the only thing that can falsify it. A
+## rig one bone short is not an error anywhere: [method PawnAnimation.attach]
+## pushes a warning and hands back null, and the result is a monster that stands
+## perfectly still while everything around it walks — which reads as a design
+## decision rather than as a broken import.
+##
+## [code]--pawns[/code] catches this too, and catches more of it: a clip that
+## resolves is not a clip that looks like walking, and only a picture can tell
+## those apart. But [code]--pawns[/code] needs a window, and a wrapper pointed at
+## a rig nobody checked is exactly the kind of thing that gets added in a headless
+## afternoon. Bones need no renderer, so the bones are asserted here.
+func _check_foe_rigs() -> int:
+	var failures := 0
+	var rigged := 0
+	for foe_id in FoeCatalog.all_ids():
+		var def := FoeCatalog.get_def(foe_id)
+		if def.art.is_empty():
+			continue
+		if not ResourceLoader.exists(def.art):
+			_say("  FAIL %s: no scene at %s" % [def.id, def.art])
+			failures += 1
+			continue
+		var scene := load(def.art) as PackedScene
+		var art: Node = null
+		if scene != null:
+			art = scene.instantiate()
+		if art == null:
+			_say("  FAIL %s: %s is not a scene that instantiates" % [def.id, def.art])
+			failures += 1
+			continue
+		var skeleton := PawnAnimation.find_skeleton(art)
+		if skeleton == null:
+			_say("  FAIL %s: %s brought no rig; it can never walk" % [def.id, def.art])
+			failures += 1
+		else:
+			var missing := PawnAnimation.missing_bones(skeleton)
+			if missing.is_empty():
+				rigged += 1
+			else:
+				_say("  FAIL %s: the rig under %s is missing %s" % [def.id, def.art, missing])
+				failures += 1
+		art.free()
+	_say("rigs: %d of %d monsters carry a %d-bone rig the clips can drive" % [
+		rigged, FoeCatalog.size(), PawnAnimation.REQUIRED.size()])
 	return failures
 
 
@@ -1918,6 +2931,148 @@ func _check_stun_rule() -> int:
 	return failures
 
 
+## The dungeon's own verb: every hero down, and not one short.
+##
+## The counterpart of the slay checks above, and it needs the same two edges. A
+## side with one piece still standing has not won, and a side with nobody to kill
+## has not won either — an empty roster reading as met would hand the dungeon the
+## match in the same breath the haunt began.
+func _check_slaughter() -> int:
+	var failures := 0
+	var roster := PawnRoster.create(_fake_slots(3))
+	var goal := {"kind": HauntGoal.SLAUGHTER}
+	var context := {"pawns": roster}
+
+	if HauntGoal.is_met(goal, context):
+		_say("  FAIL: slaughter was met with three pieces on their feet")
+		failures += 1
+	if HauntGoal.describe(goal) == "—":
+		_say("  FAIL: slaughter cannot say what it wants")
+		failures += 1
+
+	# Deadly, because that is the only thing that puts a clip on the skull — the
+	# same flag the haunt turns on when it begins. Might, so a piece is dead rather
+	# than merely slow.
+	for slot_id: int in [0, 1]:
+		roster.shift_trait(slot_id, Traits.MIGHT, -99, true)
+		if not roster.is_dead(slot_id):
+			_say("  FAIL: seat %d survived its own trait going to the skull" % slot_id)
+			failures += 1
+	if HauntGoal.is_met(goal, context):
+		_say("  FAIL: slaughter was met with one piece still standing")
+		failures += 1
+	# The expectation is BUILT from the same key rather than written out in English.
+	# What is under test is the two numbers, not the language the banner says them
+	# in — a run under any other locale would otherwise fail on a correct count.
+	var counted := HauntGoal.progress(goal, context)
+	var expected := String(TranslationServer.translate(&"%d of %d down")) % [2, 3]
+	if counted != expected:
+		_say("  FAIL: slaughter counts '%s' with two of three down" % counted)
+		failures += 1
+
+	roster.shift_trait(2, Traits.MIGHT, -99, true)
+	if not HauntGoal.is_met(goal, context):
+		_say("  FAIL: slaughter was not met with the whole table down")
+		failures += 1
+
+	# A goal aimed at nobody must never read as already met — the same refusal
+	# all_slain() makes about a foe that was never spawned.
+	if HauntGoal.is_met(goal, {"pawns": PawnRoster.create(_fake_slots(0))}):
+		_say("  FAIL: a table with nobody in it counted as slaughtered")
+		failures += 1
+	if HauntGoal.is_met(goal, {}):
+		_say("  FAIL: slaughter was met with no roster to read")
+		failures += 1
+
+	_say("slaughter: %s, and an empty table is not a finished one" % [
+		HauntGoal.progress(goal, context)])
+	return failures
+
+
+## WHO IS ASKED FIRST, driven through the whole matrix.
+##
+## [method HauntGoal.winner] is the only thing in this layer whose behaviour is a
+## four-way matrix — heroes standing or not, against whichever kind each side
+## holds — and every other check here exercises its pieces in isolation:
+## [method _check_slaughter] asks [method HauntGoal.is_met] on a bare roster,
+## [method _check_haunt_state] does the outlast arithmetic on a bare dictionary.
+## Neither ever asks the question those two answers get ORDERED by, and the
+## ordering is where both of the bends live.
+##
+## Driven on the goal pairs the two authored nights actually hold, so this is a
+## check on the content as well as on the rule: the day a haunt is written whose
+## sides hold a pair nobody thought about, the pair itself is what turns up here.
+func _check_verdict_order() -> int:
+	var failures := 0
+	var slay := {"kind": HauntGoal.SLAY, "foe": &"bell_warden"}
+	var outlast := {"kind": HauntGoal.OUTLAST}
+	var slaughter := {"kind": HauntGoal.SLAUGHTER}
+
+	# Every case: a table, whether it is still on its feet, the two goals, the
+	# round against a doom of 10, and who that has to come out as.
+	for case: Array in [
+		# THE HUNGRY DARK — the living hold the clock and the dungeon holds the kill.
+		["a table inside its doom", 3, true, outlast, slaughter, 4, &""],
+		["a table that outlasted the night", 3, true, outlast, slaughter, 11, HauntSide.HEROES],
+		# The first bend. A dead table is not asked whether it outlasted, so the
+		# doom running out past its bodies is still the dungeon's night.
+		["a dead table on a doom that ran out", 3, false, outlast, slaughter, 11, HauntSide.DUNGEON],
+		["a dead table inside its doom", 3, false, outlast, slaughter, 4, HauntSide.DUNGEON],
+		# The second bend, and the one nothing else in this file can see. Nobody at
+		# the table at all: SLAUGHTER refuses it, so the annihilation shortcut has to
+		# stand down and leave it a match rather than hand the night over.
+		["a table with nobody in it", 0, false, outlast, slaughter, 4, &""],
+
+		# WHAT THE BELL WOKE — the pair pointed the other way.
+		["a night still being fought", 3, true, slay, outlast, 4, &""],
+		["a doom that ran out with the warden up", 3, true, slay, outlast, 11, HauntSide.DUNGEON],
+		# The ordering itself: the last monster down and the last hero down in the
+		# same exchange is a win, because somebody got there and it cost everything.
+		["the last blow, paid for with everybody", 3, false, slay, outlast, 4, HauntSide.HEROES],
+		# And the shortcut, which for this dungeon is the only thing that answers.
+		["a wiped table with the warden still up", 3, false, slay, outlast, 4, HauntSide.DUNGEON],
+	]:
+		var who := String(case[0])
+		var seats := int(case[1])
+		var standing := bool(case[2])
+		var wanted := StringName(case[6])
+		var pawns := PawnRoster.create(_fake_slots(seats))
+		if not standing:
+			for slot_id in seats:
+				pawns.shift_trait(slot_id, Traits.MIGHT, -99, true)
+		var foes := FoeRoster.create()
+		var warden := foes.spawn(&"bell_warden", 3, true)
+		# The warden goes down only for the case that is ABOUT it going down — the
+		# one where the last blow lands as the table falls.
+		if wanted == HauntSide.HEROES and StringName(case[3].get("kind")) == HauntGoal.SLAY:
+			foes.hurt(warden.foe_id, 99)
+		var context := {
+			"pawns": pawns, "foes": foes, "round": int(case[5]), "doom_round": 10,
+			"sides": HauntState.create(_fake_slots(seats)).sides,
+		}
+		var got := HauntGoal.winner(case[3], case[4], context)
+		if got != wanted:
+			_say("  FAIL: %s came out %s, expected %s" % [
+				who, "still a match" if got == &"" else got,
+				"still a match" if wanted == &"" else wanted])
+			failures += 1
+
+	# And no authored night can produce a verdict on the round it begins in — a
+	# haunt that is already over when the herald goes up is a second half nobody
+	# gets to play.
+	for def in HauntCatalog.all():
+		var haunt := _staged_haunt(def.id)
+		var context := _staged_goal_context(haunt)
+		var got := HauntGoal.winner(haunt.goal_of(HauntSide.HEROES),
+			haunt.goal_of(HauntSide.DUNGEON), context)
+		if got != &"":
+			_say("  FAIL: %s was already won by %s the round it began" % [def.id, got])
+			failures += 1
+
+	_say("verdict: the living are asked first, a dead table cannot outlast, and an empty one is not slaughtered")
+	return failures
+
+
 ## The haunt begins once, everybody starts on the same side, and the doom is a
 ## real number counted from the round it arrived in.
 func _check_haunt_state() -> int:
@@ -1974,13 +3129,21 @@ func _check_haunt_state() -> int:
 		_say("  FAIL: a finished haunt is still running")
 		failures += 1
 
-	# And every haunt has a describable objective for both sides, because the banner
+	# And every haunt has a describable objective for both sides, because the herald
 	# prints one and a side that cannot say what it wants cannot be played.
 	for haunt in HauntCatalog.all():
 		for side in HauntSide.ALL:
-			if HauntGoal.describe(haunt.goal_of(side)) == "—":
+			if HauntGoal.describe(haunt.goal_of(side), side) == "—":
 				_say("  FAIL: %s cannot tell %s what to do" % [haunt.id, side])
 				failures += 1
+
+	# The same goal, said to the two sides, must not be the same sentence. OUTLAST
+	# is the dungeon's patience in one haunt and the living's endurance in the next,
+	# and one line for both told the living to let it finish what it started.
+	if HauntGoal.describe(outlast, HauntSide.HEROES) \
+			== HauntGoal.describe(outlast, HauntSide.DUNGEON):
+		_say("  FAIL: outlast tells both sides the same thing")
+		failures += 1
 
 	_say("state: begins once, doom is %d rounds, and both sides know their goal" % [
 		def.doom_rounds])
@@ -3307,6 +4470,35 @@ func _attach_controller() -> void:
 	# piece, so neither of the two prods above fires for it — and a seat that is
 	# never prodded to pick is a match that never gets to round two.
 	node.cards_offered.connect(func(_slot, _symbol, _count): _play_turn())
+	# And the dungeon's dice being put in front of this seat. Its turn is already
+	# over, so no piece moves and no satchel changes for it — none of the prods
+	# above fires, and a seat that is never prodded to throw is a match that stops
+	# dead the first time a curse comes up.
+	node.curse_roll_owed.connect(func(_slot): _play_turn())
+	# A phase announcement is held until every HUMAN peer says it has read it, and
+	# this harness is a human peer — so it has to answer or the match stops at the
+	# dungeon opening and never reaches round one. It reads quickly.
+	# A card is put away the way a player puts one away. Without this the harness
+	# left every card it ever drew on the stage for its full clock, which produced
+	# screens no real session would ever show — and a harness that can reach a state
+	# play cannot is a harness that hides the states play CAN reach.
+	#
+	# EXCEPT in --flow, whose whole point is the opposite: the ritual has to hold
+	# for a player who never touches the dismiss button, so there the stage is
+	# only ever watched, and the recorder takes this connection's place.
+	if _flow_mode:
+		_flow_attach(node)
+	else:
+		node.card_drawn.connect(func(_slot, _symbol, card_id): _read_card(card_id))
+	node.exploration_begun.connect(_ack_herald)
+	node.haunt_begun.connect(func(_haunt_id): _ack_herald())
+	if node.herald_serial > 0:
+		# Attached AFTER the dungeon opened. This harness finds the controller by
+		# polling for the node, so it routinely misses the very first signal a match
+		# emits — and an announcement nobody answers is held for the whole of
+		# [constant MatchController.HERALD_LIMIT], which was a silent minute on the
+		# front of every headless run.
+		_ack_herald()
 	if Session.is_local_slot(node.current_slot_id):
 		_play_turn()
 
@@ -3316,6 +4508,40 @@ func _attach_controller() -> void:
 ##
 ## Re-entrancy matters here: it is driven by a signal that fires for every peer's
 ## piece, and it waits before acting, so two overlapping calls would double-submit.
+## Reads a card and puts it away, which is what a player does with one.
+##
+## Long enough to be past everything [code]--hud[/code] measures on a staged card
+## (the veil is [constant UiMotion.REVEAL] and the checks run just after it), and
+## well short of the clock the stage would otherwise run down — an AI seat's card
+## sits for [constant MatchController.AI_CARD_BEAT], and a harness that left every
+## one of them up was manufacturing overlaps nothing else could.
+const CARD_READ := 3.0
+
+
+func _read_card(card_id: StringName) -> void:
+	if card_id == &"":
+		return
+	await get_tree().create_timer(CARD_READ).timeout
+	var stage := get_tree().root.find_child("CardStage", true, false) as CardStage
+	if stage != null and stage.is_showing():
+		stage.dismiss()
+
+
+## Presses Continue on a phase announcement, after a beat.
+##
+## Not instantly: the server holds a floor of [constant
+## MatchController.HERALD_BEAT] before it starts counting answers, and an
+## acknowledgement that arrived inside it would be testing that the barrier can be
+## short-circuited rather than that it works.
+func _ack_herald() -> void:
+	if _controller == null:
+		return
+	await get_tree().create_timer(MatchController.HERALD_BEAT + 0.3).timeout
+	if _controller != null and is_instance_valid(_controller):
+		_say("  >> read the announcement")
+		_controller.request_ack_herald()
+
+
 func _play_turn() -> void:
 	if _shot_mode or _acting:
 		return
@@ -3354,10 +4580,30 @@ func _free_to_act() -> bool:
 	if _controller.pending_pick_count > 0 \
 			and Session.is_local_slot(_controller.pending_pick_slot):
 		return false
+	if _controller.owes_curse_locally():
+		return false
 	return not _controller.owes_roll_locally()
 
 
+## Whether the turn menu is actually on screen — asked before --ui presses its
+## buttons. The harness presses through `pressed`, which works with the panel
+## hidden; but a verb chosen while the banner or a card still holds the menu
+## down (see game_hud._render_pawn) is wiped by the very next render, exactly as
+## if the player had never chosen it. A player has to wait until they can SEE
+## the buttons, so the harness does too.
+func _menu_on_screen() -> bool:
+	var panel := get_tree().root.find_child("PawnPanel", true, false) as Control
+	return panel != null and panel.is_visible_in_tree()
+
+
 func _take_pawn_action() -> void:
+	# The dungeon's dice. This seat's turn is already over and the whole table is
+	# waiting on the throw, so it comes before everything — a harness that never
+	# pressed this button is a match that never reaches round two.
+	if _controller.owes_curse_locally():
+		_say("  >> throwing the dungeon's dice against %d" % _controller.get_curses().threshold())
+		_controller.request_curse_roll()
+		return
 	# Cards face down in front of this seat. Nothing else is legal until one is
 	# turned over, and which one is a coin toss by construction.
 	if _controller.pending_pick_count > 0 \

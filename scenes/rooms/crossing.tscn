@@ -1,0 +1,40 @@
+; The Crossing — a bare 1x1 waypoint, doors on all four walls. One corner
+; still holds a lit lantern and a stub of old wax; the other three are just
+; worn flagstone debris kicked loose by travellers passing through.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Lantern_01.tscn" id="2_lantern"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Blob_01.tscn" id="3_candle"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bricks_01.tscn" id="4_bricks_se"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Bricks_03.tscn" id="5_bricks_ne"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Brick_01.tscn" id="6_brick"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Brick_02.tscn" id="7_brick"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "crossing"
+
+[node name="Lantern" parent="." instance=ExtResource("2_lantern")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0.7, 0, 0.7)
+
+[node name="LanternLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.9, 0.7)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 1.6
+omni_range = 5
+
+[node name="CandleBlob" parent="." instance=ExtResource("3_candle")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 1, 0, 0.6)
+
+[node name="BricksNE" parent="." instance=ExtResource("5_bricks_ne")]
+transform = Transform3D(-0.342, 0.0, 0.9397, 0.0, 1.0, 0.0, -0.9397, 0.0, -0.342, 3.0, 0.0, 1.91)
+
+[node name="BrickSWOne" parent="." instance=ExtResource("6_brick")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, 0.7, 0, 3.2)
+
+[node name="BrickSWTwo" parent="." instance=ExtResource("6_brick")]
+transform = Transform3D(-0.9397, 0.0, 0.342, 0.0, 1.0, 0.0, -0.342, 0.0, -0.9397, 1.1, 0.0, 3.46)
+
+[node name="BrickSEStray" parent="." instance=ExtResource("7_brick")]
+transform = Transform3D(-0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, -0.9397, 2.9, 0, 3.5)

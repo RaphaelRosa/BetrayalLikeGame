@@ -212,9 +212,14 @@ func get_character(character_id: StringName) -> Dictionary:
 	return {}
 
 
+## Translated on the way out — the English name is the key. Character names ride
+## inside lobby rows, log lines and banners, past a [Control]'s auto-translate.
 func display_name(character_id: StringName) -> String:
 	var entry := get_character(character_id)
-	return String(entry.get("name", "—"))
+	var name := String(entry.get("name", "—"))
+	if name == "—":
+		return name
+	return String(TranslationServer.translate(StringName(name)))
 
 
 ## This character's track for one trait, or empty if either is unknown. The array

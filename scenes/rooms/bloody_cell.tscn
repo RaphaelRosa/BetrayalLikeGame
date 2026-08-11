@@ -1,0 +1,47 @@
+; The Bloody Cell — a narrow lockup, two cells deep. Chains on the long wall,
+; an overturned bucket and rotten bones say what the last occupant left behind;
+; the shackled skeleton in back says what happened to him.
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chain_01.tscn" id="2_chain1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chain_02.tscn" id="3_chain2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Skeleton_Slave_Shackles_01.tscn" id="4_skeleton"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Meat_Bucket_01.tscn" id="5_bucket"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bones_Rotten_01.tscn" id="6_bones"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bone_Pile_01.tscn" id="7_bonepile"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Blob_01.tscn" id="8_candle"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "bloody_cell"
+
+[node name="ChainNorth" parent="." instance=ExtResource("2_chain1")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.3, 2.2, 0.4)
+
+[node name="ChainSouth" parent="." instance=ExtResource("2_chain1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.7, 2.2, 3.6)
+
+[node name="ChainCoil" parent="." instance=ExtResource("3_chain2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 7.6)
+
+[node name="Skeleton" parent="." instance=ExtResource("4_skeleton")]
+transform = Transform3D(-0.766, 0.0, -0.6428, 0.0, 1.0, 0.0, 0.6428, 0.0, -0.766, 3.21, 0.0, 7.14)
+
+[node name="Bucket" parent="." instance=ExtResource("5_bucket")]
+transform = Transform3D(0.1736, 0.9848, 0, -0.9848, 0.1736, 0, 0, 0, 1, 0.5, 0.14, 1.4)
+
+[node name="Bones" parent="." instance=ExtResource("6_bones")]
+transform = Transform3D(0.9397, 0.0, -0.342, 0.0, 1.0, 0.0, 0.342, 0.0, 0.9397, 3.56, 0.0, 0.45)
+
+[node name="BonePile" parent="." instance=ExtResource("7_bonepile")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.78, 0.0, 4.35)
+
+[node name="Candle" parent="." instance=ExtResource("8_candle")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.51, 0.0, 6.3)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0.35, 6.3)
+light_color = Color(1, 0.7, 0.38, 1)
+light_energy = 1.1
+omni_range = 4

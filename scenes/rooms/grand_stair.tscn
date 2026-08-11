@@ -1,0 +1,65 @@
+; Grand Stair — a banister runs the whole east wall, newel posts marking the two
+; ends and the seam between cells, carpet runners down the west wall for the
+; climb. Candlelight in the far corners, a vase opposite, the middle left bare
+; for whoever is standing on it.
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Metal_Fence_01.tscn" id="2_fence"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Metal_Fence_Post_01.tscn" id="3_post"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candle_Stand_01.tscn" id="4_stand"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Rug_02.tscn" id="5_rug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candles_02.tscn" id="6_candles"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Vase_Group_01.tscn" id="7_vases"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "grand_stair"
+
+[node name="NewelNorth" parent="." instance=ExtResource("3_post")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.66, 0.0, 0.5)
+
+[node name="BanisterNorthA" parent="." instance=ExtResource("2_fence")]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 3.66, 0.0, 1.5)
+
+[node name="BanisterNorthB" parent="." instance=ExtResource("2_fence")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.7, 0, 2.7)
+
+[node name="NewelSeam" parent="." instance=ExtResource("3_post")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.66, 0.0, 4.0)
+
+[node name="BanisterSouthA" parent="." instance=ExtResource("2_fence")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.7, 0, 5.3)
+
+[node name="BanisterSouthB" parent="." instance=ExtResource("2_fence")]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 3.66, 0.0, 6.5)
+
+[node name="NewelSouth" parent="." instance=ExtResource("3_post")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 3.66, 0.0, 7.5)
+
+[node name="CandleStandNorth" parent="." instance=ExtResource("4_stand")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.6, 0.0, 0.64)
+
+[node name="CandleStandNorthLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.4, 0.6)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.8
+omni_range = 6
+
+[node name="CandleStandSouth" parent="." instance=ExtResource("4_stand")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.6, 0.0, 7.36)
+
+[node name="CandleStandSouthLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.4, 7.4)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.8
+omni_range = 6
+
+[node name="CandlesSeamNorth" parent="." instance=ExtResource("6_candles")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 3.5, 0, 3.6)
+
+[node name="CandlesSeamSouth" parent="." instance=ExtResource("6_candles")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 3.5, 0, 4.4)
+
+[node name="Vases" parent="." instance=ExtResource("7_vases")]
+transform = Transform3D(0.9397, 0.0, -0.342, 0.0, 1.0, 0.0, 0.342, 0.0, 0.9397, 2.81, 0.0, 1.24)

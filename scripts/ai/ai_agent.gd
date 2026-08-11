@@ -67,6 +67,12 @@ func think_time(action: Dictionary) -> float:
 			# everyone is reading it; the dice going straight up would step on the
 			# one moment the card exists for. A human reaches for them about now.
 			return _rng.randf_range(1.8, 2.6)
+		"curse_roll":
+			# Longer still, and the only pause here that is not about reading. The
+			# dungeon's dice are the one throw the whole table is on the wrong side
+			# of, and a human hesitates before those — so this one is a flinch
+			# rather than a think, and it is the only place an agent is allowed one.
+			return _rng.randf_range(2.2, 3.0)
 	return _rng.randf_range(1.0, 1.8)
 
 
@@ -93,6 +99,13 @@ func decide_turn(context: Dictionary) -> Dictionary:
 	if backs > 0:
 		return {"kind": "pick_card", "index": _rng.randi_range(0, backs - 1)}
 
+	# The dungeon's dice. Before everything, including the card's: this seat's turn
+	# is already over and the whole table is waiting on the throw. Not a decision in
+	# any sense — there is nothing to weigh and nothing that could help — which is
+	# why the only thing [method think_time] puts in front of it is a flinch.
+	if bool(context.get("owes_curse", false)):
+		return {"kind": "curse_roll"}
+
 	# Dice owed on a card in front of this seat. Not a decision — there is nothing
 	# else it may do until they are thrown — so it comes before everything, and
 	# [method think_time] is where the pause that makes it look like one lives.
@@ -116,12 +129,23 @@ func decide_turn(context: Dictionary) -> Dictionary:
 	# away, and for a blunt reason: a monster that is not dealt with follows, and a
 	# seat that walked spends its next turn being caught halfway.
 	#
+	# [b]But only a fight worth having.[/b] [code]swings_worth_it[/code] is the
+	# server's shortlist — what this seat is not outmatched by, plus anything its
+	# side was sent to destroy — and it is read for the reason
+	# [code]targets_with_doors[/code] is: the weighing was already done by the only
+	# thing that can see the goal, the satchel and the monster's Might at once. A
+	# haunt whose living must ENDURE is lost by an agent that walks up to a Might 5
+	# monster every turn and takes turns losing to it.
+	#
 	# Cornered — nowhere to step and nothing to open — it swings regardless of
 	# whether it likes the odds, because standing still while something hits you is
 	# not a better option and there is no third one.
 	var swings: PackedInt32Array = context.get("attack_targets", PackedInt32Array())
-	if not swings.is_empty():
-		return {"kind": "attack", "foe": swings[_rng.randi_range(0, swings.size() - 1)]}
+	var worth: PackedInt32Array = context.get("swings_worth_it", PackedInt32Array())
+	if worth.is_empty() and bool(context.get("cornered", false)):
+		worth = swings
+	if not worth.is_empty():
+		return {"kind": "attack", "foe": worth[_rng.randi_range(0, worth.size() - 1)]}
 
 	# Standing at an unopened door: take it. Costs the same as a step and leaves
 	# the turn running, so there is no reason to save it for later.
@@ -142,7 +166,8 @@ func decide_turn(context: Dictionary) -> Dictionary:
 	]
 	return {
 		"kind": "end_turn",
-		"flavour": FLAVOURS[_rng.randi_range(0, FLAVOURS.size() - 1)],
+		"flavour": String(TranslationServer.translate(
+			FLAVOURS[_rng.randi_range(0, FLAVOURS.size() - 1)])),
 	}
 
 

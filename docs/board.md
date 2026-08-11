@@ -614,6 +614,51 @@ exactly how the headless harness runs.
   extent, so a narrower window would otherwise clip the sides). It is pulled back
   off the *whole* board's size rather than what it is framing: a distance sized to
   one room would put the near plane through the rooms in front of it.
+- The player owns **three** things about it and no more: the **wheel zooms**, a
+  **right-drag orbits**, and a **left-drag slides the board about**. None of them
+  replaces a framing — the zoom is a factor on the framed size (`ZOOM_MIN`..
+  `_zoom_ceiling`, stepped by a ratio so a notch means the same at both ends), the
+  orbit is an offset on `CAMERA_YAW_DEGREES`, and the slide is a centre of its own
+  (`_adrift_center`) — so all three survive the re-frame that arrives on every
+  turn, every placement and every pick. Folding any of them into `_target_size`
+  or `_target_center` directly would mean the next turn silently undid it. The
+  pitch is fixed for the same reason the yaw is not — it is what makes this a
+  board on a table rather than a map.
+
+  The zoom's ceiling is **derived, not written down**: `ZOOM_MAX`, or however far
+  out it takes to hold the whole dungeon, whichever is more. `_fit_size()` answers
+  both — what is happening, and all of it — so the two can never disagree about
+  what "all of it on screen" means. A fixed ceiling meant that past a dozen rooms,
+  seeing the whole board was a thing the player could ask for and not get.
+
+  **Sliding is the one verb that can lose the player**, so it is answered by one
+  key: **Space** puts the board back on whatever is happening and undoes the zoom
+  with it, because a board pulled right out is just as lost as one dragged aside.
+  The orbit is deliberately left alone — an angle is a preference, not a place.
+  `BoardView.recentre()` is public because the HUD offers the same verb to a hand
+  already on the mouse: a button that is only on screen while `adrift_changed`
+  says there is something to come back from. Every HUD button is `FOCUS_NONE` for
+  this to work at all — a focused `Button` answers Space itself, and the last verb
+  pressed would otherwise swallow the key and press itself again with it.
+
+  While the board is held aside the **size still follows the turn** and only the
+  centre is the player's. What is on screen stays sized for what is happening; it
+  is simply not where the turn would have put it. And the centre is clamped to
+  `PAN_OVERSHOOT` of the dungeon past its own edge, because a board dragged into
+  the dark is a player with nothing left on screen to drag back.
+
+  **Both buttons mean two things and neither press can tell them apart** — backing
+  out of a pick is a right-click, and picking a target is a left-click. So a press
+  only starts watching and the *release* decides: a mouse that stayed within
+  `ORBIT_DEADZONE` was a click (cancel on the right, pick on the left), one that
+  travelled was a drag whose orbit or slide has already happened on screen.
+  Deciding at the press closed the menu under every orbit, and would now walk the
+  piece out from under every slide.
+
+  Picking needs nothing for any of this: the ray comes off the camera
+  (`project_ray_origin`/`_normal`), so it already knows wherever the board has been
+  turned to. `_camera_basis()` is the single place the yaw is known, and both the
+  fit and the placement go through it.
 
 Geometry is generated before the node enters the tree, so nothing here depends on
 `_ready()` ordering.
@@ -627,7 +672,11 @@ it lights them up and reports the click. It decides nothing — the pick is offe
 by the HUD and validated by `MatchController`, exactly as a button press was.
 
 Backing out costs nothing and is always offered three ways: the Cancel button,
-right-clicking the board, and Escape.
+right-clicking the board, and Escape. Right-**clicking**, and not right-dragging:
+the same button orbits the camera, so it is the release that decides which of the
+two it was. The target is taken on the **release** of the left button for the
+same reason — that button slides the board as well as picking off it. See the
+camera bullets in §8.
 
 There are **no collision shapes and no physics bodies** in any of this. Every
 floor is at `y == 0`, so a click is `BoardConfig.ray_floor_distance()` against
@@ -678,6 +727,19 @@ events through the viewport, aimed with the real camera — so it exercises the
 ray, the cell lookup and `_unhandled_input`, and it fails loudly if a HUD
 container ever goes back to swallowing clicks. Calling the intent directly would
 test none of that. It also asserts the two rules a screenshot cannot show:
+
+It also drives the player's own camera controls, because both of them are input
+and neither can be checked by looking at a picture. It spins the wheel in and
+straight back out (a zoom that reaches nothing frames the same number twice), and
+then **orbits the board with the pick still open** — the one moment the two
+meanings of the right button collide. That single drag asserts both: a drag
+mistaken for a cancel loses the verb, and a pick that used a hard-coded angle
+instead of the live camera lands on the wrong room. Either way the move assertion
+below it fails. Then it **slides the board aside with the pick still open and
+presses Space to get it back**, which is the same collision on the other button
+and the one that matters more: a slide taken for a click walks the piece to
+wherever the drag began, and a key that answered nothing would leave a player
+looking at a corner of the dungeon while the match carried on somewhere else.
 
 - clicking a door leaves the piece standing **in the room that just appeared**
 - and the door plus the step through it cost **exactly one action** between them

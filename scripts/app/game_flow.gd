@@ -17,6 +17,9 @@ var last_status: String = ""
 
 
 func _ready() -> void:
+	# Before anything renders: the main menu must come up already in the saved
+	# language, not flash English on its way to it.
+	Locale.apply_saved()
 	Session.phase_changed.connect(_on_phase_changed)
 	Session.join_rejected.connect(_on_join_rejected)
 
@@ -36,7 +39,7 @@ func play_solo(player_name: String, seats: int = NetConfig.DEFAULT_PLAYERS) -> b
 func host_game(player_name: String, seats: int = NetConfig.DEFAULT_PLAYERS, port: int = NetConfig.DEFAULT_PORT) -> bool:
 	last_status = ""
 	if Net.host(port) != OK:
-		last_status = "Port %d is already in use." % port
+		last_status = tr("Port %d is already in use.") % port
 		return false
 	Session.server_open_lobby(player_name, seats)
 	return true
@@ -50,7 +53,7 @@ func join_game(player_name: String, address: String, port: int = NetConfig.DEFAU
 	if Net.join(address, port) != OK:
 		last_status = "Invalid address."
 		return false
-	last_status = "Connecting to %s:%d…" % [address, port]
+	last_status = tr("Connecting to %s:%d…") % [address, port]
 	return true
 
 #endregion

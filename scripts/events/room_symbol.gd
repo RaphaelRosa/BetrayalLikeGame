@@ -8,8 +8,10 @@
 ## and fixed for the whole life of a match. What the symbol makes you DRAW comes
 ## out of a server-only deck, which is the only part that has to be broadcast.
 ##
-## The three are the tabletop's three, renamed once: an omen is a [b]curse[/b]
-## here. See [code]docs/events.md[/code].
+## The first three are the tabletop's three, renamed once: an omen is a
+## [b]curse[/b] here. The fourth, [constant BOON], is the 3rd edition's
+## trait-gain rooms (its Gymnasium, its Library) — a discovery with no deck
+## behind it. See [code]docs/events.md[/code].
 class_name RoomSymbol
 extends RefCounted
 
@@ -27,23 +29,47 @@ const CURSE := &"curse"
 ## Draw from the item pool. The same pool a Search draws from, for free.
 const ITEM := &"item"
 
-## Every symbol that makes you draw something. [constant NONE] is deliberately
-## not in it: this is the list of things that HAPPEN.
-const ALL: Array[StringName] = [EVENT, CURSE, ITEM]
+## Gain a step of one trait — which trait is on the [RoomDef], and there is no
+## deck at all. Everything about it is content, so unlike the other three it is
+## derived on every peer and nothing about it is ever sent. It does NOT halt the
+## piece: the brake is on the card, and a boon has none.
+const BOON := &"boon"
+
+## Every symbol that makes something HAPPEN on discovery. [constant NONE] is
+## deliberately not in it. The first three deal off a server-only deck;
+## [constant BOON] is the odd one out with no deck behind it — anything that
+## maps symbols to decks must skip it, and [method draws_card] is how.
+const ALL: Array[StringName] = [EVENT, CURSE, ITEM, BOON]
+
+## The symbols that deal a card off a server-only deck — the reason only these
+## three ever appear on a [CardView] or in a face-down offer.
+const CARD_SYMBOLS: Array[StringName] = [EVENT, CURSE, ITEM]
 
 
 static func is_known(symbol: StringName) -> bool:
 	return symbol == NONE or ALL.has(symbol)
 
 
+## Whether discovering this symbol deals off a deck. The one question that
+## separates [constant BOON] from the other three, asked instead of listing the
+## three at every call site that cares.
+static func draws_card(symbol: StringName) -> bool:
+	return CARD_SYMBOLS.has(symbol)
+
+
+## Translated on the way out: a symbol's name is upper-cased onto card headers
+## and embedded in draft captions, both out of reach of a [Control]'s
+## auto-translate.
 static func display_name(symbol: StringName) -> String:
 	match symbol:
 		EVENT:
-			return "Event"
+			return String(TranslationServer.translate(&"Event"))
 		CURSE:
-			return "Curse"
+			return String(TranslationServer.translate(&"Curse"))
 		ITEM:
-			return "Item"
+			return String(TranslationServer.translate(&"Item"))
+		BOON:
+			return String(TranslationServer.translate(&"Boon"))
 	return "—"
 
 
@@ -61,4 +87,8 @@ static func glyph(symbol: StringName) -> String:
 			return "†"
 		ITEM:
 			return "¤"
+		BOON:
+			# ASCII on purpose, where the others dodge emoji presentation: a boon
+			# is a gain, and nothing says so plainer than the sign for one.
+			return "+"
 	return ""

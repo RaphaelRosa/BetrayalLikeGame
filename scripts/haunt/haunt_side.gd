@@ -29,12 +29,14 @@ static func is_known(side: StringName) -> bool:
 	return ALL.has(side)
 
 
+## Translated on the way out — a side's name is embedded in verdict sentences
+## where a [Control]'s auto-translate cannot reach it.
 static func display_name(side: StringName) -> String:
 	match side:
 		HEROES:
-			return "the living"
+			return String(TranslationServer.translate(&"the living"))
 		DUNGEON:
-			return "the dungeon"
+			return String(TranslationServer.translate(&"the dungeon"))
 	return "—"
 
 

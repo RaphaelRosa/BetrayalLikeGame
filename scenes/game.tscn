@@ -457,7 +457,8 @@ layout_mode = 2
 toggle_mode = true
 text = "Log"
 
-[node name="LeaveButton" type="Button" parent="HUD/Root/Margin/VBox/ButtonRow"]
+[node name="MenuButton" type="Button" parent="HUD/Root/Margin/VBox/ButtonRow"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Leave Match"
+toggle_mode = true
+text = "Menu"

@@ -76,7 +76,7 @@ That is the tabletop's rule. Here the key is the **curse alone**:
 
 ```gdscript
 const REVEAL: Dictionary[StringName, StringName] = {
-    &"black_dog": &"bell_woke",
+    &"black_dog": &"hungry_dark",
     &"cracked_bell": &"bell_woke",
     ...
 }
@@ -87,6 +87,14 @@ about how much content there is, where a default would hide it and would let a
 curse added later silently inherit somebody else's night. The room axis is a
 **wider key, not a different mechanism**: when there are enough haunts to want
 it, this becomes a dictionary of dictionaries and nothing that reads it changes.
+
+Thirteen lines point at **two** nights, and which curse points where is the whole
+of what makes the omens feel like they meant something. The five that are about
+being followed, bitten or dug a hole for — `black_dog`, `the_bite`,
+`long_shadow`, `second_shadow`, `open_grave` — wake **The Hungry Dark**; the rest
+still wake **What the Bell Woke**. The two are inversions of each other: one asks
+the living to destroy a thing, and the other asks them only to still be there,
+which is the same doom clock read from the other end.
 
 The **omen and the omen room** are remembered on `CurseTrack` (`last_curse`,
 `last_slot`, `last_room`), set inside `take()` on every peer. Not read off
@@ -140,12 +148,22 @@ colour: every monster wears `PawnView.FOE_COLOUR`, so the board never has to be
 read to work out which pieces are yours, and it gets no turn highlight because
 the highlight means "this seat is on the clock".
 
-Monsters come from `assets/synty/fantasy_rivals/` (and `boss_zombies/`), whose
-rigs are the same 55-bone rig `fantasy_characters` uses — so `PawnAnimation`
-drives them unchanged. The scene wrappers live under `scenes/foes/`, and `--pawns`
-renders them in a row behind the seats: it is the only view at which a walk cycle
-can be told from a broken one, and the only check on which way a model is
-authored to face.
+Monsters come from `assets/synty/fantasy_rivals/`, and from nowhere else. Its rig
+is the same one `fantasy_characters` uses — so `PawnAnimation` drives them
+unchanged. The scene wrappers live under `scenes/foes/`, and `--pawns` renders
+them in a row behind the seats: it is the only view at which a walk cycle can be
+told from a broken one, and the only check on which way a model is authored to
+face. `--haunt` asserts the narrower half of that headlessly — every wrapper's
+rig carries all of `PawnAnimation.REQUIRED`, because "this pack needs no
+correction" is a claim about a skeleton, and a rig one bone short animates
+nothing and reports nothing.
+
+**`boss_zombies` is vendored but it is not a source.** It is in
+`export_presets.cfg`'s `exclude_filter`, so a `FoeDef.art` pointed at it would
+give a working monster in the editor, a green `--haunt`, a green `--pawns`, and a
+bare coloured base in `Out/windows/TheDungeon.exe` — the one place nothing checks.
+Wiring a monster from that pack means taking it out of the filter and re-measuring
+with `--deps` first, not after.
 
 **A foe's art is a `--deps` root.** Its model is a PATH in a catalog loaded at
 runtime, so nothing in the scene tree depends on it and the exporter cannot work
@@ -196,6 +214,25 @@ a tie hurts nobody
   to open does not have its turn ended out from under it while something is
   standing in the room.
 
+### Which fights an AI seat picks
+
+Every seat without a human is played by an agent, so "should I swing at this?" is
+a question the game answers far more often than a player does.
+
+`MatchController._swings_worth_taking()` hands the agent `swings_worth_it`: the
+subset of `attack_targets` this seat is **not outmatched at** (its `combat` dice
+against the monster's Might), plus **anything its side's goal named**. A `SLAY`
+haunt still sends the living at the thing they were sent for, however badly that
+goes; an `OUTLAST` haunt lets them walk away from a Might 5 monster they cannot
+remove.
+
+It is built on the server for the reason every other shortlist is — the goal, the
+satchel and the monster's Might are questions only the server can ask, and the
+agent is handed what is already true. It is **not a legality**: it is a subset of
+a legal list, the same shape `targets_with_doors` is, and a seat that ignores it
+is playing badly rather than illegally. Cornered — nowhere to step and nothing to
+open — the agent swings at whatever is there regardless.
+
 ### Where the damage lands
 
 `Traits.split_damage()`. The tabletop asks the loser to split it between Might
@@ -223,6 +260,34 @@ skipping the seat, so the round still advances, the dungeon still gets its turn
 at the wrap, and the doom still runs. A table cannot win by having nobody left to
 take a turn.
 
+### Who is asked first
+
+`HauntGoal.winner()` asks the **living first**, and that ordering is a rule: a
+blow that destroys the last monster and kills the last hero in the same exchange
+is a win, because somebody got there and it cost everything. Asking the dungeon
+first would make the same exchange a loss, which is a different game.
+
+It lives beside the goals rather than on the controller, and that is not
+housekeeping. Its behaviour is a **four-way matrix** — heroes standing or not,
+against whichever kind each side holds — and the two bends below are the only
+things in this layer that no other check can see: `is_met` on a bare roster and
+the doom arithmetic on a bare dictionary each exercise one half of an answer this
+function then ORDERS. As a pure function of the two goals and the bag it is
+something `--haunt` can drive through every cell of that matrix, on the goal pairs
+the authored nights actually hold. `MatchController._haunt_winner()` is now the
+impure half: which round it is, and whose monsters are on the board.
+
+That argument is about a goal somebody **did** something to meet, so it bends in
+two places, both around the same word:
+
+- A dead table is not asked whether it **outlasted**. `OUTLAST` is met by a
+  number and asks nothing about who is alive to see it, which was harmless while
+  only the dungeon ever held it. `hungry_dark` hands it to the living.
+- The annihilation shortcut — nobody standing loses the night — **stands down for
+  a dungeon whose own goal is `SLAUGHTER`**, because that goal says the same thing
+  more carefully: it refuses a table with nobody in it, and the shortcut would
+  hand that table over. A goal answered one line above it decides nothing.
+
 ---
 
 ## 6. The dungeon's turn
@@ -248,15 +313,24 @@ mind even if nobody watching did.
 
 ## 7. Replication: one fact, two halves of a match
 
-Only **three** things here are broadcast, and each is a decision rather than a
+Only **five** things here are broadcast, and each is a decision rather than a
 consequence:
 
 ```
 _clt_force_break()                                  the deck is server-private
+_clt_dungeon_turn(round_no)                         the dungeon is on the clock
 _clt_move_foe(foe_id, room_id)                      which hero it chose to chase
 _clt_attack(slot, foe, by_foe, hero_faces, foe_faces)   the dice
 _clt_haunt_over(winner)                             the server's verdict
 ```
+
+The list is exhaustive and the count is part of it: this section's whole job is to
+say what is sent so the next author knows the rest is derived, and an enumeration
+that is a member short is worse than none. `_clt_dungeon_turn` is the one that
+reads as though it could be derived and cannot — the seat loop knows when the last
+seat has finished, but the dungeon's turn is where every monster's budget is
+handed back (`FoeRoster.begin_dungeon_turn()`), and a budget each peer reset for
+itself is the stun rule counted twice on one machine and not at all on another.
 
 Everything else is **derived on every peer**:
 
@@ -296,7 +370,7 @@ So there are two brakes and one of them always bites:
 
 1. **The certainty.** Six dice cannot pass twelve, so the thirteenth curse breaks
    the track outright. `CurseCatalog.validation_errors()` holds those two numbers
-   together. *Today the room deck carries only 8 curse rooms, so this is likely
+   together. *Today the room deck carries only 11 curse rooms, so this is likely
    rather than certain — see below.*
 2. **The backstop.** `CurseTrack.force_break()`, called when the room deck is
    empty or the board has no frontier doors left. It is a **rule, not a timeout**:
@@ -309,8 +383,8 @@ being a guarantee.
 
 How long the exploration lasts is **how many rooms carry a curse symbol**, and
 nothing else. More curse rooms means curses accumulate faster, the threshold
-climbs faster, and the haunt arrives earlier. `RoomCatalog` currently carries 8 of
-27; a typical match breaks somewhere around the sixth to eighth curse, which is
+climbs faster, and the haunt arrives earlier. `RoomCatalog` currently carries 11
+of 47; a typical match breaks somewhere around the sixth to eighth curse, which is
 most of the board. Raising it to 13 would make the honest break a certainty and
 retire the backstop to a genuine edge case.
 
@@ -345,7 +419,10 @@ unslayable or never spawned, a spawn place that does not exist, a doom of nought
 or of more than `MAX_DOOM_ROUNDS`, and a haunt no curse reveals.
 
 **A new win condition** is an arm in `HauntGoal`, and the file's header lists the
-five places to touch. Goals **read** the simulation and never write to it —
+five places to touch. `describe()` takes the **side being told** as well as the
+goal, because the same goal is not the same sentence to both of them: `OUTLAST`
+is the dungeon's patience in one haunt and the living's endurance in the next.
+Goals **read** the simulation and never write to it —
 stricter than `ItemEffects`, which mutates — because a verdict is a question, and
 asking a question twice must give the same answer. No RNG, ever, for the reason
 `ItemEffects` has none.
@@ -369,6 +446,9 @@ GODOT="E:/sw/Godot/Godot_v4.7.1-stable_win64_console.exe"
 - **the reveal** — every curse names a real night, every night is reachable, a
   break with no curse still names one, and every haunt can put its monsters
   somewhere
+- **the rigs** — every monster's wrapper brings a skeleton carrying all of
+  `PawnAnimation.REQUIRED`, because a rig one bone short animates nothing and
+  says nothing about it
 - **the damage split** — deterministic, physical stays out of the mind, three
   points spread rather than pile, a point goes where there is most to give
 - **the fight** — higher total hurts lower by the difference, a tie hurts nobody,
@@ -377,6 +457,13 @@ GODOT="E:/sw/Godot/Godot_v4.7.1-stable_win64_console.exe"
   exactly one turn and wipes the wounds, a stunned monster is still in the room,
   slay means every one of them, and slaying something never spawned is not
   already done
+- **slaughter** — the dungeon's own verb: not met with one piece still on its
+  feet, met with the whole table down, counted for the ending screen, and a table
+  with nobody in it is not a finished one either
+- **who is asked first** — the whole four-way matrix of §5, on both authored
+  nights' goal pairs: the last blow paid for with everybody is still a win, a dead
+  table is never asked whether it outlasted, an empty one is not slaughtered, and
+  no night is already over the round it begins in
 - **the state** — the haunt begins once and never restarts, everybody starts on
   the heroes' side, the doom is counted from the round it arrived in, the dungeon
   wins one round PAST the doom rather than on it, and both sides can say what
@@ -400,7 +487,8 @@ rule and no HUD learns a new case. What is genuinely missing is **hidden
 information**: this architecture broadcasts everything to everybody, and a Tome
 one seat can read and the others cannot is a subsystem of its own.
 
-**Goals beyond destroy and outlast.** `HauntGoal` has two arms. Retrieval
+**Goals beyond destroy, outlast and slaughter.** `HauntGoal` has three arms, and
+the third is only the first one pointed the other way. Retrieval
 (`deliver` items to a place), ritual (`rite`), trials (`trials` — per-seat
 progress rather than world state) and escape (`gather`) are each one arm plus the
 haunt that uses them, and between them they cover most of the tabletop's fifty.
@@ -417,9 +505,11 @@ table wants too.
 biggest card `CardStage` ever shows, and the objective should live in a banner
 rather than scrolling away.
 
-**Twenty-four monsters nobody has written a haunt for.** `fantasy_rivals` and
-`boss_zombies` are vendored and imported; the Bell-Warden is the only one wired
-to a `FoeCatalog` entry. See §4 — adding another is a row and a scene wrapper.
+**Twenty monsters nobody has written a haunt for.** `fantasy_rivals` is vendored
+and imported and four of its characters are wired to a `FoeCatalog` entry. See §4
+— adding another from that pack is a row and a scene wrapper. Adding one from
+`boss_zombies` is a row, a wrapper, and an `exclude_filter` that has to be
+re-measured, which is the whole of why the two are not interchangeable.
 
 **Weapons.** Both packs ship an `SM_Wep_*` per character as a separate mesh, and
 hanging one off a hand bone is an attachment system this game does not have. Every

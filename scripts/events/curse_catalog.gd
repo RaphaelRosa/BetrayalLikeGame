@@ -142,9 +142,12 @@ static func has_curse(curse_id: StringName) -> bool:
 	return _by_id.has(curse_id)
 
 
+## Translated on the way out — the English name is the key.
 static func display_name(curse_id: StringName) -> String:
 	var def := get_def(curse_id)
-	return def.display_name if def != null else "—"
+	if def == null:
+		return "—"
+	return String(TranslationServer.translate(StringName(def.display_name)))
 
 
 ## Authoring check, run by the `--events` harness.

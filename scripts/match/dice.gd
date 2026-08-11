@@ -87,7 +87,7 @@ static func best_of(count: int) -> int:
 ## dice rather than being handed a verdict.
 static func describe(faces: PackedByteArray) -> String:
 	if faces.is_empty():
-		return "no dice"
+		return String(TranslationServer.translate(&"no dice"))
 	var parts: PackedStringArray = []
 	for face in faces:
 		parts.append(str(face))

@@ -74,10 +74,23 @@ static func is_physical(trait_id: StringName) -> bool:
 	return PHYSICAL.has(trait_id)
 
 
-## "Might" for [code]&"might"[/code]. Titlecase, because a trait is a proper noun
-## everywhere it is shown.
+## The English names, written out rather than derived from the id — a derived
+## name is a string [code]tr()[/code] can never reach, and these four words are
+## on nearly every screen in the game.
+const NAMES: Dictionary[StringName, String] = {
+	MIGHT: "Might",
+	SPEED: "Speed",
+	WITS: "Wits",
+	NERVE: "Nerve",
+}
+
+
+## "Might" for [code]&"might"[/code] — translated, because a trait's name is
+## embedded in log lines and captions where a [Control]'s auto-translate cannot
+## see it. Titlecase, because a trait is a proper noun everywhere it is shown.
 static func display_name(trait_id: StringName) -> String:
-	return String(trait_id).capitalize()
+	var name: String = NAMES.get(trait_id, String(trait_id).capitalize())
+	return String(TranslationServer.translate(StringName(name)))
 
 
 ## The value under the clip. Out-of-range indices read as dead rather than

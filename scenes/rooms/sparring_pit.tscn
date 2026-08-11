@@ -1,0 +1,61 @@
+; The Sparring Pit — racks against the north wall, shields hung as targets on the
+; side walls, a banner on the south wall between two stuffed dummies.
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_WeaponRack_01.tscn" id="2_rack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Weapons/SM_Wep_Shield_Heater_01.tscn" id="3_shield"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Weapons/SM_Wep_GreatSword_01.tscn" id="4_sword"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Sack_01.tscn" id="5_sack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_01.tscn" id="6_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Wall_Banner_01.tscn" id="7_banner"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Torch_Ornate_01.tscn" id="8_torch"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "sparring_pit"
+
+[node name="RackNorthWest" parent="." instance=ExtResource("2_rack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.85)
+
+[node name="RackNorthEast" parent="." instance=ExtResource("2_rack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0.85)
+
+[node name="GreatSword" parent="." instance=ExtResource("4_sword")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 7.35, 0, 0.6)
+
+[node name="ShieldWest" parent="." instance=ExtResource("3_shield")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.4, 1.3, 6)
+
+[node name="ShieldEast" parent="." instance=ExtResource("3_shield")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.6, 1.3, 6)
+
+[node name="SackSouthWest" parent="." instance=ExtResource("5_sack")]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1, 0, -0.7071, 0, 0.7071, 0.7, 0.02, 7.3)
+
+[node name="SackSouthEast" parent="." instance=ExtResource("5_sack")]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 7.3, 0.02, 7.3)
+
+[node name="Barrel" parent="." instance=ExtResource("6_barrel")]
+transform = Transform3D(0.9397, 0.0, 0.342, 0.0, 1.0, 0.0, -0.342, 0.0, 0.9397, 1.6, 0.0, 7.26)
+
+[node name="WallBanner" parent="." instance=ExtResource("7_banner")]
+transform = Transform3D(-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0, 4.0, 4.0, 7.6)
+
+[node name="TorchWest" parent="." instance=ExtResource("8_torch")]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.4, 0.25, 2.4)
+
+[node name="TorchWestLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.1, 2.4)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.8
+omni_range = 6
+
+[node name="TorchEast" parent="." instance=ExtResource("8_torch")]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 7.6, 0.25, 2.4)
+
+[node name="TorchEastLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 1.1, 2.4)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 1.8
+omni_range = 6

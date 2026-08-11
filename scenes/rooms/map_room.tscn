@@ -1,0 +1,56 @@
+; The Map Room — a cartographer's reading desk against the clear north wall,
+; a scroll rack on the clear west wall. Doors south and east, so the bookshelf
+; hugs the north end of the east wall, well clear of the door swing, and every
+; loose scrap tucks into a corner instead of the floor the pawns share.
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Desk_Reading_01.tscn" id="2_desk"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chair_01.tscn" id="3_chair"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bookshelf_01.tscn" id="4_bookshelf"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Shelf_01.tscn" id="5_shelf"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Scroll_01.tscn" id="6_scroll1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Scroll_02.tscn" id="7_scroll2"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Papers_01.tscn" id="8_papers1"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Papers_03.tscn" id="9_papers3"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Blob_01.tscn" id="10_candle"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "map_room"
+
+[node name="Desk" parent="." instance=ExtResource("2_desk")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 1.2, 0, 1.0)
+
+[node name="Chair" parent="." instance=ExtResource("3_chair")]
+transform = Transform3D(-0.7, 0, 0, 0, 0.7, 0, 0, 0, -0.7, 1.3, 0, 1.7)
+
+[node name="Bookshelf" parent="." instance=ExtResource("4_bookshelf")]
+transform = Transform3D(0.0, 0.0, 0.7, 0.0, 0.7, 0.0, -0.7, 0.0, 0.0, 3.25, 0.0, 1.14)
+
+[node name="ScrollShelf" parent="." instance=ExtResource("5_shelf")]
+transform = Transform3D(0, 0, -0.75, 0, 0.75, 0, 0.75, 0, 0, 0.75, 0, 1.5)
+
+[node name="ScrollOnShelf" parent="." instance=ExtResource("6_scroll1")]
+transform = Transform3D(0.7048, 0, 0.2565, 0, 0.75, 0, -0.2565, 0, 0.7048, 0.8, 0.7, 1.5)
+
+[node name="ScrollOnDesk" parent="." instance=ExtResource("6_scroll1")]
+transform = Transform3D(0.7048, 0, -0.2565, 0, 0.75, 0, 0.2565, 0, 0.7048, 1.55, 0.7, 0.9)
+
+[node name="ScrollLeaning" parent="." instance=ExtResource("7_scroll2")]
+transform = Transform3D(0.6495, 0, 0.375, 0, 0.75, 0, -0.375, 0, 0.6495, 0.65, 0, 3.2)
+
+[node name="PapersOnDesk" parent="." instance=ExtResource("8_papers1")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0.85, 0.7, 0.75)
+
+[node name="PapersFloor" parent="." instance=ExtResource("9_papers3")]
+transform = Transform3D(0.7386, 0.0, 0.1302, 0.0, 0.75, 0.0, -0.1302, 0.0, 0.7386, 2.96, 0.02, 1.2)
+
+[node name="Candle" parent="." instance=ExtResource("10_candle")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 1.75, 0.7, 0.75)
+
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.1, 0.75)
+light_color = Color(1, 0.8, 0.52, 1)
+light_energy = 1.6
+omni_range = 5.5

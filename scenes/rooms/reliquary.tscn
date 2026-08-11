@@ -1,0 +1,66 @@
+; The Reliquary — a modest altar backed against the far wall, two chests kneeling
+; either side of it, a lectern watching the door. Votive light, nothing loud.
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Altar_Table_01.tscn" id="2_altar"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chest_01.tscn" id="3_chest"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Rack_01.tscn" id="4_rack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_05.tscn" id="5_candle"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Blob_01.tscn" id="6_blob"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Lecturn_01.tscn" id="7_lecturn"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Book_01_Open_01.tscn" id="8_book"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Statue_People_01.tscn" id="9_statue"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Wall_01.tscn" id="10_sconce"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "reliquary"
+
+[node name="Altar" parent="." instance=ExtResource("2_altar")]
+transform = Transform3D(-0.85, 0, 0, 0, 0.85, 0, 0, 0, -0.85, 2, 0, 7.3)
+
+[node name="CandleAltarWest" parent="." instance=ExtResource("5_candle")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 1.5, 0.82, 7.15)
+
+[node name="CandleAltarEast" parent="." instance=ExtResource("5_candle")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 2.5, 0.82, 7.15)
+
+[node name="ChestSW" parent="." instance=ExtResource("3_chest")]
+transform = Transform3D(0.6495, 0, -0.375, 0, 0.75, 0, 0.375, 0, 0.6495, 0.9, 0, 6.7)
+
+[node name="ChestSE" parent="." instance=ExtResource("3_chest")]
+transform = Transform3D(0.6495, 0, 0.375, 0, 0.75, 0, -0.375, 0, 0.6495, 3.1, 0, 6.7)
+
+[node name="CandleBlobSW" parent="." instance=ExtResource("6_blob")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0.55, 0, 7.5)
+
+[node name="CandleBlobSE" parent="." instance=ExtResource("6_blob")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 3.45, 0, 7.5)
+
+[node name="CandleRack" parent="." instance=ExtResource("4_rack")]
+transform = Transform3D(0.0, 0.0, -0.8, 0.0, 0.8, 0.0, 0.8, 0.0, 0.0, 0.59, 0.0, 5.4)
+
+[node name="CandleRackLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.1, 5.4)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 1.9
+omni_range = 5.5
+
+[node name="Lecturn" parent="." instance=ExtResource("7_lecturn")]
+transform = Transform3D(0.0, 0.0, 0.85, 0.0, 0.85, 0.0, -0.85, 0.0, 0.0, 3.42, 0.0, 2.4)
+
+[node name="LecturnBook" parent="." instance=ExtResource("8_book")]
+transform = Transform3D(0, 0, 0.6, 0, 0.6, 0, -0.6, 0, 0, 3.5, 0.95, 2.4)
+
+[node name="StatueNW" parent="." instance=ExtResource("9_statue")]
+transform = Transform3D(0.5657, 0, -0.5657, 0, 0.8, 0, 0.5657, 0, 0.5657, 1.15, 0, 1.15)
+
+[node name="CandleWallSconce" parent="." instance=ExtResource("10_sconce")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 3.3, 1.6, 0.35)
+
+[node name="CandleWallLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 1.8, 0.55)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 1.6
+omni_range = 4.5

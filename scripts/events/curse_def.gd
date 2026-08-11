@@ -79,11 +79,15 @@ func describe() -> String:
 
 
 ## One line for the log and the HUD: what carrying it is worth from now on.
+## The roll tags go out under their display names — this line reaches the
+## character sheet, past a [Control]'s auto-translate.
 func describe_standing() -> String:
 	var parts: Array[String] = []
 	for roll: StringName in modifiers:
-		parts.append("%+d %s" % [modifiers[roll], roll])
-	return ", ".join(parts) if not parts.is_empty() else "nothing you can use"
+		parts.append("%+d %s" % [modifiers[roll], ItemCatalog.roll_display_name(roll)])
+	if parts.is_empty():
+		return String(TranslationServer.translate(&"nothing you can use"))
+	return ", ".join(parts)
 
 
 ## Authoring check, run by the `--events` harness.

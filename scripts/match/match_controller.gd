@@ -69,14 +69,33 @@ signal cards_offered(slot_id: int, symbol: StringName, count: int)
 signal card_drawn(slot_id: int, symbol: StringName, card_id: StringName)
 ## Somebody took a curse, or the curse roll settled. The dread moved.
 signal curses_changed()
-## The curse roll landed. [param broken] is true only on the roll that broke it.
+## The dungeon's dice are owed. [param slot_id] is the seat holding them, or -1
+## when the debt has just been paid.
+signal curse_roll_owed(slot_id: int)
+## The dungeon's dice are on the table and have not been read yet. Emitted a whole
+## [constant ROLL_BEAT] before the verdict, which is the entire reason the two are
+## separate facts — see [method server_curse_roll].
+signal curse_thrown(faces: PackedByteArray, threshold: int)
+## The curse roll was read. [param broken] is true only on the roll that broke it.
 signal curse_rolled(total: int, threshold: int, broken: bool)
+
+## The dungeon is open and the first turn is about to begin. Emitted on every peer
+## from a fact every peer already has, so nothing is sent for it.
+signal exploration_begun()
+## Every human peer has said it has finished reading the announcement, or the cap
+## ran out. The one part of a phase change that IS sent — see
+## [method _server_hold_for_herald].
+signal herald_closed()
 
 ## The track broke and the night has a name. Emitted on every peer at the moment
 ## the haunt is derived — there is no fact behind it, which is the point.
 signal haunt_begun(haunt_id: StringName)
 ## A monster moved, was hurt, went down or got back up.
 signal foes_changed()
+## The dungeon's own turn has begun. Announced exactly as a seat's is — it is the
+## one turn in the round with nobody's name on it, and it used to arrive as a line
+## in a log nobody has open.
+signal dungeon_turn_begun(round_number: int)
 ## Blows were exchanged. [param damage] is what the loser took, and [param on_foe]
 ## says which of the two lost — attacking and winning are different questions.
 signal attack_resolved(slot_id: int, foe_id: int, on_foe: bool, damage: int)
@@ -91,7 +110,13 @@ signal draft_choice_changed(index: int)
 signal draft_cleared()
 
 ## How long the results stay up before the server pulls everyone back to lobby.
-const POST_GAME_SECONDS := 5.0
+##
+## Long enough to READ, which five seconds was not. The end of a match is the one
+## screen in the game with something on it nobody can go and look up afterwards —
+## which side won, who was still standing, what the night was called — and
+## [MatchResult] counts this number down in words so the return is something the
+## table watches arrive rather than something that happens to it.
+const POST_GAME_SECONDS := 14.0
 
 ## How long one monster's action is left to be looked at.
 ##
@@ -113,9 +138,31 @@ const FOE_BEAT := 0.7
 ## Held by the SERVER, not by each client's HUD, for the reason everything else
 ## here is: a pause every peer takes for itself is a pause every peer takes at a
 ## different moment, and the seat whose machine was quickest would be moving while
-## the others were still reading. [constant CardStage.SPECTATE_SECONDS] is this
-## number, so a card comes off the stage exactly as the next turn begins.
+## the others were still reading. [CardStage] times its own withdrawal off
+## [method card_beat] rather than off a constant of its own, so a card comes off
+## the stage exactly as the next turn begins.
 const CARD_BEAT := 3.0
+
+## The same beat, for a card nobody at a keyboard drew.
+##
+## [b]The seat that drew a card is the one reading it, and it sets its own pace.[/b]
+## A human seat's card was turned over by somebody who had to press a back, throw
+## the dice and watch the rung light — a stretch of real time, most of it spent
+## looking at the card — so the table has already been given the card by the time
+## this beat starts, and [constant CARD_BEAT] is the tail of it.
+##
+## An AI seat gives none of that. Its whole ritual is three think delays and the
+## card is on screen for as long as the beat says and not a moment more, which at
+## three seconds meant a card that mattered — a curse, an event that cost somebody
+## two points of Might — arrived and left before it had been read. So a card with
+## nobody behind it is held for longer, and that is the whole of the difference.
+##
+## [b]This is not a rule branching on human-vs-AI.[/b] Nothing about what is legal,
+## what is rolled or what is scored reads it. It is a question about who is
+## READING, asked in the one place the answer changes anything — the same
+## distinction that decides whether [CardStage] offers a dismiss button. See
+## [method card_beat], which is where it is asked.
+const AI_CARD_BEAT := 8.0
 
 ## How long the dice sit on the table before the event is resolved.
 ##
@@ -131,12 +178,54 @@ const CARD_BEAT := 3.0
 ## each takes at a different moment.
 const ROLL_BEAT := 1.9
 
+## The SHORTEST a half of the match may take to begin: long enough for
+## [PhaseHerald] to have finished arriving before anybody can wave it away.
+##
+## [b]The rest of it is not a duration at all.[/b] A phase changing is the one
+## moment in a match with real reading on it — the name of the night, what it
+## brought with it, and what this seat now has to do — and no number is the right
+## number for that. So the table is held until every human peer has said it has
+## finished reading. See [method _server_hold_for_herald].
+const HERALD_BEAT := 1.5
+
+## How long the table may be held waiting on somebody who is not coming back.
+##
+## The gate is a barrier, and every barrier needs one of these or a player who
+## walked away takes the match with them. Generous, because it happens twice in a
+## match and the cost of cutting somebody off mid-sentence is worse than the cost
+## of waiting; finite, because the alternative is a hung match.
+const HERALD_LIMIT := 60.0
+
+## How long the dungeon's verdict stands before the turn moves on.
+##
+## Only for a roll that HELD. A roll that broke gets [constant HERALD_BEAT]
+## instead, because what follows it is a whole second half of a match rather than
+## the next seat's turn — the relief is a moment and the dread is an event.
+const CURSE_BEAT := 1.5
+
+## How long the dice a turn ENDS on are left on the table.
+##
+## The seat's last act is a throw — see the note on scoring in
+## [method _server_end_turn] — and the next seat's banner takes the side panels
+## with it, so without this the dice landed and were wiped off in the same breath.
+## They were, briefly, the only roll in the game nobody ever saw.
+##
+## Only paid while there is something to see: the placeholder score stands down
+## once the haunt begins, and so does this.
+const RESOLVE_BEAT := 1.2
+
 ## How long a turn is allowed to simply have begun before anybody acts in it.
 ##
 ## The header changes, the highlight moves to a new piece and the camera settles
 ## on it. All three used to happen in the same frame as that seat's first move,
 ## which read as the board doing several things at once for no stated reason.
-const TURN_BEAT := 0.9
+##
+## It is also exactly how long [TurnBanner] takes to sweep in, say whose turn it
+## is and sweep out again — [constant TurnBanner.DURATION] IS this number, and
+## that is the point rather than a coincidence. A banner shorter than the beat
+## would leave a gap of nothing before the piece moved; a banner longer than it
+## would have a piece moving underneath the announcement of its own turn.
+const TURN_BEAT := 1.3
 
 ## How many face-down cards a room's symbol deals.
 ##
@@ -198,6 +287,25 @@ var last_card_thrown: bool = false
 ## the rung it came to marked, and this is the difference between the two.
 var last_card_outcome: int = -1
 
+## Whether the turn on the clock has turned a card over. Mirrored on every peer by
+## the same two facts ([code]_clt_begin_turn[/code] clears it,
+## [code]_clt_draw_card[/code] sets it), so the decision it drives needs nothing
+## sent: [b]a turn that drew a card throws no score dice.[/b] The ritual ends
+## card → curse roll → transition, and a trait roll landing after the curse roll
+## read as the card's dice arriving out of order — which is exactly how it was
+## reported, twice. A card turn is worth the card; [code]--flow[/code] asserts
+## that nothing rolls once the turn's card is done.
+var _card_turn: bool = false
+
+## Whether the dungeon is the one on the clock, on every peer. Derived from the two
+## facts that bracket it — [code]_clt_dungeon_turn[/code] and the next
+## [code]_clt_begin_turn[/code] — exactly as [member _turn_open] is.
+var dungeon_turn: bool = false
+## Which monster is acting right now, or -1. Mirrored so the camera can follow the
+## dungeon's turn the way it follows a seat's: [BoardView] frames whoever is on the
+## clock, and for these rounds that is not a pawn.
+var acting_foe_id: int = -1
+
 var _order_index: int = -1
 var _awaiting_ai: bool = false
 ## Whether a turn is actually running, on EVERY peer. False between a turn
@@ -226,11 +334,76 @@ var _offered_cards: Array[StringName] = []
 var _owed_roll_slot: int = -1
 var _owed_roll_event: StringName = &""
 
+## The seat holding the dungeon's dice, on EVERY peer, or -1.
+##
+## Broadcast rather than derived, and it is the one piece of turn state that has
+## to be. [member CurseTrack.pending_roll] says a roll is owed at the END of the
+## turn; whether the turn has actually reached its end is a decision the server
+## made, and no client can see it being made.
+##
+## The curse roll used to fire the instant a turn was handed in — the dice, the
+## verdict and the next seat's turn in one frame, for the one throw in the game
+## the whole table is on the wrong side of. Now it is a button.
+var owed_curse_slot: int = -1
+## Whether those dice have left the hand yet, on every peer.
+##
+## The exact counterpart of [member last_card_thrown] and it exists for the same
+## reason: between the faces landing and the dungeon answering there is a whole
+## [constant ROLL_BEAT] in which a roll is still owed by [member owed_curse_slot]
+## and must not be offered again. Without it the button comes back while the dice
+## it threw are still settling.
+##
+## [member owed_curse_slot] stays set through all of it — the seat is still dealing
+## with the dungeon's dice and its turn menu has no business being live — and only
+## this says whether there is anything left to press.
+var last_curse_thrown: bool = false
+## Server-only. What the turn was going to be logged as, held while its curse roll
+## is owed so the eventual end still reads as the thing the seat actually did.
+var _owed_curse_flavour: String = tr("ends the turn")
+## Server-only. True from the moment the dice leave the hand to the moment the
+## dungeon has answered — a whole [constant ROLL_BEAT], during which
+## [member owed_curse_slot] is already -1 (the button is gone) and
+## [member CurseTrack.pending_roll] is still true (nothing has been settled).
+##
+## Without it that window is a hole: a seat that submitted End Turn again inside it
+## would find a roll still pending and be handed the dice a second time, and the
+## dungeon would be counted twice for one turn. Found by a harness that prods
+## itself on every signal, which is exactly the kind of client this has to survive.
+var _curse_in_flight: bool = false
+## Server-only. Which seat's turn is currently being wound up, or -1.
+##
+## [method _server_end_turn] awaits — the table reads the card that ended the turn
+## before the dungeon's dice come out — and anything that awaits inside a function a
+## client can call at will needs a door that shuts behind it. Cleared when the turn
+## is handed on, and again when the curse gate returns, because the throw comes back
+## through the same function.
+var _ending_slot: int = -1
+## Server-only. Set when a phase begins and spent by [method _server_hold_for_herald].
+var _herald_to_watch: bool = false
+## Which announcement is on screen, counted on EVERY peer. Bumped in the two places
+## a herald opens, both of which every peer runs from the same fact — so nothing is
+## sent for it and an acknowledgement can name which announcement it is answering.
+##
+## Without it, a player who pressed Continue on the dungeon opening would have
+## answered the haunt reveal in advance.
+var herald_serial: int = 0
+## Server-only. Which peers have said they have finished reading the announcement
+## [member herald_serial] is on. Keyed by peer id rather than by seat, because it is
+## a question about who is at a KEYBOARD — a seat has no eyes.
+var _herald_acks: Dictionary[int, bool] = {}
+
 ## Server-only. Set when a card goes out and cleared when the hold is spent —
 ## see [constant CARD_BEAT]. There is no separate "currently holding" flag,
 ## because [member _turn_open] already is one: the hold happens after a turn has
 ## resolved and before the next begins, which is exactly the window that closes.
+##
+## The seat beside it is who turned the card over, and it is kept because HOW LONG
+## the table is held depends on whether anybody was behind it — see
+## [method card_beat]. It is its own field rather than a sentinel in the flag
+## because -1 is a legitimate answer: the reveal card belongs to no seat at all
+## when the track was forced rather than rolled.
 var _card_to_read: bool = false
+var _card_to_read_slot: int = -1
 var _board: BoardGrid = null
 var _pawns: PawnRoster = null
 var _items: Inventory = null
@@ -268,7 +441,7 @@ func _ready() -> void:
 	Session.state_changed.connect(_on_session_state_changed)
 	_ai_director.action_ready.connect(_on_ai_action_ready)
 
-	log_line.emit("Loading… waiting for all %d players." % Session.seat_count)
+	log_line.emit(tr("Loading… waiting for all %d players.") % Session.seat_count)
 	Session.notify_scene_ready()
 
 
@@ -330,11 +503,15 @@ func get_haunt() -> HauntState:
 ## Everything a goal could need to say whether it has been met. One bag rather
 ## than a fixed argument list, for the reason [method effect_context]'s is — and
 ## deliberately WITHOUT the [HauntState] itself, so that [HauntGoal] names nothing
-## above it. The two numbers it would have asked for are here instead.
+## above it. The two numbers it would have asked for are here instead, and so is
+## the sides array: [HauntGoal] falls back to "everybody is a hero" without it,
+## which is true today and would quietly stay true the day a reveal names a
+## traitor. The seam closes here or it does not close at all.
 func goal_context(round_no: int) -> Dictionary:
 	return {
 		"board": get_board(), "pawns": get_pawns(), "items": get_items(),
 		"foes": get_foes(), "round": round_no, "doom_round": get_haunt().doom_round(),
+		"sides": get_haunt().sides,
 	}
 
 
@@ -358,6 +535,23 @@ func dice_for_roll(slot_id: int, trait_id: StringName, situation: StringName = &
 	return Dice.dice_for(get_pawns().trait_value(slot_id, trait_id)
 		+ get_items().roll_bonus(slot_id, situation)
 		+ get_curses().roll_bonus(slot_id, situation))
+
+
+## How long a card turned over by [param slot_id] holds the table.
+##
+## Answerable on ANY peer, and it has to be for the same reason
+## [method dice_for_roll] does: the server decides how long to wait and
+## [CardStage] decides how long to leave the card up, and a card that withdrew
+## before the wait was over would leave the table looking at nothing, while one
+## that outstayed it would still be up as the next seat started moving. One
+## number, asked twice.
+##
+## A seat with nobody at it gets [constant AI_CARD_BEAT], and so does the seat -1
+## that a forced reveal belongs to. Everything a peer needs to answer this is
+## already mirrored: whether a seat has a human in it is in the snapshot.
+func card_beat(slot_id: int) -> float:
+	var slot := Session.get_slot(slot_id)
+	return CARD_BEAT if slot != null and not slot.is_ai() else AI_CARD_BEAT
 
 
 ## Identical on every peer: same seed in, same order out.
@@ -397,7 +591,7 @@ func is_choosing_locally() -> bool:
 
 
 func request_end_turn() -> void:
-	_submit({"kind": "end_turn", "flavour": "ends the turn"})
+	_submit({"kind": "end_turn", "flavour": tr("ends the turn")})
 
 
 ## Step the local seat's piece into a neighbouring room. One action.
@@ -419,6 +613,28 @@ func request_pick_card(index: int) -> void:
 
 ## Throw the dice an event card is waiting on. Free, and not an action: the card
 ## already took the rest of the turn when it was drawn.
+## Throws the dungeon's dice. The one roll in the game the whole table is on the
+## wrong side of, and the seat on the clock is the one holding them.
+func request_curse_roll() -> void:
+	_submit({"kind": "curse_roll"})
+
+
+## "I have finished reading the announcement." Sent by every human peer, and the
+## table moves on when the last of them has — see [method _server_hold_for_herald].
+##
+## [b]This does NOT go through [code]_srv_submit_action[/code][/b], and it is the
+## only intent in this file that does not. That entry resolves ownership of the
+## ACTIVE SEAT, and this is not a turn action: it is answered by everybody at once,
+## including five peers whose turn it very much is not. It is the same shape as
+## [method Session.notify_scene_ready], which is the other barrier in this project
+## and is a peer question rather than a seat one for the same reason.
+func request_ack_herald() -> void:
+	if Net.is_server():
+		_server_ack_herald(Net.local_peer_id(), herald_serial)
+	else:
+		_srv_ack_herald.rpc_id(NetConfig.HOST_PEER_ID, herald_serial)
+
+
 func request_roll() -> void:
 	_submit({"kind": "roll"})
 
@@ -538,6 +754,16 @@ func owes_roll_locally() -> bool:
 	return owed >= 0 and Session.is_local_slot(owed)
 
 
+## Whether the local seat has the DUNGEON's dice still in its hand.
+##
+## Two conditions and it takes both, exactly like [method owes_roll]: between the
+## faces landing and the dungeon answering, the seat is still the one holding them
+## and there is nothing whatever left to press.
+func owes_curse_locally() -> bool:
+	return owed_curse_slot >= 0 and not last_curse_thrown \
+		and Session.is_local_slot(owed_curse_slot)
+
+
 ## What is lying on the floor where the active piece is standing.
 func floor_here() -> Array[Item]:
 	return get_items().floor_items(get_pawns().room_of(current_slot_id))
@@ -609,6 +835,45 @@ func _attackable_by(slot_id: int) -> PackedInt32Array:
 		out.append(foe.foe_id)
 	return out
 
+
+## Of those, the ones worth swinging at: whatever this seat is not outmatched by,
+## plus anything its side was sent here to destroy.
+##
+## A subset of a legal list rather than a new kind of legality — the same shape
+## [code]targets_with_doors[/code] has, so an agent that reads it still cannot
+## submit anything the server would drop, and a seat that ignores it is playing
+## badly rather than illegally.
+##
+## [b]This is where the AI gets a notion of what its side is FOR[/b], and it is
+## built here rather than in [AIAgent] for the reason every other shortlist is:
+## the goal, the satchel and the monster's Might are all server-side questions the
+## agent would otherwise have to learn to ask. Nothing downstream branches on
+## human-vs-AI — this is a list, and a human is shown the same monsters lit up.
+##
+## Without it, a haunt whose living must ENDURE is played by seats that walk up to
+## a Might 5 monster and take turns losing to it, which is the opposite of the
+## night they were given. With it, a haunt whose living must SLAY still walks up
+## to the one thing they were sent for, however badly that goes.
+func _swings_worth_taking(slot_id: int, swings: PackedInt32Array) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	if swings.is_empty():
+		return out
+	var haunt := get_haunt()
+	var goal := haunt.goal_of(haunt.side_of(slot_id))
+	var sent_for: StringName = HauntGoal.foe_of(goal) \
+		if HauntGoal.kind_of(goal) == HauntGoal.SLAY else &""
+	var mine := dice_for_roll(slot_id, Traits.MIGHT, &"combat")
+	for foe_id in swings:
+		var foe := get_foes().get_foe(foe_id)
+		if foe == null:
+			continue
+		# Even odds count as worth it. The fight is an opposed roll on the same die,
+		# so equal dice is a coin toss that costs one action — and a seat that only
+		# ever swung when it was ahead would never swing at all.
+		if foe.def_id == sent_for or foe.combat_dice() <= mine:
+			out.append(foe_id)
+	return out
+
 #endregion
 
 
@@ -616,16 +881,27 @@ func _attackable_by(slot_id: int) -> PackedInt32Array:
 
 func _on_all_peers_in_scene() -> void:
 	is_running = true
-	log_line.emit("All %d seats filled. Match seed %d." % [Session.seat_count, Session.match_seed])
+	log_line.emit(tr("All %d seats filled. Match seed %d.") % [Session.seat_count, Session.match_seed])
 	var board := get_board()
-	log_line.emit("The party stands on %s. %d doors lead out." % [
+	log_line.emit(tr("The party stands on %s. %d doors lead out.") % [
 		RoomCatalog.display_name(board.rooms[0].def_id), board.frontier_doors().size(),
 	])
 	pawns_changed.emit()
+	# The dungeon opens. Emitted on every peer out of a fact every peer already has
+	# — the barrier released — so the first half of a match announces itself with
+	# nothing crossing the wire for it.
+	herald_serial += 1
+	exploration_begun.emit()
 	if not Net.is_server():
 		return
 	_ai_director.rebuild(Session.match_seed)
-	_server_begin_turn(0, 1)
+	# And the table is held on it until everybody has read it, so nobody's first
+	# turn begins under the announcement of the match starting.
+	_herald_acks.clear()
+	_herald_to_watch = true
+	await _server_hold_for_herald()
+	if is_running:
+		_server_begin_turn(0, 1)
 
 
 func _server_begin_turn(order_index: int, round_no: int) -> void:
@@ -688,6 +964,12 @@ func _server_perform(slot_id: int, action: Dictionary) -> void:
 		# OVER, so without this a seat could be dealt a choice and simply walk away
 		# from it on the budget it still had.
 		return
+	if (owed_curse_slot == slot_id or _curse_in_flight) and kind != "curse_roll":
+		# This seat has already handed the turn in and is holding the dungeon's dice,
+		# or has thrown them and the dungeon has not answered yet. Without this it
+		# could hand in a turn it still had budget for and then go on spending it
+		# while the whole table waited on the throw.
+		return
 	match kind:
 		"move":
 			_server_move_pawn(slot_id, int(action.get("room", -1)))
@@ -699,6 +981,8 @@ func _server_perform(slot_id: int, action: Dictionary) -> void:
 			_server_pick_card(slot_id, int(action.get("index", -1)))
 		"roll":
 			_server_settle_event(slot_id)
+		"curse_roll":
+			_server_settle_curse(slot_id)
 		"use":
 			_server_use_item(slot_id, int(action.get("item", -1)))
 		"give":
@@ -728,15 +1012,59 @@ func _server_end_turn(slot_id: int, action: Dictionary) -> void:
 		# away from its own room — it has already been halted by it, and leaving
 		# either unfinished would drop the one thing the turn was spent on.
 		return
-	_awaiting_ai = false
-	_exploring_slot_id = -1
-	_ai_director.cancel()
+	if owed_curse_slot == slot_id or _curse_in_flight:
+		return # Already waiting on the dungeon's dice, or on its answer. See below.
+	if _ending_slot == slot_id:
+		return # Already winding this turn up, and there are awaits below.
+	_ending_slot = slot_id
+
+	# [b]The card is read FIRST, before anything else about the end of the turn.[/b]
+	#
+	# A curse card halts the pawn that drew it, so the turn ends in the same breath
+	# — and the dungeon's dice used to arrive in that breath too, taking the middle
+	# of the screen off the very card that had caused them. Nobody ever read the
+	# curse they were about to be counted for. The beat the table already spends on
+	# a card is spent here instead, and the roll follows it as the last thing in the
+	# turn, which is what it is.
+	await _server_hold_for_card()
+	if not is_running or slot_id != current_slot_id:
+		_ending_slot = -1
+		return
 
 	# The curse roll is the LAST thing that happens inside the turn, and it is made
 	# once however many curses came up in it — the tabletop's rule, and the reason
 	# the debt is a flag on the track rather than a roll at the moment of drawing.
+	#
+	# [b]And it is thrown by hand.[/b] The turn does not end here: it stops, the
+	# dungeon's dice are put in front of the seat on the clock, and nothing happens
+	# until somebody throws them. Exactly the shape an event's dice have, and for a
+	# stronger reason — this is the one roll the whole table is on the wrong side
+	# of, and it used to arrive, resolve and hand over to the next seat inside a
+	# single frame.
 	if get_curses().pending_roll:
-		server_curse_roll()
+		_owed_curse_flavour = String(action.get("flavour", tr("ends the turn")))
+		owed_curse_slot = slot_id
+		# Cleared, because the throw comes back through this same function and has to
+		# get past the guard at the top of it.
+		_ending_slot = -1
+		_awaiting_ai = false
+		_ai_director.cancel()
+		if Net.is_online():
+			_clt_owe_curse_roll.rpc(slot_id)
+		else:
+			_clt_owe_curse_roll(slot_id)
+		var holder := Session.get_slot(slot_id)
+		if holder != null and holder.is_ai():
+			# Asked once, here, rather than from [method _server_after_action]: this
+			# state is entered from a turn ENDING rather than from an action, and a
+			# seat that pressed End Turn twice would otherwise stack two throws.
+			_server_request_ai_turn(slot_id)
+		return
+
+	_awaiting_ai = false
+	_exploring_slot_id = -1
+	_ai_director.cancel()
+
 	# And if the dungeon has nothing left to reveal, it stops waiting. Checked
 	# AFTER the roll so a turn that would have broken it honestly still does.
 	if _server_exploration_exhausted():
@@ -756,13 +1084,27 @@ func _server_end_turn(slot_id: int, action: Dictionary) -> void:
 	# placeholder score is no longer worth anything — and a meaningless throw at the
 	# end of every turn would be competing for the table's attention with the dice
 	# that decide the fights.
-	if not get_haunt().running():
+	#
+	# And it stands down on any turn that drew a card, for the same reason at a
+	# smaller scale: the ritual ends card → curse roll → transition, and a trait
+	# roll thrown after that read — to the person it was reported by, twice — as
+	# the card's dice landing out of order. A card turn is worth the card.
+	var scored := not get_haunt().running() and not _card_turn
+	if scored:
 		server_roll(slot_id, Traits.NERVE, &"luck")
-	var flavour := String(action.get("flavour", "acts"))
+	var flavour := String(action.get("flavour", tr("acts")))
 	if Net.is_online():
 		_clt_resolve_turn.rpc(slot_id, flavour)
 	else:
 		_clt_resolve_turn(slot_id, flavour)
+	# And the dice that turn was worth are left where they landed for a moment. See
+	# [constant RESOLVE_BEAT] — the next seat's banner takes the side panels with it,
+	# so this is the whole of the time those dice have.
+	if scored:
+		await get_tree().create_timer(RESOLVE_BEAT).timeout
+		if not is_running:
+			_ending_slot = -1
+			return
 
 	var next_index := _order_index + 1
 	var next_round := round_number
@@ -770,13 +1112,14 @@ func _server_end_turn(slot_id: int, action: Dictionary) -> void:
 		next_index = 0
 		next_round += 1
 
-	# The beat, if this turn turned a card over. Everything above has already
-	# happened and been broadcast — the log line, the score, the curse roll — so
-	# what is being held is only the moment between one seat finishing and the next
-	# one starting, which is exactly the moment a table spends looking at the card.
-	await _server_hold_for_card()
+	# A half of the match beginning takes the screen before anything else does. Only
+	# the forced break reaches this line with one pending — a break that was ROLLED
+	# has already been waited out by [method _server_settle_curse], which is where
+	# the dice that caused it are.
+	await _server_hold_for_herald()
 	if not is_running:
-		return # The match ended under us while the table was reading.
+		_ending_slot = -1
+		return
 
 	# The round is over and the dungeon has not had a go. Its turn sits BETWEEN
 	# rounds rather than inside the seat order, so [member turn_order] stays seats
@@ -785,21 +1128,81 @@ func _server_end_turn(slot_id: int, action: Dictionary) -> void:
 	if next_index == 0 and get_haunt().running():
 		await _server_dungeon_turn(round_number)
 		if not is_running:
+			_ending_slot = -1
 			return
+	_ending_slot = -1
 	_server_begin_turn(next_index, next_round)
 
 
-## Waits out [constant CARD_BEAT] if a card went out during this turn.
+## Waits out [constant HERALD_BEAT] if a half of the match has just begun.
+##
+## Same shape as [method _server_hold_for_card] and cleared FIRST for the same
+## reason: a haunt begins once, and a second call must not buy it a second
+## announcement.
+## Holds the table on a phase announcement until every human peer has read it.
+##
+## [b]The wait is a barrier, not a duration.[/b] A number was tried first and there
+## is no right one: three seconds is too long to sit through twice and far too
+## short to read the name of the night, what it brought and what you now have to do.
+## So the announcement stays up and each human peer answers for itself, exactly the
+## way [signal Session.all_peers_in_scene] is reached.
+##
+## Two things keep it from hanging. [constant HERALD_LIMIT] is the cap, and the
+## set of peers being waited on is re-read every frame rather than snapshotted —
+## so a peer that drops mid-announcement stops being waited for, and a seat that
+## turns into an AI one on the way is nobody's to answer.
+func _server_hold_for_herald() -> void:
+	if not _herald_to_watch or not is_inside_tree():
+		_herald_to_watch = false
+		return
+	_herald_to_watch = false
+	# The floor: long enough that the announcement has finished arriving before the
+	# fastest hand in the room can wave it away for everybody else.
+	await get_tree().create_timer(HERALD_BEAT).timeout
+	var until := Time.get_ticks_msec() + int(HERALD_LIMIT * 1000.0)
+	while is_running and is_inside_tree() and Time.get_ticks_msec() < until:
+		if _all_readers_acked():
+			break
+		await get_tree().process_frame
+	if Net.is_online():
+		_clt_close_herald.rpc()
+	else:
+		_clt_close_herald()
+
+
+## Whether everybody who could be reading has said they are done.
+##
+## Asked of the PEERS, not of the seats. An AI seat has no eyes, a human who has
+## dropped has no screen, and a seat that has been taken over mid-announcement is
+## answered by whoever is in it now.
+func _all_readers_acked() -> bool:
+	for slot in Session.human_slots():
+		if not _herald_acks.has(slot.peer_id):
+			return false
+	return true
+
+
+## Records one peer's "I have read it". Ignores an answer to a previous
+## announcement, which is what [member herald_serial] is for.
+func _server_ack_herald(peer_id: int, serial: int) -> void:
+	if not Net.is_server() or serial != herald_serial:
+		return
+	_herald_acks[peer_id] = true
+
+
+## Waits out the card beat if a card went out during this turn.
 ##
 ## Returns immediately when there is nothing to read, which is most turns. The
-## flag is cleared FIRST so that a second call cannot stack a second beat onto the
+## seat is cleared FIRST so that a second call cannot stack a second beat onto the
 ## same card.
 func _server_hold_for_card() -> void:
-	if not _card_to_read or not is_inside_tree():
-		_card_to_read = false
-		return
+	var slot_id := _card_to_read_slot
+	var held := _card_to_read
 	_card_to_read = false
-	await get_tree().create_timer(CARD_BEAT).timeout
+	_card_to_read_slot = -1
+	if not held or not is_inside_tree():
+		return
+	await get_tree().create_timer(card_beat(slot_id)).timeout
 
 
 func _server_finish_match() -> void:
@@ -883,8 +1286,13 @@ func _server_after_action(slot_id: int) -> void:
 		if slot != null and slot.is_ai():
 			_server_request_ai_turn(slot_id)
 		return
+	if owed_curse_slot == slot_id:
+		# The dungeon's dice are already in front of this seat and an AI has already
+		# been asked for them, in [method _server_end_turn]. Nothing else may happen
+		# until they land.
+		return
 	if not has_action_left(slot_id):
-		_server_end_turn(slot_id, {"flavour": "has done all it can"})
+		_server_end_turn(slot_id, {"flavour": tr("has done all it can")})
 		return
 	if slot != null and slot.is_ai():
 		_server_request_ai_turn(slot_id)
@@ -960,6 +1368,12 @@ func _server_rng() -> RandomNumberGenerator:
 ##
 ## Server only, like every other roll. Only the faces cross the wire; the
 ## threshold is [member CurseTrack.drawn], which every peer already has.
+##
+## [b]The throw and the verdict are two facts, a whole [constant ROLL_BEAT] apart.[/b]
+## That is the same split an event's dice have and it matters more here: this is the
+## roll the entire table is on the wrong side of, and the dice landing, the number
+## being read and the night starting used to happen in one frame. Now the dice land,
+## everybody adds them up, and only then does the dungeon answer.
 func server_curse_roll() -> void:
 	if not Net.is_server() or not get_curses().pending_roll:
 		return
@@ -968,6 +1382,52 @@ func server_curse_roll() -> void:
 		_clt_curse_roll.rpc(faces)
 	else:
 		_clt_curse_roll(faces)
+
+
+## The dungeon's dice, thrown by the seat holding them, and everything that
+## follows from where they land.
+##
+## The whole shape of the moment lives here, because the whole point of it is that
+## the parts arrive one at a time: the dice, then a beat to add them up, then the
+## verdict, then — if it broke — the night itself, before the turn is allowed to
+## end. Held on the SERVER so the table watches it together.
+func _server_settle_curse(slot_id: int) -> void:
+	if not Net.is_server() or owed_curse_slot != slot_id:
+		return
+	# Shut the door behind the throw before anything is awaited — see
+	# [member _curse_in_flight]. [member owed_curse_slot] deliberately STAYS set: the
+	# seat is still dealing with the dungeon's dice for the whole of the throw and
+	# the answer, and its turn menu has no business coming back for the two beats in
+	# between. What says there is nothing left to press is
+	# [member last_curse_thrown], which [method _clt_curse_roll] sets.
+	_curse_in_flight = true
+	server_curse_roll()
+	await get_tree().create_timer(ROLL_BEAT).timeout
+	if not is_running:
+		_curse_in_flight = false
+		return
+	if Net.is_online():
+		_clt_settle_curse.rpc()
+	else:
+		_clt_settle_curse()
+
+	# Relief is a moment; dread is an event. A roll that held is read and moved on
+	# from, and one that broke is followed by [method _server_hold_for_herald] on
+	# the way out of the turn — which is a great deal longer.
+	if not get_curses().broken:
+		await get_tree().create_timer(CURSE_BEAT).timeout
+		if not is_running:
+			_curse_in_flight = false
+			return
+	# And only now does the seat stop holding them — a moment before the turn ends,
+	# so the menu never comes back for a frame in between.
+	_curse_in_flight = false
+	owed_curse_slot = -1
+	if Net.is_online():
+		_clt_owe_curse_roll.rpc(-1)
+	else:
+		_clt_owe_curse_roll(-1)
+	_server_end_turn(slot_id, {"flavour": _owed_curse_flavour})
 
 
 ## Whether damage may take a piece all the way to the skull.
@@ -1025,20 +1485,26 @@ func _begin_haunt() -> void:
 
 	var def := haunt.def()
 	log_line.emit("— %s —" % haunt.display_name())
-	log_line.emit(def.tome if def != null else "")
+	log_line.emit(tr(def.tome) if def != null else "")
 	for foe in get_foes().standing():
 		var room := get_board().get_room(foe.room_id)
-		log_line.emit("%s is in %s." % [
+		log_line.emit(tr("%s is in %s.") % [
 			foe.display_name(),
-			RoomCatalog.display_name(room.def_id) if room != null else "the dark",
+			RoomCatalog.display_name(room.def_id) if room != null else tr("the dark"),
 		])
 	log_line.emit("%s: %s" % [
 		HauntSide.display_name(HauntSide.HEROES),
-		HauntGoal.describe(haunt.goal_of(HauntSide.HEROES)),
+		HauntGoal.describe(haunt.goal_of(HauntSide.HEROES), HauntSide.HEROES),
 	])
-	# The reveal is a card, and the biggest one in the game — so it takes the beat
-	# every other card takes rather than inventing one of its own.
-	_card_to_read = true
+	# The reveal is held on a barrier rather than a card beat. It used to borrow the
+	# card's, on the grounds that a reveal is a card and the biggest one in the game
+	# — but nothing ever put it on the card stage, so what that bought was a pause
+	# with the board in it. [PhaseHerald] is what goes in this one, and it stays up
+	# until every human peer has read it.
+	herald_serial += 1
+	if Net.is_server():
+		_herald_acks.clear()
+		_herald_to_watch = true
 	haunt_begun.emit(haunt.haunt_id)
 	foes_changed.emit()
 	pawns_changed.emit() # Damage is no longer clamped: every sheet reads differently.
@@ -1098,20 +1564,16 @@ func _server_check_verdict(round_no: int) -> bool:
 
 ## Who has won, or empty while it is still a match.
 ##
-## [b]The living are asked first[/b], and that ordering is a rule. A blow that
-## destroys the last monster and kills the last hero in the same exchange is a
-## win: somebody got there, and it cost everything. Asking the dungeon first would
-## make the same exchange a loss, which is a different game.
+## The ordering — the living asked first, and the two places that bends — is
+## [method HauntGoal.winner], beside the goals it reads. It is a pure function of
+## the two goals and the bag, so it is a rule the harness can drive through its
+## whole matrix rather than one that could only be reached by playing a match to
+## exactly the right ending. This half is the part that is not pure: which round
+## it is, and whose monsters are on the board.
 func _haunt_winner(round_no: int) -> StringName:
 	var haunt := get_haunt()
-	var context := goal_context(round_no)
-	if HauntGoal.is_met(haunt.goal_of(HauntSide.HEROES), context):
-		return HauntSide.HEROES
-	if _living_seats(HauntSide.HEROES).is_empty():
-		return HauntSide.DUNGEON
-	if HauntGoal.is_met(haunt.goal_of(HauntSide.DUNGEON), context):
-		return HauntSide.DUNGEON
-	return &""
+	return HauntGoal.winner(haunt.goal_of(HauntSide.HEROES),
+		haunt.goal_of(HauntSide.DUNGEON), goal_context(round_no))
 
 
 ## Seats on a side with a piece still standing.
@@ -1143,6 +1605,13 @@ func _server_dungeon_turn(round_no: int) -> void:
 		_clt_dungeon_turn.rpc(round_no)
 	else:
 		_clt_dungeon_turn(round_no)
+	# The same beat a seat's turn gets before its first action, and for the same
+	# reason: the header changes, the banner wipes across and the camera goes to
+	# whatever is about to move. All three used to happen in the frame the first
+	# monster stepped, which read as the board rearranging itself.
+	await get_tree().create_timer(TURN_BEAT).timeout
+	if not is_running or not get_haunt().running() or not is_inside_tree():
+		return
 
 	for foe in get_foes().standing():
 		while foe.can_act():
@@ -1481,7 +1950,9 @@ func _server_discover(slot_id: int, room_id: int) -> void:
 	if room == null:
 		return
 	var symbol := RoomCatalog.symbol_of(room.def_id)
-	if symbol != RoomSymbol.NONE:
+	# Only the deck symbols come through here: a BOON has no deck and no secret,
+	# so it was already applied on every peer inside [method _clt_place_room].
+	if RoomSymbol.draws_card(symbol):
 		_server_offer_cards(slot_id, symbol)
 
 
@@ -1670,6 +2141,7 @@ func _broadcast_card(slot_id: int, symbol: StringName, card_id: StringName) -> v
 	# front of nothing is the most annoying pause there is.
 	if card_id != &"":
 		_card_to_read = true
+		_card_to_read_slot = slot_id
 
 
 func _server_event_deck() -> CardDeck:
@@ -1758,6 +2230,7 @@ func _server_request_ai_turn(slot_id: int) -> void:
 	_ai_director.request_turn(slot_id, {
 		"round": round_number,
 		"attack_targets": swings,
+		"swings_worth_it": _swings_worth_taking(slot_id, swings),
 		"cornered": cornered,
 		"haunt": String(get_haunt().haunt_id),
 		"scores": scores.duplicate(),
@@ -1769,6 +2242,7 @@ func _server_request_ai_turn(slot_id: int) -> void:
 		"doors_here": here,
 		"pick_cards": pending_pick_count if pending_pick_slot == slot_id else 0,
 		"owes_roll": _owed_roll_slot == slot_id,
+		"owes_curse": owed_curse_slot == slot_id,
 		"can_take": can_take(),
 		"critical_traits": critical,
 		"floor_here": floor_uids,
@@ -1810,6 +2284,25 @@ func _srv_submit_action(action: Dictionary) -> void:
 	_server_submit_action(multiplayer.get_remote_sender_id(), action)
 
 
+## The second wire entry into this node, and the only one that is not a turn
+## action — see [method request_ack_herald] for why it is allowed to be its own
+## door. Untrusted like the first: the sender is resolved here and the serial is
+## re-checked on the way in.
+@rpc("any_peer", "call_remote", "reliable")
+func _srv_ack_herald(serial: int) -> void:
+	if not Net.is_server():
+		return
+	_server_ack_herald(multiplayer.get_remote_sender_id(), serial)
+
+
+## An announcement is over. Sent rather than derived because the thing that ended
+## it was a set of button presses on other people's machines, which is the one kind
+## of fact no peer can work out for itself.
+@rpc("authority", "call_local", "reliable")
+func _clt_close_herald() -> void:
+	herald_closed.emit()
+
+
 @rpc("authority", "call_local", "reliable")
 func _clt_begin_turn(order_index: int, round_no: int) -> void:
 	_order_index = order_index
@@ -1817,6 +2310,15 @@ func _clt_begin_turn(order_index: int, round_no: int) -> void:
 	current_slot_id = turn_order[order_index]
 	_awaiting_ai = false
 	_turn_open = true
+	# A turn cannot begin with the dungeon's dice still owed — the previous one
+	# could not have ended. Cleared anyway, on every peer, for the reason the offer
+	# above it is: "should already be" is how a turn loop wedges.
+	owed_curse_slot = -1
+	last_curse_thrown = false
+	# The dungeon's turn is over the moment a seat's begins. Derived from the two
+	# facts that bracket it rather than sent, exactly like [member _turn_open].
+	dungeon_turn = false
+	acting_foe_id = -1
 	# The card belongs to the turn it was drawn in. Cleared on every peer at the
 	# same moment, from the same fact, so the banner never outlives its own turn.
 	last_card_symbol = RoomSymbol.NONE
@@ -1825,6 +2327,7 @@ func _clt_begin_turn(order_index: int, round_no: int) -> void:
 	last_card_outcome = -1
 	last_card_slot_id = -1
 	last_card_thrown = false
+	_card_turn = false
 	# The budget is a fact of the turn, not of the wire: every peer hands the same
 	# seat the same number of rooms because they all hold the same roster.
 	get_pawns().begin_turn(current_slot_id)
@@ -1842,7 +2345,7 @@ func _clt_begin_turn(order_index: int, round_no: int) -> void:
 	if get_pawns().is_dead(current_slot_id):
 		await get_tree().create_timer(TURN_BEAT).timeout
 		if is_running and current_slot_id == turn_order[order_index]:
-			_server_end_turn(current_slot_id, {"flavour": "does not get up"})
+			_server_end_turn(current_slot_id, {"flavour": tr("does not get up")})
 		return
 
 	var slot := Session.get_slot(current_slot_id)
@@ -1867,9 +2370,12 @@ func _clt_resolve_turn(slot_id: int, flavour: String) -> void:
 	# finished and may still have budget it chose not to spend.
 	_turn_open = false
 	var points := 0
-	if get_haunt().running():
+	var throwless := get_haunt().running() or _card_turn
+	if throwless:
 		# The placeholder score has stood down — see [method _server_end_turn]. A turn
-		# in the second half is worth what it did, not what it rolled at the end.
+		# in the second half is worth what it did, not what it rolled at the end; a
+		# turn that drew a card is worth the card. Mirrored here off the same facts
+		# the server decided by, so no peer goes looking for dice that never landed.
 		pass
 	elif last_roll != null and last_roll.slot_id == slot_id:
 		points = last_roll.total()
@@ -1880,9 +2386,12 @@ func _clt_resolve_turn(slot_id: int, flavour: String) -> void:
 
 	scores[slot_id] = int(scores.get(slot_id, 0)) + points
 	var slot := Session.get_slot(slot_id)
-	var who := slot.display_name if slot != null else "Seat %d" % slot_id
+	var who := slot.display_name if slot != null else tr("Seat %d") % slot_id
 	turn_resolved.emit(slot_id, points, flavour)
-	log_line.emit("%s %s. (+%d)" % [who, flavour, points])
+	if throwless:
+		log_line.emit("%s %s." % [who, flavour])
+	else:
+		log_line.emit(tr("%s %s. (+%d)") % [who, flavour, points])
 
 
 ## A piece stepped through a linked door. The action is charged HERE, on every
@@ -1898,10 +2407,10 @@ func _clt_move_pawn(slot_id: int, room_id: int) -> void:
 	else:
 		_spend_action(slot_id)
 		var slot := Session.get_slot(slot_id)
-		var who := slot.display_name if slot != null else "Seat %d" % slot_id
+		var who := slot.display_name if slot != null else tr("Seat %d") % slot_id
 		var room := get_board().get_room(room_id)
-		log_line.emit("%s moves into %s. (%d left)" % [
-			who, RoomCatalog.display_name(room.def_id) if room != null else "the dark",
+		log_line.emit(tr("%s moves into %s. (%d left)") % [
+			who, RoomCatalog.display_name(room.def_id) if room != null else tr("the dark"),
 			get_pawns().actions_left(slot_id),
 		])
 	if Net.is_server():
@@ -1933,8 +2442,8 @@ func _clt_roll(slot_id: int, trait_id: String, situation: String, faces: PackedB
 		last_card_thrown = true
 
 	var slot := Session.get_slot(slot_id)
-	var who := slot.display_name if slot != null else "Seat %d" % slot_id
-	log_line.emit("%s rolls %s" % [who, last_roll.describe()])
+	var who := slot.display_name if slot != null else tr("Seat %d") % slot_id
+	log_line.emit(tr("%s rolls %s") % [who, last_roll.describe()])
 	dice_rolled.emit(last_roll)
 
 
@@ -1971,12 +2480,12 @@ func _shift_and_log(slot_id: int, trait_id: StringName, delta: int) -> int:
 		return 0
 	var who := _seat_name(slot_id)
 	var pawn := get_pawns().get_pawn(slot_id)
-	log_line.emit("%s %s %d %s. (now %d)" % [
-		who, "recovers" if moved > 0 else "loses", absi(moved),
+	log_line.emit(tr("%s %s %d %s. (now %d)") % [
+		who, tr("recovers") if moved > 0 else tr("loses"), absi(moved),
 		Traits.display_name(trait_id), pawn.trait_value(trait_id) if pawn != null else 0,
 	])
 	if pawn != null and pawn.is_dead() and not was_dead:
-		log_line.emit("%s is dead." % who)
+		log_line.emit(tr("%s is dead.") % who)
 	trait_changed.emit(slot_id, trait_id, moved)
 	return moved
 
@@ -1992,7 +2501,7 @@ func _clt_use_item(slot_id: int, item_uid: int) -> void:
 			slot_id, item_uid])
 		return
 	var def := item.def()
-	var told := "%s uses %s to %s." % [
+	var told := tr("%s uses %s to %s.") % [
 		_seat_name(slot_id), item.display_name(),
 		ItemEffects.describe(def.effect, def.effect_args),
 	]
@@ -2009,9 +2518,9 @@ func _clt_use_item(slot_id: int, item_uid: int) -> void:
 func _clt_give_item(from_slot_id: int, to_slot_id: int, item_uid: int) -> void:
 	# Read the name before the transfer, while we still know whose it is.
 	var handed := get_items().find(from_slot_id, item_uid)
-	var handed_name := handed.display_name() if handed != null else "something"
+	var handed_name := handed.display_name() if handed != null else tr("something")
 	if get_items().transfer(from_slot_id, to_slot_id, item_uid):
-		log_line.emit("%s hands %s to %s." % [
+		log_line.emit(tr("%s hands %s to %s.") % [
 			_seat_name(from_slot_id), handed_name, _seat_name(to_slot_id)])
 		items_changed.emit()
 	else:
@@ -2032,9 +2541,9 @@ func _clt_drop_item(slot_id: int, item_uid: int) -> void:
 			slot_id, item_uid])
 	else:
 		var room := get_board().get_room(room_id)
-		log_line.emit("%s leaves %s in %s." % [
+		log_line.emit(tr("%s leaves %s in %s.") % [
 			_seat_name(slot_id), item.display_name(),
-			RoomCatalog.display_name(room.def_id) if room != null else "the dark",
+			RoomCatalog.display_name(room.def_id) if room != null else tr("the dark"),
 		])
 		items_changed.emit()
 	if Net.is_server():
@@ -2047,7 +2556,7 @@ func _clt_take_item(slot_id: int, item_uid: int) -> void:
 	var room_id := get_pawns().room_of(slot_id)
 	var taken := get_items().find_on_floor(room_id, item_uid)
 	if taken != null and get_items().take(slot_id, item_uid, room_id):
-		log_line.emit("%s picks up %s." % [_seat_name(slot_id), taken.display_name()])
+		log_line.emit(tr("%s picks up %s.") % [_seat_name(slot_id), taken.display_name()])
 		items_changed.emit()
 		_spend_action(slot_id)
 	else:
@@ -2105,12 +2614,12 @@ func _clt_draw_card(slot_id: int, symbol: String, card_id: String) -> void:
 	if drawn == &"":
 		# WHY there was nothing is derivable on every peer — a full satchel and an
 		# emptied pool are both public facts — so the server never has to say.
-		var why := "there is nothing in it"
+		var why := tr("there is nothing in it")
 		if mark == RoomSymbol.ITEM and not get_items().has_room(slot_id):
-			why = "has no hand free for what is in it"
+			why = tr("has no hand free for what is in it")
 		elif mark == RoomSymbol.CURSE:
-			why = "the dungeon has nothing left to give it"
-		log_line.emit("%s turns the room over and %s." % [_seat_name(slot_id), why])
+			why = tr("the dungeon has nothing left to give it")
+		log_line.emit(tr("%s turns the room over and %s.") % [_seat_name(slot_id), why])
 		card_drawn.emit(slot_id, mark, drawn)
 		return
 
@@ -2122,7 +2631,7 @@ func _clt_draw_card(slot_id: int, symbol: String, card_id: String) -> void:
 					slot_id, drawn])
 			else:
 				last_card_text = found.def().blurb
-				log_line.emit("%s finds %s here." % [_seat_name(slot_id), found.display_name()])
+				log_line.emit(tr("%s finds %s here.") % [_seat_name(slot_id), found.display_name()])
 				items_changed.emit()
 		RoomSymbol.CURSE:
 			var curse := CurseCatalog.get_def(drawn)
@@ -2135,7 +2644,7 @@ func _clt_draw_card(slot_id: int, symbol: String, card_id: String) -> void:
 					slot_id, drawn])
 			else:
 				last_card_text = curse.blurb
-				log_line.emit("%s takes %s — %s. (%d on the table)" % [
+				log_line.emit(tr("%s takes %s — %s. (%d on the table)") % [
 					_seat_name(slot_id), curse.display_name,
 					curse.describe_standing(), get_curses().drawn,
 				])
@@ -2147,7 +2656,9 @@ func _clt_draw_card(slot_id: int, symbol: String, card_id: String) -> void:
 		RoomSymbol.EVENT:
 			var event := EventCatalog.get_def(drawn)
 			last_card_text = event.blurb if event != null else ""
-			log_line.emit("%s — %s" % [EventCatalog.display_name(drawn), last_card_text])
+			# The mirrored text stays English — it is a KEY the card view's label
+			# auto-translates. The log embeds it in a sentence, so it translates here.
+			log_line.emit("%s — %s" % [EventCatalog.display_name(drawn), tr(last_card_text)])
 
 	# THE BRAKE, and the reason exploring is a risk rather than a free action:
 	# drawing a card stops you moving for the rest of the turn. See
@@ -2156,6 +2667,9 @@ func _clt_draw_card(slot_id: int, symbol: String, card_id: String) -> void:
 	# left to do.
 	get_pawns().halt(slot_id)
 	pawns_changed.emit()
+	# From here to the next _clt_begin_turn this is a CARD TURN, on every peer: no
+	# score dice are thrown for it and none scored — see _clt_resolve_turn.
+	_card_turn = true
 	card_drawn.emit(slot_id, mark, drawn)
 
 
@@ -2181,7 +2695,7 @@ func _clt_event_outcome(slot_id: int, event_id: String, index: int) -> void:
 	last_card_text = String(outcome.get("text", ""))
 	last_card_outcome = index
 	last_card_slot_id = slot_id
-	log_line.emit("  %s" % last_card_text)
+	log_line.emit("  %s" % tr(last_card_text))
 	# In Traits.ALL order rather than the dictionary's — a Dictionary's iteration
 	# order is not part of its contract, and two peers must apply the same shifts
 	# in the same order for the same reason they must hash them in the same one.
@@ -2191,21 +2705,51 @@ func _clt_event_outcome(slot_id: int, event_id: String, index: int) -> void:
 	card_drawn.emit(slot_id, RoomSymbol.EVENT, def.id)
 
 
-## The curse roll settled. Every peer compares the same faces against the same
-## count and reaches the same verdict, so only the dice cross the wire.
+## The dungeon's dice are owed, or have just been paid. The one piece of turn state
+## that is sent rather than derived — see [member owed_curse_slot].
+@rpc("authority", "call_local", "reliable")
+func _clt_owe_curse_roll(slot_id: int) -> void:
+	owed_curse_slot = slot_id
+	last_curse_thrown = false
+	if slot_id >= 0:
+		log_line.emit(tr("%s holds the dungeon's dice. Six against %d.") % [
+			_seat_name(slot_id), get_curses().threshold()])
+	curse_roll_owed.emit(slot_id)
+
+
+## The dungeon's dice are on the table. NOTHING is decided here: the faces are
+## mirrored and shown, and the number they came to is left to be added up.
+##
+## A whole [constant ROLL_BEAT] separates this from [method _clt_settle_curse], and
+## that pause is the entire reason they are two calls.
 @rpc("authority", "call_local", "reliable")
 func _clt_curse_roll(faces: PackedByteArray) -> void:
 	last_curse_faces = faces
+	last_curse_thrown = true
+	var threshold := get_curses().threshold()
+	if threshold == 1:
+		log_line.emit(tr("The dungeon is counted: %s against %d curse.") % [
+			Dice.describe(faces), threshold])
+	else:
+		log_line.emit(tr("The dungeon is counted: %s against %d curses.") % [
+			Dice.describe(faces), threshold])
+	curse_thrown.emit(faces, threshold)
+
+
+## And the dungeon answers. Every peer compares the same mirrored faces against the
+## same count and reaches the same verdict, so this call carries nothing at all.
+@rpc("authority", "call_local", "reliable")
+func _clt_settle_curse() -> void:
 	var curses := get_curses()
 	var threshold := curses.threshold()
-	var total := Dice.total(faces)
+	var total := Dice.total(last_curse_faces)
 	var broke := curses.settle_roll(total)
-	log_line.emit("The dungeon is counted: %s against %d curse%s." % [
-		Dice.describe(faces), threshold, "" if threshold == 1 else "s"])
 	if broke:
-		log_line.emit("It comes up short. %s" % (
-			"Something has been waiting a long time for that."
-			if haunt_enabled() else "Something notices. Nothing comes of it — yet."))
+		log_line.emit(tr("It comes up short. %s") % (
+			tr("Something has been waiting a long time for that.")
+			if haunt_enabled() else tr("Something notices. Nothing comes of it — yet.")))
+	else:
+		log_line.emit(tr("It holds. %d against %d — for now.") % [total, threshold])
 	curse_rolled.emit(total, threshold, broke)
 	curses_changed.emit()
 	if broke:
@@ -2222,7 +2766,7 @@ func _clt_curse_roll(faces: PackedByteArray) -> void:
 func _clt_force_break() -> void:
 	if not get_curses().force_break():
 		return
-	log_line.emit("There is nothing left behind any door. The waiting is over.")
+	log_line.emit(tr("There is nothing left behind any door. The waiting is over."))
 	curse_rolled.emit(0, get_curses().threshold(), true)
 	curses_changed.emit()
 	_begin_haunt()
@@ -2237,8 +2781,8 @@ func _clt_haunt_over(winner: String) -> void:
 	var side := StringName(winner)
 	if not get_haunt().finish(side):
 		return
-	log_line.emit("The night ends. %s." % ("What is left of the party walks out"
-		if side == HauntSide.HEROES else "The dungeon keeps them"))
+	log_line.emit(tr("The night ends. %s.") % (tr("What is left of the party walks out")
+		if side == HauntSide.HEROES else tr("The dungeon keeps them")))
 	foes_changed.emit()
 	pawns_changed.emit()
 
@@ -2250,7 +2794,14 @@ func _clt_haunt_over(winner: String) -> void:
 @rpc("authority", "call_local", "reliable")
 func _clt_dungeon_turn(round_no: int) -> void:
 	get_foes().begin_dungeon_turn()
-	log_line.emit("Round %d: the dungeon moves." % round_no)
+	# The dungeon's turn is a state of the loop rather than an entry in
+	# [member turn_order] — but it is still a TURN, and it now says so the way every
+	# other one does: a banner, and a camera that follows whatever is moving. Both
+	# read this pair, and both are cleared by the next seat's [method _clt_begin_turn].
+	dungeon_turn = true
+	acting_foe_id = -1
+	log_line.emit(tr("Round %d: the dungeon moves.") % round_no)
+	dungeon_turn_begun.emit(round_no)
 	foes_changed.emit()
 
 
@@ -2258,6 +2809,9 @@ func _clt_dungeon_turn(round_no: int) -> void:
 ## peer, which is why its budget never needs to be sent.
 @rpc("authority", "call_local", "reliable")
 func _clt_move_foe(foe_id: int, room_id: int) -> void:
+	# Noted before the move, so the camera is already on the piece by the time it
+	# starts walking rather than catching up with it afterwards.
+	acting_foe_id = foe_id
 	var foe := get_foes().get_foe(foe_id)
 	if foe == null or not get_foes().move_to(get_board(), foe_id, room_id):
 		push_error("MatchController: foe %d cannot reach room %d — monsters have diverged" % [
@@ -2265,9 +2819,9 @@ func _clt_move_foe(foe_id: int, room_id: int) -> void:
 	else:
 		get_foes().spend(foe_id)
 		var room := get_board().get_room(room_id)
-		log_line.emit("%s moves into %s." % [
+		log_line.emit(tr("%s moves into %s.") % [
 			foe.display_name(),
-			RoomCatalog.display_name(room.def_id) if room != null else "the dark",
+			RoomCatalog.display_name(room.def_id) if room != null else tr("the dark"),
 		])
 	foes_changed.emit()
 
@@ -2297,8 +2851,8 @@ func _clt_attack(slot_id: int, foe_id: int, by_foe: bool,
 	var who := _seat_name(slot_id)
 	var hero_total := Dice.total(hero_faces)
 	var foe_total := Dice.total(foe_faces)
-	log_line.emit("%s %s %s — %s against %s." % [
-		foe.display_name() if by_foe else who, "lunges at" if by_foe else "swings at",
+	log_line.emit(tr("%s %s %s — %s against %s.") % [
+		foe.display_name() if by_foe else who, tr("lunges at") if by_foe else tr("swings at"),
 		who if by_foe else foe.display_name(),
 		Dice.describe(foe_faces if by_foe else hero_faces),
 		Dice.describe(hero_faces if by_foe else foe_faces),
@@ -2308,18 +2862,18 @@ func _clt_attack(slot_id: int, foe_id: int, by_foe: bool,
 	var damage := absi(hero_total - foe_total)
 	var on_foe := hero_total > foe_total
 	if damage == 0:
-		log_line.emit("  Nothing in it. Neither gives ground.")
+		log_line.emit(tr("  Nothing in it. Neither gives ground."))
 	elif on_foe:
 		match get_foes().hurt(foe_id, damage):
 			Foe.SLAIN:
-				log_line.emit("  %d through it. %s comes apart." % [damage, foe.display_name()])
+				log_line.emit(tr("  %d through it. %s comes apart.") % [damage, foe.display_name()])
 			Foe.STUNNED:
-				log_line.emit("  %d through it. %s goes down, and will get back up." % [
+				log_line.emit(tr("  %d through it. %s goes down, and will get back up.") % [
 					damage, foe.display_name()])
 			_:
-				log_line.emit("  %d through it." % damage)
+				log_line.emit(tr("  %d through it.") % damage)
 	else:
-		log_line.emit("  %s takes %d." % [who, damage])
+		log_line.emit(tr("  %s takes %d.") % [who, damage])
 		_hurt_pawn(slot_id, damage)
 
 	# Whoever swung pays for it, win or lose. Charged here on every peer, like every
@@ -2344,7 +2898,7 @@ func _clt_offer_draft(door_id: int, def_id: String) -> void:
 	pending_def_id = StringName(def_id)
 	pending_options = get_board().legal_placements(door_id, RoomCatalog.get_def(pending_def_id))
 	pending_choice = 0
-	log_line.emit("Drafted %s — %d ways to fit it." % [
+	log_line.emit(tr("Drafted %s — %d ways to fit it.") % [
 		RoomCatalog.display_name(pending_def_id), pending_options.size(),
 	])
 	draft_offered.emit(pending_def_id, pending_options.size())
@@ -2378,10 +2932,19 @@ func _clt_place_room(door_id: int, def_id: String, origin: Vector2i, rotation: i
 		# works out the same destination from facts it already has.
 		var slot := Session.get_slot(current_slot_id)
 		get_pawns().place_in(current_slot_id, room.room_id)
-		log_line.emit("%s opens onto %s. %s steps through." % [
+		log_line.emit(tr("%s opens onto %s. %s steps through.") % [
 			description, RoomCatalog.display_name(room.def_id),
-			slot.display_name if slot != null else "Seat %d" % current_slot_id,
+			slot.display_name if slot != null else tr("Seat %d") % current_slot_id,
 		])
+		# A BOON is the one symbol resolved here rather than by the server: it has
+		# no deck, so everything about it — who discovered, which trait, one step
+		# up — is already content plus this placement fact, and a fact that can be
+		# derived must not be sent. It does not halt: the brake is on the card.
+		var def := RoomCatalog.get_def(room.def_id)
+		if def != null and def.symbol == RoomSymbol.BOON:
+			if _shift_and_log(current_slot_id, def.boon_trait, 1) == 0:
+				log_line.emit(tr("%s has nothing left to give — %s is already at their best.") % [
+					def.display_name, Traits.display_name(def.boon_trait)])
 	# Opening the door was the action; it is charged when the draft resolves, so
 	# that a door and a step cost the same and neither can be taken for free.
 	_spend_action(current_slot_id)
@@ -2398,7 +2961,7 @@ func _clt_seal_door(door_id: int) -> void:
 	get_board().seal_door(door_id)
 	_clear_pending()
 	board_changed.emit()
-	log_line.emit("%s is bricked up — nothing fits behind it." % description)
+	log_line.emit(tr("%s is bricked up — nothing fits behind it.") % description)
 	_spend_action(current_slot_id)
 	if Net.is_server():
 		# Nothing appeared, so nothing was discovered. The action is still spent.
@@ -2411,7 +2974,7 @@ func _clt_match_over(standings: Array, winner: String) -> void:
 	current_slot_id = -1
 	_clear_pending()
 	match_over.emit(standings, StringName(winner))
-	log_line.emit("Match over. Returning to the lobby…")
+	log_line.emit(tr("Match over. Returning to the lobby…"))
 
 #endregion
 
@@ -2428,16 +2991,16 @@ func _clear_pending() -> void:
 
 func _seat_name(slot_id: int) -> String:
 	var slot := Session.get_slot(slot_id)
-	return slot.display_name if slot != null else "Seat %d" % slot_id
+	return slot.display_name if slot != null else tr("Seat %d") % slot_id
 
 
 func _door_description(door_id: int) -> String:
 	var door := get_board().get_door(door_id)
 	if door == null:
-		return "A door"
+		return tr("A door")
 	var room := get_board().get_room(door.room_id)
-	var where := RoomCatalog.display_name(room.def_id) if room != null else "the dungeon"
-	return "The %s door of %s" % [BoardConfig.direction_name(door.dir), where]
+	var where := RoomCatalog.display_name(room.def_id) if room != null else tr("the dungeon")
+	return tr("The %s door of %s") % [BoardConfig.direction_name(door.dir), where]
 
 
 func _build_standings() -> Array:

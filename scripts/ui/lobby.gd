@@ -42,7 +42,7 @@ func _ready() -> void:
 	_sheet_slot.add_child(_sheet)
 
 	for count in range(NetConfig.MIN_PLAYERS, NetConfig.MAX_PLAYERS + 1):
-		_seat_picker.add_item("%d at the table" % count)
+		_seat_picker.add_item(tr("%d at the table") % count)
 		_seat_picker.set_item_metadata(_seat_picker.item_count - 1, count)
 	_seat_picker.item_selected.connect(_on_seat_count_selected)
 
@@ -195,7 +195,7 @@ func _refresh_gallery() -> void:
 		var blurb := String(Catalog.get_character(character_id).get("blurb", ""))
 		button.tooltip_text = "%s\n%s" % [
 			Catalog.display_name(character_id) if taken.is_empty()
-				else "%s — taken by %s" % [Catalog.display_name(character_id), taken],
+				else tr("%s — taken by %s") % [Catalog.display_name(character_id), taken],
 			blurb]
 
 
@@ -240,7 +240,7 @@ func _rebuild_slot_rows() -> void:
 		line.add_child(seat)
 
 		var who := Label.new()
-		who.text = "%s%s%s" % [slot.display_name, "  (you)" if mine else "",
+		who.text = "%s%s%s" % [slot.display_name, tr("  (you)") if mine else "",
 			"  ★" if slot.is_host() else ""]
 		who.custom_minimum_size = Vector2(200, 0)
 		who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -264,7 +264,7 @@ func _rebuild_slot_rows() -> void:
 		line.add_child(character)
 
 		var status := Label.new()
-		status.text = "READY" if slot.is_ready else "…"
+		status.text = tr("READY") if slot.is_ready else "…"
 		status.add_theme_font_size_override(&"font_size", UiSkin.SIZE_SMALL)
 		status.add_theme_color_override(&"font_color",
 			UiSkin.VERDIGRIS if slot.is_ready else UiSkin.INK_FAINT)

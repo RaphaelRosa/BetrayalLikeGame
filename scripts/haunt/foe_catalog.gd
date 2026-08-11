@@ -25,6 +25,27 @@ const FOES: Array[Dictionary] = [
 		"stamina": 4,
 		"art": "res://scenes/foes/bell_warden.tscn",
 	},
+	{
+		"id": &"toller", "name": "The Toller",
+		"blurb": "It rings when the Bell-Warden cannot, and it never once misses a beat.",
+		"traits": {Traits.MIGHT: 3, Traits.SPEED: 3},
+		"stamina": 2,
+		"art": "res://scenes/foes/toller.tscn",
+	},
+	{
+		"id": &"gnawer", "name": "A Gnawer",
+		"blurb": "Alone it is nothing. It has never once been alone.",
+		"traits": {Traits.MIGHT: 3, Traits.SPEED: 4},
+		"stamina": 2,
+		"art": "res://scenes/foes/gnawer.tscn",
+	},
+	{
+		"id": &"the_maw", "name": "The Maw",
+		"blurb": "It does not chase. It waits for the dark to bring you to it, and the dark always does.",
+		"traits": {Traits.MIGHT: 5, Traits.SPEED: 3},
+		"stamina": 5,
+		"art": "res://scenes/foes/the_maw.tscn",
+	},
 ]
 
 static var _by_id: Dictionary[StringName, FoeDef] = {}
@@ -59,9 +80,13 @@ static func size() -> int:
 	return FOES.size()
 
 
+## Translated on the way out — the English name is the key. The fallback is
+## player-visible in the combat log, so it translates too.
 static func display_name(foe_id: StringName) -> String:
 	var def := get_def(foe_id)
-	return def.display_name if def != null else "Something"
+	if def == null:
+		return String(TranslationServer.translate(&"Something"))
+	return String(TranslationServer.translate(StringName(def.display_name)))
 
 
 ## Authoring check for the whole catalog, run by the `--haunt` harness.

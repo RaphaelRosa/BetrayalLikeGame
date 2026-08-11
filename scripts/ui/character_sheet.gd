@@ -147,15 +147,16 @@ func render(p_character_id: StringName, pawn: Pawn = null, items: Inventory = nu
 	var slot := Session.get_slot(slot_id) if slot_id >= 0 else null
 	_seat_label.visible = slot != null
 	if slot != null:
-		_seat_label.text = "%s — seat %d" % [slot.display_name, slot_id]
+		_seat_label.text = tr("%s — seat %d") % [slot.display_name, slot_id]
 
 	for trait_id in Traits.ALL:
 		_tracks[trait_id].render(character_id, pawn)
 
 	var speed := pawn.trait_value(Traits.SPEED) if pawn != null \
 		else Catalog.trait_start_value(character_id, Traits.SPEED)
-	_budget_label.text = "Speed is also the turn: %d action%s, and damage costs you them." % [
-		speed, "" if speed == 1 else "s"]
+	_budget_label.text = tr("Speed is also the turn: %d action, and damage costs you them.") % speed \
+		if speed == 1 \
+		else tr("Speed is also the turn: %d actions, and damage costs you them.") % speed
 
 	for child in _extras.get_children():
 		child.queue_free()
@@ -172,7 +173,7 @@ func render(p_character_id: StringName, pawn: Pawn = null, items: Inventory = nu
 func _add_satchel(items: Inventory, slot_id: int) -> void:
 	_extras.add_child(_gap(10))
 	var carried := items.items_of(slot_id)
-	_heading("Satchel  %d / %d" % [carried.size(), Inventory.CAPACITY])
+	_heading(tr("Satchel  %d / %d") % [carried.size(), Inventory.CAPACITY])
 	if carried.is_empty():
 		_line("Nothing but your hands.", UiSkin.INK_FAINT)
 		return
@@ -186,7 +187,7 @@ func _add_satchel(items: Inventory, slot_id: int) -> void:
 func _add_curses(curses: CurseTrack, slot_id: int) -> void:
 	_extras.add_child(_gap(10))
 	var held := curses.curses_of(slot_id)
-	_heading("Curses  %d of %d on the table" % [curses.drawn, CurseCatalog.size()])
+	_heading(tr("Curses  %d of %d on the table") % [curses.drawn, CurseCatalog.size()])
 	if held.is_empty():
 		_line("None of them are yours. Yet.", UiSkin.INK_FAINT)
 	else:
@@ -214,10 +215,11 @@ func _add_bonuses(items: Inventory, curses: CurseTrack, slot_id: int) -> void:
 	if rows.is_empty():
 		return
 	_extras.add_child(_gap(10))
-	_heading("What you roll for")
+	_heading(tr("What you roll for"))
 	for row in rows:
 		var amount: int = row[1]
-		_line("%+d %s on %s" % [amount, "die" if absi(amount) == 1 else "dice", row[0]],
+		_line(tr("%+d %s on %s") % [amount, tr("die") if absi(amount) == 1 else tr("dice"),
+			ItemCatalog.roll_display_name(row[0])],
 			UiSkin.delta_colour(amount))
 
 #endregion

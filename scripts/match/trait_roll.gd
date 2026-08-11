@@ -54,8 +54,11 @@ func dice_count() -> int:
 	return faces.size()
 
 
-## "Wits 4 (+1 lore) → 2+0+1+2+1 = 6"
+## "Wits 4 (+1 lore) → 2+0+1+2+1 = 6". The situation goes out under its display
+## name — this line reaches the log.
 func describe() -> String:
-	var bonus := " (%+d %s)" % [bonus_dice, situation] if bonus_dice != 0 else ""
+	var bonus := ""
+	if bonus_dice != 0:
+		bonus = " (%+d %s)" % [bonus_dice, ItemCatalog.roll_display_name(situation)]
 	return "%s %d%s → %s" % [
 		Traits.display_name(trait_id), trait_dice, bonus, Dice.describe(faces)]

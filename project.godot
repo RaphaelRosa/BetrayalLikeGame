@@ -30,16 +30,14 @@ multirun/window_distance=780
 
 [display]
 
-; The size every screen is laid out against, and therefore the size the UI is
-; measured in. Stated rather than left at the default because the lobby is the
-; densest screen in the game — a character sheet, a gallery and up to six seat
-; rows — and it does not fit in 1152x648. `--hud` measures against whatever this
-; says, so raising it is not a way to make a clipped label pass; it is the
-; declaration of what "fits" means.
 window/size/viewport_width=1280
 window/size/viewport_height=800
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://i18n/strings.pt_BR.translation")
 
 [physics]
 
@@ -48,8 +46,4 @@ window/stretch/aspect="expand"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-; What is behind everything on a 2D screen. The menu and the lobby are lit by the
-; dread vignette (see shaders/ui/dread.gdshader), which DARKENS towards the edges
-; and leaves the middle alone — over Godot's default light-grey clear colour that
-; reads as a spotlight rather than as a room. This is the room.
 environment/defaults/default_clear_color=Color(0.043, 0.041, 0.052, 1)

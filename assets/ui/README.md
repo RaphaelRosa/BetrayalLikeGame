@@ -96,6 +96,7 @@ which is a border thicker than the thing it borders; the card now wears `panel`,
 | `symbol_event` | `Icons_Inventory/ICON_DarkFantasy_Inventory_Notes_01_Clean` (a scroll) |
 | `symbol_curse` | `Icons_Status/ICON_DarkFantasy_Status_Cursed_01_Clean` (a spiral) |
 | `symbol_item` | `Icons_Map/ICON_DarkFantasy_Map_Treasure_01_Clean` (a gem) |
+| `symbol_boon` | hand-drawn white sparkle mask (not Synty) — replace with a pack icon when the source packs are to hand |
 | `verb_move` | `Icons_Inventory/ICON_DarkFantasy_Inventory_Boot_01_Clean` (a boot) |
 | `verb_door` | `Icons_Map/ICON_DarkFantasy_Map_Key_01_Clean` (a key) |
 | `verb_end_turn` | `Icons_Status/ICON_DarkFantasy_Status_Time_01_Clean` (an hourglass) |

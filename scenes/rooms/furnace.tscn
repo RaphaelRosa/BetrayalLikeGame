@@ -1,0 +1,61 @@
+; The Furnace — a working forge, cold since the last smith left. Doors on the
+; west wall (row 0) and the north wall (row 0), so the fire pit and its hood
+; sit undisturbed on the south wall, out of the traffic between them.
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Forge_FirePit_01.tscn" id="2_firepit"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Forge_Ventilation_01.tscn" id="3_hood"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Forge_Ventilation_Pipe_01.tscn" id="4_pipe"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_StoneTable_01.tscn" id="5_table"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_WeaponRack_01.tscn" id="6_rack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Sack_01.tscn" id="7_sack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Sack_03.tscn" id="8_sack_open"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Rocks_01.tscn" id="9_crate"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Brazier_01.tscn" id="10_brazier"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "furnace"
+
+[node name="FirePit" parent="." instance=ExtResource("2_firepit")]
+transform = Transform3D(-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0, 2.0, 0.0, 6.3)
+
+[node name="VentilationHood" parent="." instance=ExtResource("3_hood")]
+transform = Transform3D(-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0, 2.0, 1.2, 6.35)
+
+[node name="VentilationPipe" parent="." instance=ExtResource("4_pipe")]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 4.6, 1.35, 6.35)
+
+[node name="StoneTable" parent="." instance=ExtResource("5_table")]
+transform = Transform3D(0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 7.16, 0.0, 5.6)
+
+[node name="WeaponRack" parent="." instance=ExtResource("6_rack")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.3, 0, 1.6)
+
+[node name="CrateRocks" parent="." instance=ExtResource("9_crate")]
+transform = Transform3D(0.9397, 0.0, 0.342, 0.0, 1.0, 0.0, -0.342, 0.0, 0.9397, 3.1, 0.18, 0.83)
+
+[node name="SackOne" parent="." instance=ExtResource("7_sack")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.55, 0, 3.05)
+
+[node name="SackTwo" parent="." instance=ExtResource("7_sack")]
+transform = Transform3D(0.342, 0.0, -0.9397, 0.0, 1.0, 0.0, 0.9397, 0.0, 0.342, 0.61, 0.0, 3.75)
+
+[node name="SackOpen" parent="." instance=ExtResource("8_sack_open")]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1, 0, 0.7071, 0, 0.7071, 1.15, 0, 3.35)
+
+[node name="Brazier" parent="." instance=ExtResource("10_brazier")]
+transform = Transform3D(0.7071, 0.0, 0.7071, 0.0, 1.0, 0.0, -0.7071, 0.0, 0.7071, 1.0, 0.0, 1.0)
+
+[node name="FirePitLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.6, 7.3)
+light_color = Color(1, 0.58, 0.24, 1)
+light_energy = 2.2
+omni_range = 6.5
+
+[node name="BrazierLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.7, 0.6)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 1.2
+omni_range = 4.5

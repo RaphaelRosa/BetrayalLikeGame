@@ -47,7 +47,7 @@ static func build(p_trait_id: StringName) -> TraitTrack:
 	# gives the icon, the number and every cell the same explanation — and PASS
 	# still lets a click carry on past to whatever is behind.
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
-	row.tooltip_text = "%s. Index 0 is the skull; the lit cell is what it is worth now, and the cells past it are what is left to lose." % Traits.display_name(p_trait_id)
+	row.tooltip_text = row.tr("%s. Index 0 is the skull; the lit cell is what it is worth now, and the cells past it are what is left to lose.") % Traits.display_name(p_trait_id)
 	row.add_theme_constant_override(&"separation", 8)
 	# Stated rather than derived. The tallest thing in the row is a cell, and a
 	# cell's height comes from a Panel's custom_minimum_size — which a container

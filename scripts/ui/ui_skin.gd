@@ -81,6 +81,7 @@ const SYMBOL_ICONS: Dictionary[StringName, String] = {
 	&"event": DIR + "icons/symbol_event.png",
 	&"curse": DIR + "icons/symbol_curse.png",
 	&"item": DIR + "icons/symbol_item.png",
+	&"boon": DIR + "icons/symbol_boon.png",
 }
 
 ## The turn verbs. Keyed by the string the button says, because the HUD's
@@ -129,6 +130,10 @@ static func symbol_colour(symbol: StringName) -> Color:
 			return BLOOD
 		RoomSymbol.ITEM:
 			return VERDIGRIS
+		RoomSymbol.BOON:
+			# The same ink as items on purpose: both PAY you, and a boon never
+			# reaches a card, so the two are never side by side to confuse.
+			return VERDIGRIS
 	return INK_DIM
 
 
@@ -176,7 +181,20 @@ const SAME_AS_FRAME := Vector4i(-1, -1, -1, -1)
 ## How big a card is drawn. A constant rather than a size the content works out,
 ## because a card is a shape: on a table one does not grow to fit what is printed
 ## on it, and [code]--hud[/code] measures every card in every deck against this.
-const CARD_SIZE := Vector2(400.0, 540.0)
+## [b]Big.[/b] A card is the thing the whole table stops for, and at 400 × 540 it
+## was a postcard in the corner of a 1280 × 800 window with the board still
+## competing for the eye. This is a hand of cards on a table, not an inventory
+## tooltip — see also [constant CardView.BACK_SIZE], which grew with it.
+##
+## The ceiling is the window: [CardStage] hangs it from the vertical centre with
+## room for the dismiss row under it, so a card much taller than this runs off the
+## bottom of a short screen.
+const CARD_SIZE := Vector2(452.0, 610.0)
+
+## What a satchel or floor slot is padded by. The slot frame's corners are 34 px
+## (see [constant SLICE]) and this clears them, so an item's name is set inside the
+## recess rather than across its rim.
+const SLOT_PAD := Vector4i(26, 14, 26, 14)
 
 ## How far inside a card its printing sits — clear of the panel frame's bar and of
 ## the part of its corner ornament that turns inwards.
@@ -270,6 +288,88 @@ static func symbol_icon(symbol: StringName) -> Texture2D:
 static func verb_icon(verb: StringName) -> Texture2D:
 	return _texture(String(VERB_ICONS.get(verb, "")))
 
+
+## The language flags, drawn in code rather than vendored — the same line
+## [DiceView] walks for its pip faces: no pack ships one, and a flag is geometry
+## with a fixed meaning, not art direction. Keyed by [constant Locale.ALL].
+## Deliberately NOT in [method icon_paths]: those icons carry game vocabulary the
+## interface has to teach; a flag teaches itself.
+static var _flags: Dictionary[StringName, Texture2D] = {}
+
+const _FLAG_SIZE := Vector2i(60, 42)
+
+
+static func flag_icon(locale: StringName) -> Texture2D:
+	if _flags.has(locale):
+		return _flags[locale]
+	var image := Image.create(_FLAG_SIZE.x, _FLAG_SIZE.y, false, Image.FORMAT_RGBA8)
+	match locale:
+		&"pt_BR":
+			_draw_flag_brazil(image)
+		&"en":
+			_draw_flag_us(image)
+		_:
+			return null
+	_frame_flag(image)
+	var texture := ImageTexture.create_from_image(image)
+	_flags[locale] = texture
+	return texture
+
+
+## Green field, yellow lozenge, blue disc. The lozenge is the taxicab ellipse
+## [code]|dx|/a + |dy|/b <= 1[/code]; nothing here needs to be truer to the
+## original than "read as Brazil at a glance".
+static func _draw_flag_brazil(image: Image) -> void:
+	var w := image.get_width()
+	var h := image.get_height()
+	var centre := Vector2((w - 1) / 2.0, (h - 1) / 2.0)
+	var lozenge := Vector2(centre.x - 5.0, centre.y - 4.0)
+	var radius := h * 0.21
+	for y in h:
+		for x in w:
+			var d := Vector2(absf(x - centre.x), absf(y - centre.y))
+			var colour := Color(0.0, 0.61, 0.23)
+			if d.x / lozenge.x + d.y / lozenge.y <= 1.0:
+				colour = Color(1.0, 0.87, 0.0)
+			if Vector2(x - centre.x, y - centre.y).length() <= radius:
+				colour = Color(0.0, 0.15, 0.46)
+			image.set_pixel(x, y, colour)
+
+
+## Thirteen stripes and a starred canton. The stars are single lit pixels on an
+## offset grid — at sixty pixels wide that is what a star field IS.
+static func _draw_flag_us(image: Image) -> void:
+	var w := image.get_width()
+	var h := image.get_height()
+	var stripe := h / 13.0
+	var canton := Vector2i(int(w * 0.4), int(ceilf(stripe * 7.0)))
+	for y in h:
+		for x in w:
+			var colour := Color(0.7, 0.13, 0.2) if int(y / stripe) % 2 == 0 else Color.WHITE
+			if x < canton.x and y < canton.y:
+				colour = Color(0.23, 0.23, 0.43)
+			image.set_pixel(x, y, colour)
+	for row in 5:
+		var offset := 3 if row % 2 == 0 else 5
+		for star_x in range(offset, canton.x - 1, 5):
+			var star_y := 2 + row * 4
+			if star_y < canton.y - 1:
+				image.set_pixel(star_x, star_y, Color.WHITE)
+
+
+## A one-pixel rim, so a flag holds its shape against whatever it is drawn on —
+## white stripes on a parchment panel otherwise bleed straight into it.
+static func _frame_flag(image: Image) -> void:
+	var rim := Color(0.08, 0.08, 0.1)
+	var w := image.get_width()
+	var h := image.get_height()
+	for x in w:
+		image.set_pixel(x, 0, rim)
+		image.set_pixel(x, h - 1, rim)
+	for y in h:
+		image.set_pixel(0, y, rim)
+		image.set_pixel(w - 1, y, rim)
+
 #endregion
 
 
@@ -330,7 +430,12 @@ static func _style_buttons(built: Theme) -> void:
 	# rest is the gap between that corner and whatever the button says. Padding
 	# equal to the corner puts an icon flush against the slope, which reads as an
 	# icon that has fallen off the edge of its own button.
-	const PAD := Vector4i(38, 10, 38, 10)
+	#
+	# The vertical was 10 and the words sat hard against the plate's top and bottom
+	# edges — a bar with text wedged into it rather than text set on a bar. 18 is
+	# enough to see the plate above and below the line, which is what makes a button
+	# read as a raised thing rather than as a coloured rectangle behind a word.
+	const PAD := Vector4i(38, 18, 38, 18)
 	built.set_stylebox(&"normal", &"Button", sliced(FRAME_BUTTON, PLATE, PAD))
 	built.set_stylebox(&"hover", &"Button", sliced(FRAME_BUTTON, PLATE_HOVER, PAD))
 	built.set_stylebox(&"pressed", &"Button", sliced(FRAME_BUTTON, PLATE_PRESSED, PAD))
@@ -341,7 +446,7 @@ static func _style_buttons(built: Theme) -> void:
 	# own stylebox entries, and a theme that only dresses Button leaves it wearing
 	# Godot's default. Same plate, plus room on the right for the arrow it draws
 	# itself.
-	const DROP_PAD := Vector4i(38, 10, 54, 10)
+	const DROP_PAD := Vector4i(38, 18, 54, 18)
 	built.set_stylebox(&"normal", &"OptionButton", sliced(FRAME_BUTTON, PLATE, DROP_PAD))
 	built.set_stylebox(&"hover", &"OptionButton", sliced(FRAME_BUTTON, PLATE_HOVER, DROP_PAD))
 	built.set_stylebox(&"pressed", &"OptionButton", sliced(FRAME_BUTTON, PLATE_PRESSED, DROP_PAD))

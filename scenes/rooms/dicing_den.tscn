@@ -1,0 +1,88 @@
+; The Dicing Den — a back-room gambling den. Two table clusters sit diagonally
+; opposed against the walls (north-west and south-east), each ringed by stools
+; and its own spilled drink, so the room reads as mid-game from every door.
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Table_01.tscn" id="2_table"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Stool_Bar_01.tscn" id="3_stool"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chair_01_Damaged_01.tscn" id="4_chair"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Mug_Beer_01.tscn" id="5_mug"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Bottle_01.tscn" id="6_bottle"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Sack_01.tscn" id="7_sack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Keg_01.tscn" id="8_keg"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Blob_01.tscn" id="9_candle"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Torch_02.tscn" id="10_torch"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "dicing_den"
+
+[node name="TableNorth" parent="." instance=ExtResource("2_table")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0.9)
+
+[node name="TableSouth" parent="." instance=ExtResource("2_table")]
+transform = Transform3D(0.0, 0.0, -1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 7.07, 0.0, 6.43)
+
+[node name="StoolNorthWest" parent="." instance=ExtResource("3_stool")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 1.1, 0, 0.9)
+
+[node name="StoolNorthEast" parent="." instance=ExtResource("3_stool")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 2.9, 0, 0.9)
+
+[node name="StoolSouthOne" parent="." instance=ExtResource("3_stool")]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 7.15, 0, 5.6)
+
+[node name="StoolSouthTwo" parent="." instance=ExtResource("3_stool")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 7.15, 0, 7.4)
+
+[node name="ChairDamaged" parent="." instance=ExtResource("4_chair")]
+transform = Transform3D(0.7071, 0.0, 0.7071, 0.0, 1.0, 0.0, -0.7071, 0.0, 0.7071, 7.04, 0.0, 0.96)
+
+[node name="MugNorthOne" parent="." instance=ExtResource("5_mug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.86, 0.9)
+
+[node name="MugNorthTwo" parent="." instance=ExtResource("5_mug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.86, 0.75)
+
+[node name="MugTipped" parent="." instance=ExtResource("5_mug")]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 7.5, 0.02, 7.15)
+
+[node name="BottleSouthTable" parent="." instance=ExtResource("6_bottle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15, 0.86, 7.0)
+
+[node name="BottleFloor" parent="." instance=ExtResource("6_bottle")]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 0.7, 0.02, 7.5)
+
+[node name="SackNorth" parent="." instance=ExtResource("7_sack")]
+transform = Transform3D(0.9397, 0.0, 0.342, 0.0, 1.0, 0.0, -0.342, 0.0, 0.9397, 2.6, 0.02, 0.61)
+
+[node name="SackSouth" parent="." instance=ExtResource("7_sack")]
+transform = Transform3D(0.9397, 0.0, -0.342, 0.0, 1.0, 0.0, 0.342, 0.0, 0.9397, 7.39, 0.02, 6.9)
+
+[node name="Keg" parent="." instance=ExtResource("8_keg")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.88, 0.0, 7.1)
+
+[node name="CandleNorth" parent="." instance=ExtResource("9_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.87, 1.05)
+
+[node name="CandleSouth" parent="." instance=ExtResource("9_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.87, 6.2)
+
+[node name="TorchWest" parent="." instance=ExtResource("10_torch")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.4, 0.9, 3.8)
+
+[node name="TorchEast" parent="." instance=ExtResource("10_torch")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7.6, 0.9, 2.0)
+
+[node name="TorchWestLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.3, 3.8)
+light_color = Color(1, 0.68, 0.38, 1)
+light_energy = 1.6
+omni_range = 6
+
+[node name="TorchEastLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 1.3, 2.0)
+light_color = Color(1, 0.68, 0.38, 1)
+light_energy = 1.6
+omni_range = 6

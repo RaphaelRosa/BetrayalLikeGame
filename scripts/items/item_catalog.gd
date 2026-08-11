@@ -34,6 +34,29 @@ const ROLLS: Array[StringName] = [
 	&"combat", &"defence", &"search", &"lore", &"lock", &"climb", &"escape", &"luck",
 ]
 
+## What each roll tag is CALLED — written out rather than derived from the id,
+## because a derived word is one [code]tr()[/code] can never reach, and these
+## words are printed on every card test line, modifier row and dice caption.
+## Validated against [constant ROLLS] by [method validation_errors].
+const ROLL_NAMES: Dictionary[StringName, String] = {
+	&"combat": "combat",
+	&"defence": "defence",
+	&"search": "search",
+	&"lore": "lore",
+	&"lock": "locks",
+	&"climb": "climbing",
+	&"escape": "escape",
+	&"luck": "luck",
+}
+
+
+## "locks" for [code]&"lock"[/code] — translated, because a roll tag's name is
+## embedded in format strings everywhere it appears. Falls back to the raw id so
+## an unknown tag reads as itself rather than as nothing.
+static func roll_display_name(tag: StringName) -> String:
+	var name: String = ROLL_NAMES.get(tag, String(tag))
+	return String(TranslationServer.translate(StringName(name)))
+
 ## Every item that can be found. Order is irrelevant — [ItemDeck] shuffles it from
 ## the match seed.
 ##
@@ -161,9 +184,13 @@ static func has_item(item_id: StringName) -> bool:
 	return _by_id.has(item_id)
 
 
+## Translated on the way out — an item's name is embedded in log lines and slot
+## labels, past a [Control]'s auto-translate. The English name is the key.
 static func display_name(item_id: StringName) -> String:
 	var def := get_def(item_id)
-	return def.display_name if def != null else "—"
+	if def == null:
+		return "—"
+	return String(TranslationServer.translate(StringName(def.display_name)))
 
 
 ## Authoring check, run by the `--items` harness. Catches duplicate ids and every
@@ -171,6 +198,12 @@ static func display_name(item_id: StringName) -> String:
 static func validation_errors() -> Array[String]:
 	_ensure_built()
 	var errors: Array[String] = []
+	for tag in ROLLS:
+		if not ROLL_NAMES.has(tag):
+			errors.append("no display name for roll tag %s" % tag)
+	for key: StringName in ROLL_NAMES:
+		if not ROLLS.has(key):
+			errors.append("a display name is keyed off unknown roll tag %s" % key)
 	var seen := {}
 	for data in ITEMS:
 		var item_id: StringName = data["id"]

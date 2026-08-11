@@ -1,0 +1,31 @@
+; Dusty Corridor — nobody has swept this one. A toppled crate and a broken
+; barrel are as far as the neglect goes; no lantern, so it reads dim next to
+; anywhere somebody actually tends.
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Crate_Wood_02.tscn" id="2_crate"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Barrel_Broken_01.tscn" id="3_barrel"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Floors/SM_Env_CrackedRock_01.tscn" id="4_crackedrock"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Bones/SM_Env_BonePile_Small_01.tscn" id="5_bonepile"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Vase_Broken_02.tscn" id="6_vase"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Skull_02.tscn" id="7_skull"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "dusty_corridor"
+
+[node name="ToppledCrate" parent="." instance=ExtResource("2_crate")]
+transform = Transform3D(0.0, 1.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 6.68, 0.5, 0.79)
+
+[node name="BrokenBarrel" parent="." instance=ExtResource("3_barrel")]
+transform = Transform3D(0.7071, 0.0, 0.7071, 0.0, 1.0, 0.0, -0.7071, 0.0, 0.7071, 0.79, 0.0, 3.21)
+
+[node name="BonePile" parent="." instance=ExtResource("5_bonepile")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.77, 0.0, 1.0)
+
+[node name="BrokenVase" parent="." instance=ExtResource("6_vase")]
+transform = Transform3D(0.342, 0.0, 0.9397, 0.0, 1.0, 0.0, -0.9397, 0.0, 0.342, 7.3, 0.06, 3.3)
+
+[node name="Skull" parent="." instance=ExtResource("7_skull")]
+transform = Transform3D(0.5736, 0, 0.8192, 0, 1, 0, -0.8192, 0, 0.5736, 1.3, 0, 3)

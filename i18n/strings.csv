@@ -1,0 +1,466 @@
+keys,pt_BR
+Might,Força
+Speed,Rapidez
+Wits,Astúcia
+Nerve,Coragem
+Event,Evento
+Curse,Maldição
+Item,Item
+Boon,Bênção
+the living,os vivos
+the dungeon,a masmorra
+Destroy %s.,Destrua %s.
+Let it finish what it started.,Deixe que ela termine o que começou.
+Leave nobody standing.,Não deixe ninguém de pé.
+%d of %d down,%d de %d abatidos
++%d action this turn,+%d ação neste turno
+return to the entrance,voltar à entrada
+recover %d %s,recuperar %d de %s
+do nothing,não fazer nada
+combat,combate
+defence,defesa
+search,busca
+lore,conhecimento
+locks,fechaduras
+climbing,escalada
+escape,fuga
+luck,sorte
+nothing you can use,nada que você possa usar
+east,leste
+south,sul
+west,oeste
+north,norte
+no dice,nenhum dado
+Something,Alguma coisa
+Loading… waiting for all %d players.,Carregando… aguardando todos os %d jogadores.
+All %d seats filled. Match seed %d.,Todos os %d assentos ocupados. Semente da partida %d.
+The party stands on %s. %d doors lead out.,O grupo está em %s. %d portas levam adiante.
+ends the turn,encerra o turno
+acts,age
+has done all it can,fez tudo o que podia
+does not get up,não se levanta
+%s %s. (+%d),%s %s. (+%d)
+%s moves into %s. (%d left),%s entra em %s. (restam %d)
+the dark,a escuridão
+%s rolls %s,%s rola %s
+%s %s %d %s. (now %d),%s %s %d de %s. (agora %d)
+recovers,recupera
+loses,perde
+%s is dead.,%s morreu.
+%s uses %s to %s.,%s usa %s para %s.
+something,alguma coisa
+%s hands %s to %s.,%s entrega %s a %s.
+%s leaves %s in %s.,%s deixa %s em %s.
+%s picks up %s.,%s pega %s.
+there is nothing in it,não há nada nela
+has no hand free for what is in it,não tem mãos livres para o que há nela
+the dungeon has nothing left to give it,a masmorra não tem mais nada a lhe dar
+%s turns the room over and %s.,%s revira a sala e %s.
+%s finds %s here.,%s encontra %s aqui.
+%s takes %s — %s. (%d on the table),%s toma %s — %s. (%d na mesa)
+%s holds the dungeon's dice. Six against %d.,%s segura os dados da masmorra. Seis contra %d.
+The dungeon is counted: %s against %d curse.,A masmorra é contada: %s contra %d maldição.
+The dungeon is counted: %s against %d curses.,A masmorra é contada: %s contra %d maldições.
+It comes up short. %s,Não alcança. %s
+Something has been waiting a long time for that.,Algo esperava há muito tempo por isso.
+Something notices. Nothing comes of it — yet.,Algo percebe. Nada acontece — ainda.
+It holds. %d against %d — for now.,Resiste. %d contra %d — por enquanto.
+There is nothing left behind any door. The waiting is over.,Não resta nada atrás de porta alguma. A espera acabou.
+The night ends. %s.,A noite termina. %s.
+What is left of the party walks out,O que resta do grupo vai embora
+The dungeon keeps them,A masmorra fica com eles
+Round %d: the dungeon moves.,Rodada %d: a masmorra se move.
+%s moves into %s.,%s entra em %s.
+%s %s %s — %s against %s.,%s %s %s — %s contra %s.
+lunges at,avança sobre
+swings at,golpeia
+  Nothing in it. Neither gives ground.,  Nada feito. Ninguém cede terreno.
+  %d through it. %s comes apart.,  %d de dano. %s se despedaça.
+"  %d through it. %s goes down, and will get back up.","  %d de dano. %s cai, e vai se levantar."
+  %d through it.,  %d de dano.
+  %s takes %d.,  %s sofre %d.
+Drafted %s — %d ways to fit it.,Sorteada %s — %d formas de encaixá-la.
+%s opens onto %s. %s steps through.,%s abre para %s. %s atravessa.
+Seat %d,Assento %d
+%s has nothing left to give — %s is already at their best.,%s não tem mais nada a dar — %s já está no auge.
+%s is bricked up — nothing fits behind it.,%s está emparedada — nada cabe atrás dela.
+Match over. Returning to the lobby…,Partida encerrada. Voltando ao lobby…
+%s is in %s.,%s está em %s.
+A door,Uma porta
+The %s door of %s,A porta %s de %s
+turns the room over and finds nothing,revira a sala e não encontra nada
+presses deeper into the dark,avança mais fundo na escuridão
+listens at the door,escuta junto à porta
+pockets something shiny,embolsa algo brilhante
+marks the wall and moves on,marca a parede e segue em frente
+Could not reach the host.,Não foi possível alcançar o anfitrião.
+Host is not in a session.,O anfitrião não está em uma sessão.
+Match is full (%d/%d players).,A partida está cheia (%d/%d jogadores).
+Player %d,Jogador %d
+Could not start a solo session.,Não foi possível iniciar uma sessão solo.
+Port %d is already in use.,A porta %d já está em uso.
+Invalid address.,Endereço inválido.
+Connecting to %s:%d…,Conectando a %s:%d…
+Nothing was in it.,Não havia nada dentro.
+This card is not in the deck it came from.,Esta carta não está no baralho de onde veio.
+This card is not in the pool it came from.,Esta carta não está na reserva de onde veio.
+"%s, for %s","%s, por %s"
+No roll. It simply happens.,Sem rolagem. Simplesmente acontece.
+"It takes, once","Cobra, uma vez"
+And keeps taking,E continua cobrando
+Nothing you can use.,Nada que você possa usar.
+And it is not yours alone,E não é só sua
+There is no putting one of these down.,Não há como largar uma destas.
+Every curse drawn raises what the roll must beat.,Cada maldição sacada eleva o que a rolagem deve superar.
+Spend a charge,Gaste uma carga
+∞ uses,∞ usos
+"One use, then it is gone","Um uso, e some"
+%d uses,%d usos
+It does nothing at all.,Não faz absolutamente nada.
+While it is on you,Enquanto está com você
+"A modifier is a die, not a point.","Um modificador é um dado, não um ponto."
+"Take it, and it costs an action.",Pegá-la custa uma ação.
+die on,dado em
+dice on,dados em
+and something to carry,e algo para carregar
+Nothing,Nada
+Roll the dice,Role os dados
+Put it away,Guardar
+Turn this one over.,Vire esta.
+%s is choosing.,%s está escolhendo.
+Somebody,Alguém
+Takes it off YOUR screen. The table is held either way.,Tira da SUA tela. A mesa espera de qualquer forma.
+THE CURSE ROLL,A ROLAGEM DA MALDIÇÃO
+Throw the dungeon's dice,Lance os dados da masmorra
+Six dice must BEAT %d. Fall short and the night begins.,Seis dados devem SUPERAR %d. Falhe e a noite começa.
+%s throws. Six dice must BEAT %d.,%s lança. Seis dados devem SUPERAR %d.
+Thrown.,Lançados.
+THE DUNGEON HAS NOTICED,A MASMORRA PERCEBEU
+%d against %d.,%d contra %d.
+IT HOLDS,ELA RESISTE
+The dark stays where it is. This time.,A escuridão fica onde está. Desta vez.
+%d curse drawn. That is the number to beat.,%d maldição sacada. Esse é o número a superar.
+%d curses drawn. That is the number to beat.,%d maldições sacadas. Esse é o número a superar.
+ for %s, por %s
+%s rolls %s%s,%s rola %s%s
+"Speed — dice on a Speed roll, and the number of actions your turn is worth.","Rapidez — dados numa rolagem de Rapidez, e o número de ações que seu turno vale."
+%s — dice on any %s roll.,%s — dados em qualquer rolagem de %s.
+"Curses drawn, out of the whole deck.","Maldições tiradas, de todo o baralho."
+Close,Fechar
+"Your satchel. Taking something off the floor costs an action; using, giving and dropping are free.","Sua mochila. Pegar algo do chão custa uma ação; usar, dar e largar são de graça."
+ROUND %d  ·  %s,RODADA %d  ·  %s
+LAST ROUND,ÚLTIMA RODADA
+%d LEFT,FALTAM %d
+ROUND %d  ·  does not get up,RODADA %d  ·  não se levanta
+ROUND %d,RODADA %d
+The night belongs to %s.,A noite pertence a %s.
+dead,caído
+standing,de pé
+ROUND %d — LAST,RODADA %d — ÚLTIMA
+ROUND %d — %d LEFT,RODADA %d — FALTAM %d
+Final standings,Placar final
+The dungeon,A masmorra
+The dungeon has noticed.,A masmorra percebeu.
+The curse roll must beat %d.,A rolagem da maldição deve superar %d.
+Click a room to move into.,Clique numa sala para entrar.
+Click a door to open.,Clique numa porta para abrir.
+Click what to swing at.,Clique no que golpear.
+Click who to hand it to.,Clique em quem vai receber.
+The dice are yours to throw.,Os dados são seus para lançar.
+%s stands in %s,%s está em %s
+Throw the dice on the card first.,Lance antes os dados da carta.
+%d of %d actions left,%d de %d ações restantes
+On the floor,No chão
+"On the floor (no room, or no action)","No chão (sem espaço, ou sem ação)"
++%d more,+%d mais
+"%s — the first piece in gains a step of a trait, and walks on.","%s — a primeira peça a entrar ganha um passo de um atributo, e segue em frente."
+"%s — you draw one the first time anybody walks in, and it stops you where you stand.","%s — você tira uma na primeira vez que alguém entra, e ela te para onde você está."
+Drafted %s%s — option %d of %d,Tirou %s%s — opção %d de %d
+%s — seat %d,%s — assento %d
+"Speed is also the turn: %d action, and damage costs you them.","Rapidez também é o turno: %d ação, e dano te custa ações."
+"Speed is also the turn: %d actions, and damage costs you them.","Rapidez também é o turno: %d ações, e dano te custa ações."
+Satchel  %d / %d,Mochila  %d / %d
+Nothing but your hands.,Nada além das suas mãos.
+Curses  %d of %d on the table,Maldições  %d de %d na mesa
+None of them are yours. Yet.,Nenhuma delas é sua. Ainda.
+What you roll for,Pelo que você rola
+%+d %s on %s,%+d %s em %s
+die,dado
+dice,dados
+"%s. Index 0 is the skull; the lit cell is what it is worth now, and the cells past it are what is left to lose.","%s. O índice 0 é a caveira; a célula acesa é o valor atual, e as células adiante são o que resta a perder."
+%d at the table,%d à mesa
+Ready,Pronto
+Ready ✓,Pronto ✓
+Ready to start.,Pronto para começar.
+Waiting for the host to start.,Aguardando o anfitrião começar.
+Waiting for every human player to ready up. Empty seats are played by the AI.,Aguardando todos os jogadores humanos ficarem prontos. Assentos vazios são jogados pela IA.
+Pick a character and ready up. Empty seats are played by the AI.,Escolha um personagem e fique pronto. Assentos vazios são jogados pela IA.
+%s — taken by %s,%s — tomado por %s
+  (you),  (você)
+Human,Humano
+READY,PRONTO
+Leave now,Sair agora
+THE NIGHT IS YOURS,A NOITE É SUA
+"WON, BUT NOT BY YOU","VITÓRIA, MAS NÃO SUA"
+THE NIGHT TAKES YOU,A NOITE TE LEVA
+THE NIGHT IS LOST,A NOITE ESTÁ PERDIDA
+THE NIGHT ENDS,A NOITE TERMINA
+The dungeon never showed its hand.,A masmorra nunca mostrou seu jogo.
+the night belongs to %s,a noite pertence a %s
+unfinished,inacabada
+fell,caiu
+Back to the lobby in %d…,De volta ao lobby em %d…
+Back to the lobby.,De volta ao lobby.
+YOUR TURN,SEU TURNO
+THE DUNGEON MOVES,A MASMORRA SE MOVE
+THE DUNGEON OPENS,A MASMORRA SE ABRE
+"One room, six doors and no map. Everything behind them is still folded up in the dark, and it stays that way until somebody is the one who opens it.","Uma sala, seis portas e nenhum mapa. Tudo atrás delas ainda está dobrado na escuridão, e assim fica até que alguém seja quem as abre."
+Explore. Draw what you find. The dungeon is counting.,Explore. Tire o que encontrar. A masmorra está contando.
+THE CURSE TRACK BREAKS,A TRILHA DAS MALDIÇÕES SE ROMPE
+There is no more exploring. There is only this.,Não há mais exploração. Há apenas isto.
+I don't know what awaits us,Não sei o que nos espera
+How bad can it be?,Quão ruim pode ser?
+Somebody has to go first,Alguém tem que ir primeiro
+"Light the lamp, then","Acenda a lamparina, então"
+We're going in,Vamos entrar
+After you,Depois de você
+I have a bad feeling about this…,Tenho um mau pressentimento…
+We're going to need a bigger party,Vamos precisar de um grupo maior
+So THAT'S what the bell was for,Então era PARA ISSO que o sino servia
+Nobody panic,Ninguém entre em pânico
+I did not sign up for this,Eu não me inscrevi para isto
+Well. That happened,Bem. Isso aconteceu
+THE NIGHT,A NOITE
+Waiting for the rest of the table…,Aguardando o resto da mesa…
+The Warden,O Guardião
+"Holds the line. Slow, unmovable.","Segura a linha. Lento, inabalável."
+"Forty years on a door nobody came through. He was not told what was behind it and never asked, which is the whole of the job. Now the door is open and he is on the wrong side of it, and he is walking towards the noise because that is the only direction he knows.","Quarenta anos numa porta que ninguém atravessou. Não lhe disseram o que havia do outro lado e ele nunca perguntou — isso é todo o ofício. Agora a porta está aberta, ele está do lado errado dela, e caminha na direção do barulho porque é a única direção que conhece."
+The Seer,A Vidente
+Reads the dungeon a room ahead.,Lê a masmorra uma sala adiante.
+"She has seen every room in here, once, in the wrong order and without knowing which was which. Walking it is only the tedious part of finding out. The trouble with knowing what is coming is that it still comes.","Ela já viu cada sala daqui, uma vez, na ordem errada e sem saber qual era qual. Percorrê-las é só a parte tediosa de descobrir. O problema de saber o que vem é que vem mesmo assim."
+The Ratcatcher,A Caçadora de Ratos
+"Cheap tricks, cheaper allies.","Truques baratos, aliados mais baratos."
+"Paid by the tail, and the cellars under the city pay better than the streets over it. Every passage down here is a passage she has already crawled after something smaller and faster than she is. She is not brave. She is simply not surprised by much.","Paga por cauda, e os porões sob a cidade pagam melhor que as ruas acima. Cada passagem aqui embaixo é uma passagem que ela já rastejou atrás de algo menor e mais rápido que ela. Ela não é corajosa. Só não se surpreende com muita coisa."
+The Gilded Knave,O Valete Dourado
+"Takes the loot, takes the risk.","Leva o butim, corre o risco."
+"Third son of a house with nothing left but the name on the gate, and he intends to buy it back one room at a time. The armour is real. The confidence is mostly real. He has never once left a chest unopened and does not consider this a flaw.","Terceiro filho de uma casa a que só restou o nome no portão, e ele pretende comprá-lo de volta uma sala por vez. A armadura é verdadeira. A confiança é quase toda verdadeira. Ele nunca deixou um baú fechado e não considera isso um defeito."
+The Emberwright,A Artífice das Brasas
+"Burns problems, and bridges.",Queima problemas — e pontes.
+"Guild-trained, guild-expelled, and the guild will not say for what. Fire solves a remarkable number of problems and creates exactly one, and she has always been willing to make that trade. Stand behind her. Not beside her.","Treinada pela guilda, expulsa pela guilda, e a guilda não diz por quê. O fogo resolve um número notável de problemas e cria exatamente um, e ela sempre esteve disposta a fazer essa troca. Fique atrás dela. Não ao lado."
+The Tidecaller,O Chamador das Marés
+"Moves the board, not the pieces.","Move o tabuleiro, não as peças."
+"There is water under this place, and it was here first. He does not push people around; he changes where the room is and lets them arrive somewhere else. Patient in the way a river is patient, which is to say not patient at all — simply slower than you.","Há água sob este lugar, e ela chegou primeiro. Ele não empurra ninguém; muda onde a sala está e deixa que cheguem a outro lugar. Paciente como um rio é paciente — ou seja, nada paciente. Apenas mais lento que você."
+The Bone Oracle,A Oráculo dos Ossos
+Trades certainty for power.,Troca certeza por poder.
+"Asks the bones, and the bones answer — not always the question asked, and never for free. She came down here because something below started answering before she threw them. She would very much like to know what, and she is aware that this is how it starts.","Pergunta aos ossos, e os ossos respondem — nem sempre à pergunta feita, e nunca de graça. Ela desceu aqui porque algo lá embaixo começou a responder antes de ela jogá-los. Gostaria muito de saber o quê, e sabe que é assim que começa."
+The Vagrant,O Errante
+Starts with nothing. Ends with everything.,Começa sem nada. Termina com tudo.
+"No house, no guild, no name worth giving twice, and therefore nothing down here that can be taken off him. He walks fast because he always has, and he picks things up because he always has. By the end he will be the richest person in the room. He usually is.","Sem casa, sem guilda, sem nome que valha dizer duas vezes — e, portanto, nada aqui embaixo que possam lhe tirar. Anda rápido porque sempre andou, e recolhe coisas porque sempre recolheu. No fim, será o mais rico da sala. Costuma ser."
+Bent Lockpicks,Gazuas Tortas
+"Somebody else's, and they did not need them again.","De outra pessoa, que não precisou delas de novo."
+Chipped Whetstone,Amoladeira Lascada
+An edge is an argument.,Um fio é um argumento.
+Dented Buckler,Broquel Amassado
+It has stopped worse than you.,Já parou coisa pior que você.
+Knucklebone Charm,Amuleto de Osso
+"Warm, which is not a good sign.","Quente, o que não é bom sinal."
+Torn Map,Mapa Rasgado
+A corner of somewhere. Possibly here.,Um canto de algum lugar. Talvez daqui.
+Coil of Rope,Rolo de Corda
+"Forty feet, give or take the frayed end.","Doze metros, fora a ponta puída."
+Water-Stained Ledger,Livro-Razão Manchado
+"Debts, mostly. One of them is circled.","Dívidas, na maioria. Uma está circulada."
+Soft-Soled Boots,Botas de Sola Macia
+For leaving quietly.,Para sair em silêncio.
+Guttering Lantern,Lanterna Vacilante
+Enough light to read by. Barely.,Luz para ler. Por pouco.
+Iron Grapnel,Arpéu de Ferro
+"Three prongs, two of them straight.","Três pontas, duas delas retas."
+Smelling Salts,Sais de Cheiro
+"A short, unkind clarity.",Uma clareza breve e cruel.
+Field Poultice,Cataplasma de Campo
+"Moss, spit and confidence.","Musgo, cuspe e confiança."
+Bitter Draught,Trago Amargo
+You will regret this later. Later is fine.,Você vai se arrepender depois. Depois serve.
+Waystone,Pedra-Guia
+It only ever points one way: back.,Só aponta para um lado: de volta.
+Stick of Chalk,Pedaço de Giz
+Mark the walls and the walls will mark you back.,Marque as paredes e elas marcarão você.
+Signal Horn,Trompa de Sinal
+Someone always comes. Not always someone you wanted.,Alguém sempre vem. Nem sempre quem você queria.
+A Cold Draught,Uma Corrente Fria
+Something on the other side of the wall exhales.,Algo do outro lado da parede exala.
+It gets into your bones and stays there.,Entra nos seus ossos e fica.
+You stand very still until it passes.,Você fica imóvel até passar.
+"You find the crack, and what is written beside it.","Você acha a fresta, e o que está escrito ao lado."
+Something In The Straw,Algo Na Palha
+It was not asleep. It was waiting to see what you would do.,Não estava dormindo. Esperava para ver o que você faria.
+It goes for the soft parts and gets some.,Vai nas partes moles e acerta algumas.
+You put a boot through it and it decides against.,Você mete a bota e ele muda de ideia.
+"You kill it, and it was carrying somebody's things.","Você o mata, e ele carregava coisas de alguém."
+Rotten Boards,Tábuas Podres
+The floor here has been holding its breath for a hundred years.,O chão aqui prende a respiração há cem anos.
+You go through to the knee and come up wrong.,Você afunda até o joelho e sai torto.
+You catch the joist and haul yourself off it.,Você agarra a viga e se puxa para fora.
+"You cross it lightly, and take what fell through before you.","Você cruza leve, e leva o que caiu antes de você."
+The Whispering Wall,A Parede Sussurrante
+"Names, mostly. One of them is nearly yours.","Nomes, na maioria. Um deles é quase o seu."
+You listen too long and cannot stop hearing it.,Você escuta demais e não consegue parar de ouvir.
+You make out nothing and are glad of it.,"Você não entende nada, e agradece."
+You make out enough. The dungeon is smaller than it looks.,Você entende o bastante. A masmorra é menor do que parece.
+A Strongbox,Um Cofre
+"Iron, and somebody else's initials.","Ferro, e as iniciais de outra pessoa."
+The lock takes a finger's worth of skin and stays shut.,A fechadura leva a pele de um dedo e não abre.
+"It will not open, and you will not carry it.","Não vai abrir, e você não vai carregá-lo."
+It opens.,Ele abre.
+The Sconce Gutters,O Tocheiro Vacila
+You have a moment to decide what to look at.,Você tem um instante para escolher o que olhar.
+The dark arrives before you are ready for it.,O escuro chega antes de você estar pronto.
+You get your bearings before it goes out.,Você se orienta antes que se apague.
+In the last of the light you see where somebody hid something.,"No resto da luz, você vê onde alguém escondeu algo."
+"A Rope, Still Swinging","Uma Corda, Ainda Balançando"
+"Whoever used it was here recently, or the air here never settles.","Quem a usou esteve aqui há pouco, ou o ar daqui nunca sossega."
+You look up. You should not have looked up.,Você olha para cima. Não devia ter olhado.
+You cut it down and coil it out of the way.,Você a corta e a enrola para fora do caminho.
+You cut it down and keep it. Rope is rope.,Você a corta e a guarda. Corda é corda.
+The Stair That Is Not There,O Degrau Que Não Existe
+You have already taken the step before you notice.,Você já deu o passo antes de perceber.
+You land badly and the room laughs about it.,"Você cai mal, e a sala acha graça."
+You get a hand to the wall in time.,Você apoia a mão na parede a tempo.
+You ride it down and come up steadier than you went in.,Você desce com a queda e se ergue mais firme do que entrou.
+Somebody Else's Debt,A Dívida de Outro
+"A hand out of the dark, palm up, patient.","Uma mão sai do escuro, palma aberta, paciente."
+You pay it. You did not have it to pay.,Você paga. Não tinha com o que pagar.
+You stare it down and it withdraws to think.,"Você a encara, e ela recua para pensar."
+"You take the hand off at the wrist, and what it was holding.","Você decepa a mão pelo pulso, e leva o que ela segurava."
+Black Water,Água Negra
+"Ankle-deep, and warmer than it has any business being.","Até o tornozelo, e mais quente do que deveria."
+It takes your footing and some of your strength with it.,"Leva seu apoio, e um pouco da sua força junto."
+You wade it and shake most of it off.,Você a atravessa e sacode quase toda.
+"You wade it, and something knocks against your shin on the way.","Você a atravessa, e algo bate na sua canela no caminho."
+A Face You Know,Um Rosto Conhecido
+"It is on the wall, and it was not painted from life.","Está na parede, e não foi pintado do natural."
+You recognise it. That is the whole of the problem.,Você o reconhece. Esse é todo o problema.
+You put your back to it and keep it there.,Você lhe dá as costas e as mantém lá.
+"You look at it properly, and it is only paint.","Você olha direito, e é só tinta."
+A Second Wind,Um Segundo Fôlego
+Clean air from somewhere. There is no reason for it and you take it anyway.,"Ar limpo de algum lugar. Não há razão para ele, e você o toma assim mesmo."
+"You breathe, and it is the first proper breath since the gate.",Você respira — o primeiro fôlego de verdade desde o portão.
+The Black Dog,O Cão Negro
+"It followed you in. It will not be shooed, and it is not a dog.","Ele entrou com você. Não se deixa enxotar, e não é um cão."
+The Cracked Bell,O Sino Rachado
+"It rings once when you lift it, and once more when you set it down.","Toca uma vez quando você o ergue, e outra quando o pousa."
+A Dead Man's Ring,O Anel de um Morto
+It came off easily. That is the part to think about.,Saiu fácil. É nisso que se deve pensar.
+The Mourning Mask,A Máscara de Luto
+"Wearing it, nothing looks at you. Nothing looks away, either.","Com ela, nada olha para você. Nada desvia o olhar, também."
+The Thirteenth Key,A Décima Terceira Chave
+Twelve doors in this place have locks. You have counted twice.,Doze portas aqui têm fechadura. Você contou duas vezes.
+The Weeping Girl,A Menina Que Chora
+She knows the way out. She would rather show you the way down.,Ela sabe o caminho para fora. Prefere mostrar o caminho para baixo.
+The Long Shadow,A Sombra Longa
+"Yours, but slower, and it arrives after you do.","A sua, mas mais lenta, e chega depois de você."
+The Open Grave,A Cova Aberta
+Dug to your measurements. Recently.,Cavada nas suas medidas. Há pouco.
+The Bite,A Mordida
+It has closed over. It closes over every time.,Já fechou. Fecha todas as vezes.
+The Broken Salt Line,A Linha de Sal Rompida
+Somebody drew it from the inside.,Alguém a traçou pelo lado de dentro.
+The Other Ledger,O Outro Livro-Razão
+"Every room you have been in, written down before you got there.","Cada sala em que você esteve, anotada antes de você chegar."
+The Unquiet Candle,A Vela Inquieta
+"It will not go out, and it will not stop leaning towards something.","Não se apaga, e não para de pender na direção de algo."
+The Second Shadow,A Segunda Sombra
+You have two now. Only one of them is doing what you are doing.,Agora você tem duas. Só uma faz o que você está fazendo.
+The Threshold,O Limiar
+Long Hall,Salão Comprido
+Guard Post,Posto de Guarda
+The Cistern,A Cisterna
+Armoury,Arsenal
+Crypt,Cripta
+Scriptorium,Escriptório
+The Kennel,O Canil
+Sunken Shrine,Santuário Submerso
+Broken Stairwell,Escadaria Quebrada
+The Gallery,A Galeria
+Oubliette,Masmorra Cega
+Refectory,Refeitório
+Workshop,Oficina
+The Vault,O Cofre-Forte
+Narrow Passage,Passagem Estreita
+Antechamber,Antecâmara
+The Undercroft,O Subsolo Abobadado
+Well Room,Sala do Poço
+The Chapel,A Capela
+The Ossuary,O Ossuário
+The Gaol,O Cárcere
+Ritual Chamber,Câmara de Ritual
+Foot of the Bell Tower,Pé da Torre do Sino
+The Sanctum,O Sacrário
+Gargoyle Walk,Passeio das Gárgulas
+The Larder,A Despensa
+Row of Tombs,Fileira de Tumbas
+The Crossing,A Encruzilhada
+Dusty Corridor,Corredor Empoeirado
+Grand Stair,Grande Escadaria
+Statuary Corridor,Corredor das Estátuas
+The Dicing Den,O Antro dos Dados
+Surgeon's Theatre,Teatro do Cirurgião
+Wine Cellar,Adega
+The Midden,O Monturo
+Bloody Cell,Cela Ensanguentada
+The Chasm,O Abismo
+The Furnace,A Fornalha
+The Black Lake,O Lago Negro
+The Organ Loft,O Coro do Órgão
+The Great Hall,O Grande Salão
+The Rookery,A Gralheira
+The Athenaeum,O Ateneu
+The Sparring Pit,O Fosso de Treino
+The Smokehouse,O Defumadouro
+The Map Room,A Sala dos Mapas
+The Reliquary,O Relicário
+What the Bell Woke,O Que o Sino Acordou
+"The bell above you has not been rung in a hundred years, and something below has been counting the silence. It has finished counting. It is coming up the stair, and it is coming for whoever rang.","O sino acima de você não é tocado há cem anos, e algo lá embaixo vinha contando o silêncio. Terminou de contar. Está subindo a escada, e vem atrás de quem tocou."
+The Hungry Dark,A Escuridão Faminta
+"Nothing down here was ever asleep. It only waited for a door to open, and one just did. It does not want the bell rung or the warden avenged — it wants you, and it is patient the way a held breath is patient. Every room is closer to its teeth. Keep moving. Keep breathing. Outlasting it is the only victory this place has ever offered anyone.","Nada aqui embaixo jamais dormiu. Só esperava uma porta se abrir, e uma acabou de abrir. Não quer o sino tocado nem o guardião vingado — quer você, e é paciente como um fôlego preso é paciente. Cada sala está mais perto de seus dentes. Continue andando. Continue respirando. Sobreviver a ela é a única vitória que este lugar já ofereceu a alguém."
+The Bell-Warden,O Guardião do Sino
+"It has been standing in the dark with its hands over its ears for a hundred years, and now it can hear again.","Passou cem anos parado no escuro com as mãos sobre os ouvidos, e agora pode ouvir de novo."
+The Toller,O Sineiro
+"It rings when the Bell-Warden cannot, and it never once misses a beat.","Toca quando o Guardião do Sino não pode, e nunca perdeu uma batida."
+A Gnawer,Um Roedor
+Alone it is nothing. It has never once been alone.,Sozinho não é nada. Nunca esteve sozinho.
+The Maw,A Goela
+"It does not chase. It waits for the dark to bring you to it, and the dark always does.","Não persegue. Espera que a escuridão traga você até ela, e a escuridão sempre traz."
+Three to six at the table. Every seat without a human is played by the AI.,De três a seis à mesa. Todo assento sem humano é jogado pela IA.
+Name,Nome
+Player,Jogador
+Play Solo,Jogar Sozinho
+Host a Table,Abrir uma Mesa
+Join,Entrar
+Quit,Sair
+WHO YOU ARE,QUEM VOCÊ É
+SEATS,ASSENTOS
+Start Match,Começar Partida
+Leave,Sair
+Round – / –,Rodada – / –
+Waiting for players…,Aguardando jogadores…
+Drafted —,Sorteada —
+Rotate,Girar
+Place,Colocar
+Satchel,Mochila
+Use,Usar
+Give,Dar
+Drop Here,Largar Aqui
+Move,Mover
+Open Door,Abrir Porta
+Attack,Atacar
+End Turn,Encerrar Turno
+Cancel,Cancelar
+Character,Personagem
+Log,Registro
+Leave Match,Sair da Partida
+Menu,Menu
+Back to the Match,Voltar à Partida
+Back to the Action,Voltar à Ação
+"Space — put the board back on whoever is taking their turn.","Espaço — devolve o tabuleiro a quem está jogando a vez."

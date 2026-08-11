@@ -203,9 +203,13 @@ static func has_event(event_id: StringName) -> bool:
 	return _by_id.has(event_id)
 
 
+## Translated on the way out — the English name is the key. Embedded names (log
+## lines, captions) are past a [Control]'s auto-translate.
 static func display_name(event_id: StringName) -> String:
 	var def := get_def(event_id)
-	return def.display_name if def != null else "—"
+	if def == null:
+		return "—"
+	return String(TranslationServer.translate(StringName(def.display_name)))
 
 
 ## Authoring check, run by the `--events` harness.

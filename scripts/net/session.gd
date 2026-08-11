@@ -393,7 +393,7 @@ func _server_seat_peer(peer_id: int, requested_name: String) -> void:
 	var slot := _find_free_seat()
 	if slot == null:
 		# Every seat holds a human. The table only grows if the host resizes it.
-		_server_reject(peer_id, "Match is full (%d/%d players)." % [seat_count, seat_count])
+		_server_reject(peer_id, tr("Match is full (%d/%d players).") % [seat_count, seat_count])
 		return
 
 	# Taking over an AI keeps whatever it was holding — which mid-match is the
@@ -574,7 +574,8 @@ func _server_reject(peer_id: int, reason: String) -> void:
 
 static func _sanitize_name(raw: String, slot_id: int) -> String:
 	var clean := raw.strip_edges().substr(0, 24)
-	return clean if not clean.is_empty() else "Player %d" % (slot_id + 1)
+	return clean if not clean.is_empty() \
+		else String(TranslationServer.translate(&"Player %d")) % (slot_id + 1)
 
 #endregion
 

@@ -42,6 +42,11 @@ var kind: StringName = &"chamber"
 ## server-only deck's business; see [code]docs/events.md[/code].
 var symbol: StringName = RoomSymbol.NONE
 
+## Which trait a [constant RoomSymbol.BOON] room grants a step of. Content like
+## the symbol itself, and meaningless — required empty, in fact — on any other
+## kind of room. See [method validation_errors].
+var boon_trait: StringName = &""
+
 ## Optional scene dressing this room: props, lights, particles, anything.
 ## Instantiated by [RoomView] and nothing else — the simulation never reads it,
 ## and a room without one is drawn as the plain shell.
@@ -59,6 +64,7 @@ static func from_dict(data: Dictionary) -> RoomDef:
 	def.size = data.get("size", Vector2i.ONE)
 	def.kind = data.get("kind", &"chamber")
 	def.symbol = data.get("symbol", RoomSymbol.NONE)
+	def.boon_trait = data.get("boon", &"")
 	def.art_path = String(data.get("art", ""))
 	for socket: Vector3i in data.get("doors", []):
 		def.doors.append(socket)
@@ -110,6 +116,12 @@ func validation_errors() -> Array[String]:
 	# from a room deliberately authored quiet.
 	if not RoomSymbol.is_known(symbol):
 		errors.append("%s: unknown symbol %s" % [id, symbol])
+	# A boon room that names no trait grants nothing forever; a trait named on any
+	# other room is a boon somebody forgot to finish marking.
+	if symbol == RoomSymbol.BOON and not Traits.is_known(boon_trait):
+		errors.append("%s: a boon room must name a known trait, not %s" % [id, boon_trait])
+	if symbol != RoomSymbol.BOON and boon_trait != &"":
+		errors.append("%s: names boon trait %s but is not a boon room" % [id, boon_trait])
 	# Checked, never loaded — a typo here would otherwise only surface as a
 	# missing room the first time that room happens to be drafted.
 	if not art_path.is_empty() and not ResourceLoader.exists(art_path):

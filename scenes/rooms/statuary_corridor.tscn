@@ -1,0 +1,59 @@
+; The Statuary Corridor — a niche row on both long walls, alternating faces,
+; with a runner down the middle so the six cells it can hold stay clear.
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Misc/SM_Env_Statue_01.tscn" id="2_statue_a"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Environments/Misc/SM_Env_Statue_03.tscn" id="3_statue_b"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Torch_Ornate_01.tscn" id="4_torch"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Candle_Stand_01.tscn" id="5_candle"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dungeon/Prefabs/Props/SM_Prop_Rug_03.tscn" id="6_rug"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "statuary_corridor"
+
+[node name="StatueNorthWest" parent="." instance=ExtResource("2_statue_a")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 2.0, 0.0, 1.1)
+
+[node name="StatueNorthMid" parent="." instance=ExtResource("2_statue_a")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 6.0, 0.0, 1.1)
+
+[node name="StatueNorthEast" parent="." instance=ExtResource("2_statue_a")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 10.0, 0.0, 1.1)
+
+[node name="StatueSouthWest" parent="." instance=ExtResource("3_statue_b")]
+transform = Transform3D(-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0, 2.0, 0.0, 3.04)
+
+[node name="StatueSouthMid" parent="." instance=ExtResource("3_statue_b")]
+transform = Transform3D(-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0, 6.0, 0.0, 3.04)
+
+[node name="StatueSouthEast" parent="." instance=ExtResource("3_statue_b")]
+transform = Transform3D(-1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -1.0, 10.0, 0.0, 3.04)
+
+[node name="TorchWest" parent="." instance=ExtResource("4_torch")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 4.0, 0.25, 0.4)
+
+[node name="TorchWestLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.1, 0.4)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.0
+omni_range = 6
+
+[node name="TorchEast" parent="." instance=ExtResource("4_torch")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 8.0, 0.25, 0.4)
+
+[node name="TorchEastLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.1, 0.4)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2.0
+omni_range = 6
+
+[node name="CandleStandWest" parent="." instance=ExtResource("5_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0.7)
+
+[node name="CandleStandEast" parent="." instance=ExtResource("5_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 0, 3.3)
+
+[node name="Runner" parent="." instance=ExtResource("6_rug")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, 2)

@@ -68,7 +68,7 @@ static func build(p_symbol: StringName, p_card_id: StringName) -> CardView:
 ## on a back to READ — only a shape to point at — so the size that matters is the
 ## one a hand can hit, not the one an eye can parse. Bigger than this and three of
 ## them are a wall in front of the board rather than a hand held out towards you.
-const BACK_SIZE := Vector2(160.0, 216.0)
+const BACK_SIZE := Vector2(196.0, 264.0)
 
 
 ## A card with its face down: the frame, the body, and the kind of deck it came
@@ -164,7 +164,7 @@ func _build() -> void:
 		RoomSymbol.ITEM:
 			_build_item(tint)
 		_:
-			_add_line("Nothing was in it.", UiSkin.INK_DIM, UiSkin.SIZE_BODY)
+			_add_line(tr("Nothing was in it."), UiSkin.INK_DIM, UiSkin.SIZE_BODY)
 
 	_add_frame(tint)
 
@@ -332,7 +332,7 @@ func _add_rule(tint: Color) -> void:
 func _build_event(tint: Color) -> void:
 	var def := EventCatalog.get_def(card_id)
 	if def == null:
-		_add_line("This card is not in the deck it came from.", UiSkin.BLOOD, UiSkin.SIZE_SMALL)
+		_add_line(tr("This card is not in the deck it came from."), UiSkin.BLOOD, UiSkin.SIZE_SMALL)
 		return
 
 	if def.rolls():
@@ -352,13 +352,14 @@ func _build_event(tint: Color) -> void:
 
 		var says := Label.new()
 		says.name = "Test"
-		says.text = "%s, for %s" % [Traits.display_name(def.trait_id), def.situation]
+		says.text = tr("%s, for %s") % [Traits.display_name(def.trait_id),
+			ItemCatalog.roll_display_name(def.situation)]
 		says.add_theme_color_override(&"font_color", UiSkin.INK_BRIGHT)
 		says.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		test.add_child(says)
 		_body.add_child(test)
 	else:
-		_add_line("No roll. It simply happens.", UiSkin.INK_DIM, UiSkin.SIZE_SMALL)
+		_add_line(tr("No roll. It simply happens."), UiSkin.INK_DIM, UiSkin.SIZE_SMALL)
 
 	# The dice actually thrown, filled in by [method show_roll] when they land.
 	# Built empty rather than added later so the card does not change height under
@@ -442,17 +443,17 @@ func _build_rung(def: EventDef, index: int, tint: Color) -> PanelContainer:
 func _build_curse(tint: Color) -> void:
 	var def := CurseCatalog.get_def(card_id)
 	if def == null:
-		_add_line("This card is not in the deck it came from.", UiSkin.BLOOD, UiSkin.SIZE_SMALL)
+		_add_line(tr("This card is not in the deck it came from."), UiSkin.BLOOD, UiSkin.SIZE_SMALL)
 		return
 
 	if def.bites():
-		_add_heading("It takes, once")
+		_add_heading(tr("It takes, once"))
 		_add_shift_row(def.bite_trait(), -def.bite_steps())
 	_body.add_child(_spacer(6))
 
-	_add_heading("And keeps taking")
+	_add_heading(tr("And keeps taking"))
 	if def.modifiers.is_empty():
-		_add_line("Nothing you can use.", UiSkin.INK_DIM, UiSkin.SIZE_SMALL)
+		_add_line(tr("Nothing you can use."), UiSkin.INK_DIM, UiSkin.SIZE_SMALL)
 	else:
 		for roll: StringName in def.modifiers:
 			_add_modifier_row(roll, def.modifiers[roll])
@@ -461,9 +462,9 @@ func _build_curse(tint: Color) -> void:
 	# The clock. Shown ON the card rather than only in the header because this is
 	# the moment it moved, and a number that changes off screen is a number nobody
 	# connects to the thing that changed it.
-	_add_heading("And it is not yours alone")
-	_add_line("There is no putting one of these down.", UiSkin.INK_DIM, UiSkin.SIZE_SMALL)
-	_add_line("Every curse drawn raises what the roll must beat.",
+	_add_heading(tr("And it is not yours alone"))
+	_add_line(tr("There is no putting one of these down."), UiSkin.INK_DIM, UiSkin.SIZE_SMALL)
+	_add_line(tr("Every curse drawn raises what the roll must beat."),
 		tint.lerp(UiSkin.INK, 0.4), UiSkin.SIZE_SMALL)
 
 
@@ -471,33 +472,33 @@ func _build_curse(tint: Color) -> void:
 func _build_item(tint: Color) -> void:
 	var def := ItemCatalog.get_def(card_id)
 	if def == null:
-		_add_line("This card is not in the pool it came from.", UiSkin.BLOOD, UiSkin.SIZE_SMALL)
+		_add_line(tr("This card is not in the pool it came from."), UiSkin.BLOOD, UiSkin.SIZE_SMALL)
 		return
 
 	if def.is_usable():
-		_add_heading("Spend a charge")
+		_add_heading(tr("Spend a charge"))
 		_add_line(ItemEffects.describe(def.effect, def.effect_args),
 			UiSkin.INK_BRIGHT, UiSkin.SIZE_BODY)
-		_add_line("∞ uses" if def.is_unlimited() else
-			("One use, then it is gone" if def.uses == 1 else "%d uses" % def.uses),
+		_add_line(tr("∞ uses") if def.is_unlimited() else
+			(tr("One use, then it is gone") if def.uses == 1 else tr("%d uses") % def.uses),
 			UiSkin.INK_DIM, UiSkin.SIZE_SMALL)
 		_body.add_child(_spacer(6))
 
 	if def.modifiers.is_empty():
 		if not def.is_usable():
-			_add_line("It does nothing at all.", UiSkin.BLOOD, UiSkin.SIZE_SMALL)
+			_add_line(tr("It does nothing at all."), UiSkin.BLOOD, UiSkin.SIZE_SMALL)
 	else:
-		_add_heading("While it is on you")
+		_add_heading(tr("While it is on you"))
 		for roll: StringName in def.modifiers:
 			_add_modifier_row(roll, def.modifiers[roll])
 		_body.add_child(_spacer(4))
 		# The one thing about a modifier a player has to be told, because the die
 		# is 0 0 1 1 2 2 and "+1 combat" would otherwise read as a point.
-		_add_line("A modifier is a die, not a point.", UiSkin.INK_FAINT, UiSkin.SIZE_SMALL)
+		_add_line(tr("A modifier is a die, not a point."), UiSkin.INK_FAINT, UiSkin.SIZE_SMALL)
 
 	if not def.modifiers.is_empty() or def.is_usable():
 		_body.add_child(_spacer())
-		_add_line("Take it, and it costs an action.", UiSkin.INK_FAINT, UiSkin.SIZE_SMALL)
+		_add_line(tr("Take it, and it costs an action."), UiSkin.INK_FAINT, UiSkin.SIZE_SMALL)
 
 #endregion
 
@@ -619,7 +620,8 @@ func _add_modifier_row(roll: StringName, amount: int) -> void:
 	row.add_child(value)
 
 	var says := Label.new()
-	says.text = "%s %s" % ["die on" if absi(amount) == 1 else "dice on", roll]
+	says.text = "%s %s" % [tr("die on") if absi(amount) == 1 else tr("dice on"),
+		ItemCatalog.roll_display_name(roll)]
 	says.add_theme_color_override(&"font_color", UiSkin.INK)
 	row.add_child(says)
 	_body.add_child(row)
@@ -652,7 +654,8 @@ static func describe_outcome(step: Dictionary) -> String:
 	for shift in EventDef.shifts_of(step):
 		parts.append("%+d %s" % [int(shift[1]), Traits.display_name(shift[0])])
 	if bool(step.get("item", false)):
-		parts.append("and something to carry")
+		# Static, so no Object.tr() — the TranslationServer is the same lookup.
+		parts.append(TranslationServer.translate("and something to carry"))
 	return "  ".join(parts)
 
 
@@ -664,7 +667,7 @@ func _display_name() -> String:
 			return CurseCatalog.display_name(card_id)
 		RoomSymbol.ITEM:
 			return ItemCatalog.display_name(card_id)
-	return "Nothing"
+	return tr("Nothing")
 
 
 func _blurb() -> String:

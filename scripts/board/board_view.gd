@@ -25,6 +25,10 @@ extends Node3D
 signal target_picked(kind: StringName, id: int)
 ## The player dismissed the pick without choosing one.
 signal pick_cancelled()
+## Whether the board has been pushed off whatever it was following — dragged
+## aside, pulled back, or both. The HUD offers the way back while this is true;
+## nothing about the match reads it.
+signal adrift_changed(adrift: bool)
 
 ## Kinds of thing [method begin_pick] can offer. Room ids, door ids and seat ids
 ## are all small integers, so the kind is what keeps them apart.
@@ -38,6 +42,10 @@ const PICK_FOES := &"foe"
 
 ## Fraction of the framed area kept as margin.
 const CAMERA_PADDING := 1.08
+## Where the board is looked at from. The yaw is only the STARTING angle — the
+## player orbits off it with a right-drag ([member _yaw]) — while the pitch is
+## fixed for the match, because it is what makes this a board on a table rather
+## than a map.
 const CAMERA_YAW_DEGREES := -35.0
 const CAMERA_PITCH_DEGREES := -52.0
 ## How fast the camera eases to a new framing.
@@ -52,6 +60,48 @@ const CAMERA_LERP_SPEED := 3.0
 ## the focus before it applies. The camera pulls back on its own when there is
 ## more to see, and comes back in when there is not.
 const CAMERA_MIN_CELLS := 3
+
+## How far the player's wheel may pull the camera off the framing
+## [method _frame_camera] chose, as a MULTIPLIER on that framing rather than a
+## size of its own — see [member _zoom].
+##
+## Bounded because the framing it multiplies is the whole of the zoom: an
+## orthogonal camera's distance changes nothing about how big anything looks, so
+## nothing but a number stops a spun wheel from running away. The floor is about
+## as close as the [constant CAMERA_MIN_CELLS] framing can be pushed before the
+## walls of the room a piece is standing in are off screen.
+##
+## [constant ZOOM_MAX] is only the floor of the ceiling: the real one is
+## [member _zoom_ceiling], which is however far out it takes to hold the whole
+## dungeon. A fixed number would have meant that on a board of more than a dozen
+## rooms, "let me see all of it" was a thing the player could ask for and not get.
+const ZOOM_MIN := 0.45
+const ZOOM_MAX := 3.0
+## One notch of the wheel, as a RATIO. A fixed amount would crawl when zoomed out
+## and jump when zoomed in, because the number it is stepping is itself the zoom.
+const ZOOM_STEP := 1.12
+
+## Degrees of orbit per pixel of right-drag. A drag across a third of a
+## 1280-wide window is a bit over a quarter turn, which is the whole of what
+## orbiting is for: looking round the wall standing between you and your own
+## piece.
+const ORBIT_DEGREES_PER_PIXEL := 0.32
+## How far the mouse may travel with a button down and still count as a CLICK
+## rather than a drag. Both buttons need it and both draw the line in the same
+## place: a right-drag orbits and a right-click cancels, a left-drag slides the
+## board and a left-click picks the target under it.
+##
+## Each pair shares a button and the press cannot tell them apart, so the decision
+## is deferred to the release and this is where the line is drawn. Generous
+## enough to survive the shove a real mouse takes as a button goes down, small
+## enough that a deliberate drag is never read as a click.
+const ORBIT_DEADZONE := 6.0
+
+## How far past the dungeon's own edge the board may be slid, as a fraction of
+## its size. Not zero — a room on the rim would otherwise be pinned to the edge of
+## the window and impossible to look at properly — and not unbounded, because a
+## board dragged into the dark is a player with nothing on screen to drag back.
+const PAN_OVERSHOOT := 0.4
 
 ## A room is an area and can be clicked anywhere inside it. A door is a line on a
 ## wall and a piece is a point on a tile, so each takes the nearest offered one
@@ -97,6 +147,41 @@ var _target_center := Vector3.ZERO
 var _center := Vector3.ZERO
 var _distance: float = 1.0
 
+# --- the camera the player owns ---
+## What [method _frame_camera] last asked for, BEFORE the player's zoom. Kept
+## apart from [member _target_size] so the two compose rather than overwrite each
+## other: the framing is recomputed on every turn change, board change, foe move,
+## draft and pick, and a zoom folded into it would be thrown away by the next one.
+var _framed_size: float = 1.0
+## The player's zoom, as a multiplier on [member _framed_size]. Multiplying rather
+## than replacing is what keeps "the camera follows whoever is on the clock" true
+## while the player is still allowed to lean in.
+var _zoom: float = 1.0
+## As far out as the wheel may go: [constant ZOOM_MAX], or however much further it
+## takes to hold the whole dungeon, whichever is more. Recomputed on every
+## re-framing, because both halves of it move — the board grows and the framing
+## it multiplies changes with the room being followed.
+var _zoom_ceiling: float = ZOOM_MAX
+## The player's orbit, in degrees, added to [constant CAMERA_YAW_DEGREES] by
+## [method _camera_basis] — which is the ONLY place either is read.
+var _yaw: float = 0.0
+## Whether the board has been slid off what it was following, and where it was
+## slid to. While this is set the framing still tracks the turn — the SIZE is
+## still chosen for whatever is happening — but the centre is the player's, and
+## it stays theirs until they ask for the board back.
+var _adrift := false
+var _adrift_center := Vector3.ZERO
+## What [signal adrift_changed] last said, so it is only said when it changes.
+var _noted_adrift := false
+## Whether a button is currently down, and how far the mouse has travelled since
+## it went down. The travel is what decides, at the release, which of the two
+## things that button means it was: cancel or orbit on the right, pick or slide on
+## the left.
+var _orbiting := false
+var _orbit_travel: float = 0.0
+var _panning := false
+var _pan_travel: float = 0.0
+
 # --- the pick in progress, if any ---
 var _pick_kind: StringName = &""
 var _pick_ids := PackedInt32Array()
@@ -109,6 +194,11 @@ func _ready() -> void:
 	if _controller == null:
 		push_error("BoardView: no MatchController at %s" % controller_path)
 		set_process(false)
+		# The camera controls re-frame, and re-framing reads the board — which
+		# there is none of without a controller. Stop taking input as well as
+		# processing, or a wheel notch on a broken scene is a crash on top of an
+		# error nobody has read yet.
+		set_process_unhandled_input(false)
 		return
 	board = _controller.get_board()
 
@@ -428,22 +518,28 @@ func end_pick() -> void:
 	_frame_camera()
 
 
-## Only while a pick is running, and only on _unhandled_input, so a click that
-## landed on a HUD button never also lands on the board behind it.
+## The board's input, in the order the two things that want it have to be tried:
+## the camera always, the pick only while one is running. The camera goes first
+## because it is the one that owns the right button until the release says
+## otherwise — see [method _camera_input].
+##
+## Only on _unhandled_input, so a click that landed on a HUD button never also
+## lands on the board behind it.
 func _unhandled_input(event: InputEvent) -> void:
+	if _camera_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if _pick_kind == &"":
 		return
 	if event is InputEventMouseMotion:
 		_set_hovered(_target_at((event as InputEventMouseMotion).position))
 		return
 	var click := event as InputEventMouseButton
-	if click == null or not click.pressed:
-		return
-	if click.button_index == MOUSE_BUTTON_RIGHT:
-		# Right-click anywhere backs out — the same escape hatch a tabletop gives
-		# you by simply not putting the piece down.
-		pick_cancelled.emit()
-		get_viewport().set_input_as_handled()
+	# The RELEASE, not the press. The left button slides the board as well as
+	# picking off it, and [method _camera_input] keeps every press to itself until
+	# the release says the mouse stayed put — exactly as the right button already
+	# decided between an orbit and a cancel.
+	if click == null or click.pressed:
 		return
 	if click.button_index != MOUSE_BUTTON_LEFT:
 		return
@@ -456,6 +552,10 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Which offered target is under [param screen], or -1. Rooms are areas, so the
 ## click just has to land inside one; doors are lines on a wall, so the nearest
 ## offered one wins if the click was close enough.
+##
+## The ray comes off the CAMERA, so it already knows wherever the player has
+## orbited to — there is no angle written down here to keep in step with
+## [method _camera_basis], and a rotated board is still clicked where it is drawn.
 func _target_at(screen: Vector2) -> int:
 	var from := _camera.project_ray_origin(screen)
 	var direction := _camera.project_ray_normal(screen)
@@ -636,6 +736,202 @@ func _clear_ghost() -> void:
 #endregion
 
 
+#region The camera the player owns
+# Three verbs: the wheel zooms, a right-drag orbits, a left-drag slides the board
+# about. None of them REPLACES a framing — the zoom multiplies it, the orbit turns
+# it, and the slide offsets its centre — so all three survive the re-frame that
+# arrives on every turn, placement and pick instead of being wiped by it. That is
+# the whole reason there is a _framed_size as well as a _target_size, a _yaw as
+# well as CAMERA_YAW_DEGREES, and an _adrift_center as well as a _target_center.
+#
+# The slide is the one that can lose the player: pushed far enough off, the board
+# no longer shows them whose turn it is or what just happened. So it is answered
+# by ONE key. Space puts the board back on whatever is happening and undoes the
+# zoom with it, because a board pulled right out is just as lost as one dragged
+# aside. The orbit is left alone — an angle is a preference, not a place, and
+# turning the board never took anything off the screen.
+
+## The player's camera controls. Returns whether the event was the camera's, so a
+## drag is never also seen as a click by the pick below.
+##
+## [b]Both mouse buttons mean two things and neither press can tell them apart.[/b]
+## So a press only starts watching and the RELEASE decides: a mouse that stayed
+## within [constant ORBIT_DEADZONE] was a click — cancel on the right, pick on the
+## left — and one that travelled was a drag whose orbit or slide has already
+## happened on screen. Deciding at the press cancelled the pick under every orbit,
+## and would now pick a room out from under every slide.
+func _camera_input(event: InputEvent) -> bool:
+	if event.is_action_pressed(&"ui_select"):
+		recentre()
+		return true
+
+	var motion := event as InputEventMouseMotion
+	if motion != null:
+		if _panning:
+			# The mask, not the press, is what says the button is still down. A
+			# release that landed on a HUD button never reaches this node, and a
+			# slide left waiting for one would carry on under a mouse holding
+			# nothing.
+			if (motion.button_mask & MOUSE_BUTTON_MASK_LEFT) == 0:
+				_panning = false
+				return false
+			_pan_travel += motion.relative.length()
+			_pan_by(motion.relative)
+			return true
+		if not _orbiting:
+			return false
+		_orbit_travel += motion.relative.length()
+		# The X axis alone. The pitch is what makes this a board seen from a chair
+		# rather than a map, and a player handed the other axis will flatten it.
+		# Negated so the board follows the mouse rather than fleeing it.
+		_set_yaw(_yaw - motion.relative.x * ORBIT_DEGREES_PER_PIXEL)
+		return true
+
+	var click := event as InputEventMouseButton
+	if click == null:
+		return false
+	match click.button_index:
+		MOUSE_BUTTON_WHEEL_UP:
+			# A wheel notch arrives as a press AND a release; act on one, swallow
+			# both, or the release falls through to the pick as a stray click.
+			if click.pressed:
+				_set_zoom(_zoom / ZOOM_STEP)
+			return true
+		MOUSE_BUTTON_WHEEL_DOWN:
+			if click.pressed:
+				_set_zoom(_zoom * ZOOM_STEP)
+			return true
+		MOUSE_BUTTON_LEFT:
+			if click.pressed:
+				_panning = true
+				_pan_travel = 0.0
+				return true
+			_panning = false
+			# A release that stayed put is handed BACK: it is the click that picks
+			# the target under it, and the pick below is the only thing that knows
+			# whether there is one there.
+			return _pan_travel > ORBIT_DEADZONE
+		MOUSE_BUTTON_RIGHT:
+			if click.pressed:
+				_orbiting = true
+				_orbit_travel = 0.0
+				return true
+			_orbiting = false
+			if _orbit_travel <= ORBIT_DEADZONE and _pick_kind != &"":
+				# It was a right-CLICK after all — the same escape hatch a tabletop
+				# gives you by simply not putting the piece down.
+				pick_cancelled.emit()
+			return true
+	return false
+
+
+## Put the board back on whatever is happening: it follows the turn again and the
+## zoom goes back to the framing chosen for it. Public because the HUD offers the
+## same thing to a mouse — see [signal adrift_changed].
+##
+## The orbit is deliberately left where the player put it. It is an angle rather
+## than a place, and nothing can be missed because of it.
+func recentre() -> void:
+	if not _is_adrift():
+		return
+	_adrift = false
+	_zoom = 1.0
+	_frame_camera()
+	_note_adrift()
+
+
+## Slide the board under the pointer by [param relative] pixels of mouse travel.
+##
+## The offset is built in the CAMERA's own axes and then dropped onto the floor
+## along its view direction, which is what makes the ground stay stuck to the
+## pointer: at this pitch a pixel of vertical mouse travel is a good deal more
+## than a pixel of board, and the same drag covers different ground at every
+## orbit. Scaled by the ortho size per pixel of viewport, so a drag moves the same
+## amount of BOARD however far out the wheel has gone.
+func _pan_by(relative: Vector2) -> void:
+	var basis := _camera_basis()
+	var forward := -basis.z
+	if is_zero_approx(forward.y):
+		return # Looking along the floor; nothing to drop onto. Cannot happen at this pitch.
+	var per_pixel := _camera.size / maxf(get_viewport().get_visible_rect().size.y, 1.0)
+	var offset := (basis.y * relative.y - basis.x * relative.x) * per_pixel
+	offset -= forward * (offset.y / forward.y)
+
+	if not _adrift:
+		# Taken from where the camera IS rather than where it was heading: a slide
+		# that began mid-ease would otherwise start with a jump to the end of it.
+		_adrift = true
+		_adrift_center = _center
+	_adrift_center = _clamped_center(_adrift_center + offset)
+	_target_center = _adrift_center
+	# Straight there, not eased. Everything else the camera does is something the
+	# board decided and is worth easing into; this one is the player's own hand,
+	# and a hand that lags is a hand that overshoots.
+	_center = _target_center
+	_apply_camera()
+	_note_adrift()
+
+
+## Keeps the board on screen: the centre may go [constant PAN_OVERSHOOT] of the
+## dungeon's size past its edge and no further.
+func _clamped_center(center: Vector3) -> Vector3:
+	var bounds := board.world_bounds()
+	var slack := Vector3(bounds.size.x, 0.0, bounds.size.z) * PAN_OVERSHOOT
+	return Vector3(
+		clampf(center.x, bounds.position.x - slack.x, bounds.end.x + slack.x),
+		center.y,
+		clampf(center.z, bounds.position.z - slack.z, bounds.end.z + slack.z)
+	)
+
+
+## Whether the board is off where the turn would have put it. The zoom counts as
+## much as the slide does: a player who has pulled right out to look at the whole
+## dungeon wants the same key back.
+func _is_adrift() -> bool:
+	return _adrift or not is_equal_approx(_zoom, 1.0)
+
+
+## Says so when that answer changes, and only then. Held rather than recomputed by
+## the listener because it is asked on every mouse motion of a drag.
+func _note_adrift() -> void:
+	var adrift := _is_adrift()
+	if adrift == _noted_adrift:
+		return
+	_noted_adrift = adrift
+	adrift_changed.emit(adrift)
+
+
+## All three of these RE-DERIVE rather than nudge what is already there: the zoom
+## is a factor applied to whatever [method _frame_camera] last asked for, the
+## orbit is an offset on the fixed yaw, and the slide is a centre of its own. So a
+## re-frame arriving mid-drag — and one arrives on every turn, every placement and
+## every pick — composes with the player's camera instead of fighting it.
+func _set_zoom(zoom: float) -> void:
+	var clamped := clampf(zoom, ZOOM_MIN, _zoom_ceiling)
+	if is_equal_approx(clamped, _zoom):
+		return
+	_zoom = clamped
+	# Only the TARGET moves. _process eases the camera onto it, so a spun wheel
+	# reads as the board pulling back rather than as a cut, and it is the same
+	# ease every other re-framing already uses.
+	_target_size = _framed_size * _zoom
+	_note_adrift()
+
+
+func _set_yaw(yaw: float) -> void:
+	_yaw = wrapf(yaw, -180.0, 180.0)
+	# Re-frame first: the fit projects the focus into CAMERA space, so turning the
+	# camera changes how much of the viewport the same rooms need — at this pitch
+	# a long hall seen end-on and seen across are very different shapes.
+	_frame_camera()
+	# And place it here rather than leaving it to _process, which only looks when
+	# the size or the centre is off its target. Neither has moved: the camera is in
+	# the same place, pointing a different way, and _process would never notice.
+	_apply_camera()
+
+#endregion
+
+
 ## Orthogonal and angled — a board seen from a chair, not a first-person view.
 ##
 ## The framed area is fitted by projecting its corners into camera space and
@@ -643,7 +939,39 @@ func _clear_ghost() -> void:
 ## this yaw the footprint on screen is a rhombus, and guessing wastes most of the
 ## viewport.
 func _frame_camera() -> void:
+	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	var cells := _camera_focus()
+	# What the BOARD needs, kept as its own number; the player's zoom is a factor
+	# on top. Writing the product straight into _target_size would make every
+	# re-frame — and there is one per turn — silently undo the zoom.
+	_framed_size = _fit_size(cells)
+	# However far out it takes to hold the whole dungeon, so "show me all of it" is
+	# always a thing the wheel can reach — and re-clamped here rather than only at
+	# the wheel, because the ceiling falls as well as rises: the framing under it
+	# changes with every turn.
+	_zoom_ceiling = maxf(ZOOM_MAX, _fit_size(board.used_bounds()) / maxf(_framed_size, 0.001))
+	_zoom = clampf(_zoom, ZOOM_MIN, _zoom_ceiling)
+	_target_size = _framed_size * _zoom
+	# The size still follows the turn even while the player is holding the board
+	# aside — what is on screen is still sized for what is happening. Only the
+	# centre is theirs, and it stays theirs until they ask for the board back.
+	_target_center = _adrift_center if _adrift else BoardConfig.rect_center(cells)
+	# Pulled back off the WHOLE board, not off what is framed: the camera pans
+	# around inside the dungeon, and a distance sized to one room would put the
+	# near plane through the rooms in front of it.
+	var whole := board.world_bounds().size
+	_distance = Vector2(whole.x, whole.z).length() + BoardConfig.CELL_SIZE * 12.0
+	_camera.near = 0.1
+	_camera.far = _distance * 4.0
+
+
+## How much view it takes to hold [param cells], as a [member Camera3D.size].
+##
+## Its own function because it is asked twice: once for what is happening, and
+## once for the whole dungeon, which is what the wheel's ceiling is measured
+## against. Two answers from one piece of arithmetic, so they can never disagree
+## about what "all of it on screen" means.
+func _fit_size(cells: Rect2i) -> float:
 	var bounds := AABB(BoardConfig.cell_corner(cells.position), BoardConfig.rect_extents(cells))
 	var center := BoardConfig.rect_center(cells)
 	var to_camera_space := _camera_basis().inverse()
@@ -663,19 +991,9 @@ func _frame_camera() -> void:
 
 	var viewport_size := get_viewport().get_visible_rect().size
 	var aspect := viewport_size.x / maxf(viewport_size.y, 1.0)
-
-	_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	# Camera3D.size is the VERTICAL extent, so the horizontal requirement has to
 	# be converted through the aspect ratio before the two are compared.
-	_target_size = maxf(half_height * 2.0, half_width * 2.0 / aspect) * CAMERA_PADDING
-	_target_center = center
-	# Pulled back off the WHOLE board, not off what is framed: the camera pans
-	# around inside the dungeon, and a distance sized to one room would put the
-	# near plane through the rooms in front of it.
-	var whole := board.world_bounds().size
-	_distance = Vector2(whole.x, whole.z).length() + BoardConfig.CELL_SIZE * 12.0
-	_camera.near = 0.1
-	_camera.far = _distance * 4.0
+	return maxf(half_height * 2.0, half_width * 2.0 / aspect) * CAMERA_PADDING
 
 
 ## The cells that must be in shot: the tile the seat on the clock is standing on,
@@ -688,8 +1006,21 @@ func _camera_focus() -> Rect2i:
 	var focus := Rect2i()
 	var has_focus := false
 
-	var pawn := _controller.active_pawn()
-	var room := board.get_room(pawn.room_id) if pawn != null else null
+	# Whoever is on the clock — and for one turn a round that is not a seat. The
+	# dungeon's turn is a turn: its pieces walk the same door graph at the same
+	# speed, and a camera that stayed parked on the last player's pawn while a
+	# monster crossed three rooms off screen was the reason those rounds read as the
+	# board rearranging itself.
+	var standing := -1
+	if _controller.dungeon_turn and _controller.acting_foe_id >= 0:
+		var foe := _controller.get_foes().get_foe(_controller.acting_foe_id)
+		if foe != null:
+			standing = foe.room_id
+	if standing < 0:
+		var pawn := _controller.active_pawn()
+		if pawn != null:
+			standing = pawn.room_id
+	var room := board.get_room(standing) if standing >= 0 else null
 	if room != null:
 		focus = room.rect()
 		has_focus = true
@@ -724,9 +1055,16 @@ static func _grown_to(rect: Rect2i, minimum: int) -> Rect2i:
 	return Rect2i(rect.position - grow / 2, rect.size + grow)
 
 
-static func _camera_basis() -> Basis:
+## The fixed angle plus wherever the player has orbited to. Everything that
+## derives from the camera's orientation goes through here — the fit in
+## [method _frame_camera] as much as the placement in [method _apply_camera] — so
+## there is exactly one place the yaw is known and the two can never disagree
+## about which way the board is facing.
+##
+## No longer static, and that is the point: the yaw is now state.
+func _camera_basis() -> Basis:
 	return Basis.from_euler(Vector3(
-		deg_to_rad(CAMERA_PITCH_DEGREES), deg_to_rad(CAMERA_YAW_DEGREES), 0.0
+		deg_to_rad(CAMERA_PITCH_DEGREES), deg_to_rad(CAMERA_YAW_DEGREES + _yaw), 0.0
 	))
 
 

@@ -17,7 +17,8 @@ betrayal on the other side of it, are deliberately not here yet — see §8.
 
 ## 1. The model in one paragraph
 
-Every room carries a **symbol** — event, curse, item, or nothing at all. The
+Every room carries a **symbol** — event, curse, item, boon, or nothing at all.
+The
 first person to walk into that room **discovers** it, and the room deals
 `MatchController.CARDS_OFFERED` cards **face down**. The seat turns one over: an
 **event** happens to them, an **item** is theirs, a **curse** sticks to them for
@@ -54,7 +55,7 @@ which is what makes exploring the risk and moving the safe thing to do.
 
 | Type | Script | Role |
 |---|---|---|
-| `RoomSymbol` | `room_symbol.gd` | The vocabulary: `EVENT`, `CURSE`, `ITEM`, `NONE`. |
+| `RoomSymbol` | `room_symbol.gd` | The vocabulary: `EVENT`, `CURSE`, `ITEM`, `BOON`, `NONE`. |
 | `EventDef` | `event_def.gd` | One event card: a roll and a ladder of outcomes. |
 | `EventCatalog` | `event_catalog.gd` | Every authored event. |
 | `CurseDef` | `curse_def.gd` | One curse: a bite now, a standing modifier after. |
@@ -96,6 +97,25 @@ a nasty room — and the turn ends itself a moment later when
 **A room that turns up empty-handed does not stop you.** A full satchel in an
 item room, an exhausted pool, a curse deck that has run out: nothing was drawn,
 so nothing halts. The brake is on the *card*, not on the symbol.
+
+### 3a. The boon: a discovery with no deck behind it
+
+`BOON` is the 3rd edition's trait-gain tiles (its Gymnasium, its Library, its
+Chapel): the first piece in **gains one step of the trait named on the
+`RoomDef`**, and walks on. No card, no halt, no choice — a small guaranteed kindness
+in a deck otherwise made of gambles.
+
+It is the one symbol the server does not resolve. Everything about it is content
+plus the placement fact every peer already has — who discovered is derived the
+same way stepping-through is, the trait is on the def, the step is always one —
+so it is applied inside `_clt_place_room` on every peer and **not one byte of it
+crosses the wire**. `RoomSymbol.draws_card()` is the line between the two worlds:
+the deck symbols go through `_server_offer_cards`, the boon never reaches it.
+
+A boon on a trait already at its top is legal and does nothing but say so in the
+log — same shape as an item room in front of a full satchel. The gain lands on
+the **live track** (`Pawn.shift_trait`), so a wounded piece reads it as healing
+and an unhurt one as growth, which is exactly the tabletop's "gain 1 Might".
 
 ---
 

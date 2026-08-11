@@ -122,8 +122,11 @@ static func step(direction: int) -> Vector2i:
 	return DIRECTIONS[posmod(direction, ROTATIONS)]
 
 
+## Translated on the way out: a direction only ever reaches a player inside a
+## door description, embedded in a formatted sentence.
 static func direction_name(direction: int) -> String:
-	return ["east", "south", "west", "north"][posmod(direction, ROTATIONS)]
+	var name: String = ["east", "south", "west", "north"][posmod(direction, ROTATIONS)]
+	return String(TranslationServer.translate(StringName(name)))
 
 #endregion
 

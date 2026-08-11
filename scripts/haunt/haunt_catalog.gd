@@ -18,12 +18,29 @@ const HAUNTS: Array[Dictionary] = [
 		"tome": "The bell above you has not been rung in a hundred years, and something below has been counting the silence. It has finished counting. It is coming up the stair, and it is coming for whoever rang.",
 		"spawns": [
 			{"foe": &"bell_warden", "where": HauntDef.WHERE_BREAKING, "mortal": true},
+			# The escort. Might 3 answers Might 3 — a fair fight, on purpose, so the
+			# table learns the opposed roll on something that goes down before it ever
+			# has to try that roll against the warden's Might 5.
+			{"foe": &"toller", "where": HauntDef.WHERE_BREAKING},
 		],
 		"goals": {
 			HauntSide.HEROES: {"kind": HauntGoal.SLAY, "foe": &"bell_warden"},
 			HauntSide.DUNGEON: {"kind": HauntGoal.OUTLAST},
 		},
 		"doom_rounds": 4,
+	},
+	{
+		"id": &"hungry_dark", "name": "The Hungry Dark",
+		"tome": "Nothing down here was ever asleep. It only waited for a door to open, and one just did. It does not want the bell rung or the warden avenged — it wants you, and it is patient the way a held breath is patient. Every room is closer to its teeth. Keep moving. Keep breathing. Outlasting it is the only victory this place has ever offered anyone.",
+		"spawns": [
+			{"foe": &"the_maw", "where": HauntDef.WHERE_BREAKING},
+			{"foe": &"gnawer", "where": HauntDef.WHERE_BREAKING, "count": 3},
+		],
+		"goals": {
+			HauntSide.HEROES: {"kind": HauntGoal.OUTLAST},
+			HauntSide.DUNGEON: {"kind": HauntGoal.SLAUGHTER},
+		},
+		"doom_rounds": 6,
 	},
 ]
 
@@ -46,24 +63,24 @@ const DEFAULT_HAUNT := &"bell_woke"
 ## dictionary of dictionaries and nothing that reads it changes.
 ##
 ## Written out in full, one line per curse, rather than defaulted. Thirteen lines
-## pointing at one haunt is honest about how much content there is; a default
+## pointing at two haunts is honest about how much content there is; a default
 ## would hide it, and worse, would let a curse added later silently inherit
 ## somebody else's night. [method validation_errors] holds this table and
 ## [constant CurseCatalog.CURSES] to exactly the same length.
 const REVEAL: Dictionary[StringName, StringName] = {
-	&"black_dog": &"bell_woke",
+	&"black_dog": &"hungry_dark",
 	&"cracked_bell": &"bell_woke",
 	&"dead_mans_ring": &"bell_woke",
 	&"mourning_mask": &"bell_woke",
 	&"thirteenth_key": &"bell_woke",
 	&"weeping_girl": &"bell_woke",
-	&"long_shadow": &"bell_woke",
-	&"open_grave": &"bell_woke",
-	&"the_bite": &"bell_woke",
+	&"long_shadow": &"hungry_dark",
+	&"open_grave": &"hungry_dark",
+	&"the_bite": &"hungry_dark",
 	&"salt_line": &"bell_woke",
 	&"the_ledger": &"bell_woke",
 	&"unquiet_candle": &"bell_woke",
-	&"second_shadow": &"bell_woke",
+	&"second_shadow": &"hungry_dark",
 }
 
 static var _by_id: Dictionary[StringName, HauntDef] = {}
@@ -97,9 +114,12 @@ static func has(haunt_id: StringName) -> bool:
 	return get_def(haunt_id) != null
 
 
+## Translated on the way out — the English name is the key.
 static func display_name(haunt_id: StringName) -> String:
 	var def := get_def(haunt_id)
-	return def.display_name if def != null else "—"
+	if def == null:
+		return "—"
+	return String(TranslationServer.translate(StringName(def.display_name)))
 
 
 ## Which haunt this curse wakes. [param curse_id] may be empty — that is the

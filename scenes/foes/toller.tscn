@@ -1,0 +1,17 @@
+; The Toller — see scripts/haunt/foe_catalog.gd.
+;
+; The wrapper exists for the reason the pawn scenes' do: it owns how the model
+; sits on its base, so any per-pack correction belongs here, with the pack,
+; rather than inside a view that has to work for every pack. PawnView.build_foe()
+; instantiates this exactly as PawnView.build() instantiates a character's.
+;
+; This pack needs no correction. Fantasy Rivals is authored facing +Z, feet on
+; y == 0, at metre scale — the same three things PawnView's contract asks for and
+; the same three the character pack already satisfied.
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/synty/fantasy_rivals/Characters/SK_BR_Character_MechanicalGolem_01.fbx" id="1_model"]
+
+[node name="FoeArt" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

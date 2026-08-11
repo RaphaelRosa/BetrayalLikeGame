@@ -93,17 +93,19 @@ static func apply(effect: StringName, args: Dictionary, context: Dictionary) -> 
 	return false
 
 
-## One line for the log and the HUD.
+## One line for the log and the HUD. Translated on the way out — these lines are
+## embedded in log sentences and card rows, past a [Control]'s auto-translate.
 static func describe(effect: StringName, args: Dictionary) -> String:
 	match effect:
 		EXTRA_ACTION:
-			return "+%d action this turn" % int(args.get("actions", 1))
+			return String(TranslationServer.translate(&"+%d action this turn")) \
+					% int(args.get("actions", 1))
 		RECALL:
-			return "return to the entrance"
+			return String(TranslationServer.translate(&"return to the entrance"))
 		HEAL:
-			return "recover %d %s" % [
+			return String(TranslationServer.translate(&"recover %d %s")) % [
 				_heal_steps(args), Traits.display_name(_heal_trait(args))]
-	return "do nothing"
+	return String(TranslationServer.translate(&"do nothing"))
 
 
 static func _heal_trait(args: Dictionary) -> StringName:

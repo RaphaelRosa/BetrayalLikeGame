@@ -1,0 +1,51 @@
+; The Organ Loft — a chapel's overflow gallery. The organ is scaled down from
+; its authored 10 m per the pack README (sanctum/larder are the precedents);
+; everything else hugs the walls so all four cell centres stay clear.
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/board/room_art_scaffold.gd" id="1_scaffold"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Organ_01.tscn" id="2_organ"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Chair_01.tscn" id="3_chair"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Book_Open_02.tscn" id="4_book"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candelabra_02.tscn" id="5_candelabra"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Candle_Rack_01.tscn" id="6_rack"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Pew_01.tscn" id="7_pew"]
+[ext_resource type="PackedScene" path="res://assets/synty/polygon_dark_fantasy/Prefabs/Props/SM_Prop_Rug_03.tscn" id="8_rug"]
+
+[node name="RoomArt" type="Node3D"]
+script = ExtResource("1_scaffold")
+room_id = "organ_loft"
+
+; Authored 10 m tall; scaled to 0.18 (~1.8 m) so it reads as a piece of
+; furniture against the 0.9 m walls rather than dwarfing the room. Back
+; flush to the north wall, facing +Z into the room like every other prop.
+[node name="Organ" parent="." instance=ExtResource("2_organ")]
+transform = Transform3D(0.18, 0, 0, 0, 0.18, 0, 0, 0, 0.18, 4, 0, 0.4)
+
+; Faces the organ, so rotated 180 from the pack's default +Z heading.
+[node name="OrganistChair" parent="." instance=ExtResource("3_chair")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 1.6)
+
+[node name="SheetMusic" parent="." instance=ExtResource("4_book")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 3.35, 0.02, 1.75)
+
+[node name="CandelabraWest" parent="." instance=ExtResource("5_candelabra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="CandelabraEast" parent="." instance=ExtResource("5_candelabra")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 1)
+
+[node name="CandleRack" parent="." instance=ExtResource("6_rack")]
+transform = Transform3D(1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.33, 0.0, 7.2)
+
+; Both pews face the organ, so rotated 180 from the pack's default +Z heading.
+[node name="PewEast" parent="." instance=ExtResource("7_pew")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.4, 0, 6)
+
+; A runner up the seam between the two cell columns, flat so it never
+; obstructs a standing piece.
+[node name="CandleLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.4, 1)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 1.8
+omni_range = 7

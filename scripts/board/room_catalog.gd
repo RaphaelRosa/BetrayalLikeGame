@@ -65,9 +65,11 @@ const ENTRANCE: Dictionary = {
 ## quiet ones are the corridors and landings: they are what lets a turn keep going
 ## after a step, and they are the reason a symbol means anything.
 ##
-## The spread is roughly the tabletop's — about a third of the deck curses, a
-## third split between events and items, and the rest silent. `--events` counts
-## it and complains if any one symbol disappears.
+## The spread is roughly the tabletop's — about a quarter each of curses, events
+## and items, a handful of boons, and the rest silent. `--events` counts it and
+## complains if any one symbol disappears. Two ceilings hold it in shape: event
+## rooms may not outnumber event cards ([method EventCatalog.validation_errors]),
+## and curse rooms past [CurseCatalog]'s thirteen would never all deal.
 const ROOMS: Array[Dictionary] = [
 	{
 		"id": &"long_hall", "name": "Long Hall", "size": Vector2i(3, 1),
@@ -241,6 +243,152 @@ const ROOMS: Array[Dictionary] = [
 		"symbol": RoomSymbol.CURSE,
 		"art": "res://scenes/rooms/tomb_row.tscn",
 	},
+
+	# The tabletop's half of the deck: twenty rooms chosen from Betrayal at House
+	# on the Hill's tile lists (2nd and 3rd edition) and renamed for a dungeon.
+	# None of these has art yet — an undressed room is drawn as the plain shell,
+	# which is the contract — and the four BOON rooms are the 3rd edition's
+	# trait-gain tiles (Gymnasium, Larder, Library, Chapel), one per trait.
+
+	# The connectors. The reference's landings and hallways: what lets a turn
+	# keep going, and the reason a symbol means anything.
+	{
+		"id": &"crossing", "name": "The Crossing", "size": Vector2i(1, 1),
+		"doors": [
+			Vector3i(0, 0, _W), Vector3i(0, 0, _N),
+			Vector3i(0, 0, _E), Vector3i(0, 0, _S),
+		],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/crossing.tscn",
+	},
+	{
+		"id": &"dusty_corridor", "name": "Dusty Corridor", "size": Vector2i(2, 1),
+		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _E)],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/dusty_corridor.tscn",
+	},
+	{
+		"id": &"grand_stair", "name": "Grand Stair", "size": Vector2i(1, 2),
+		"doors": [Vector3i(0, 0, _N), Vector3i(0, 1, _S), Vector3i(0, 0, _W)],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/grand_stair.tscn",
+	},
+	{
+		"id": &"statuary_corridor", "name": "Statuary Corridor", "size": Vector2i(3, 1),
+		"doors": [Vector3i(0, 0, _W), Vector3i(2, 0, _E)],
+		"symbol": RoomSymbol.NONE,
+		"art": "res://scenes/rooms/statuary_corridor.tscn",
+	},
+
+	# The item rooms.
+	{
+		"id": &"dicing_den", "name": "The Dicing Den", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _N), Vector3i(1, 1, _S)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/dicing_den.tscn",
+	},
+	{
+		"id": &"surgeons_theatre", "name": "Surgeon's Theatre", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 0, _N), Vector3i(0, 1, _W), Vector3i(1, 1, _E)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/surgeons_theatre.tscn",
+	},
+	{
+		"id": &"wine_cellar", "name": "Wine Cellar", "size": Vector2i(2, 1),
+		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _S)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/wine_cellar.tscn",
+	},
+	{
+		"id": &"midden", "name": "The Midden", "size": Vector2i(1, 1),
+		"doors": [Vector3i(0, 0, _W), Vector3i(0, 0, _S)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/midden.tscn",
+	},
+	{
+		"id": &"bloody_cell", "name": "Bloody Cell", "size": Vector2i(1, 2),
+		"doors": [Vector3i(0, 0, _N), Vector3i(0, 0, _E), Vector3i(0, 1, _S)],
+		"symbol": RoomSymbol.ITEM,
+		"art": "res://scenes/rooms/bloody_cell.tscn",
+	},
+
+	# The event rooms. The Chasm's doors are at its two ends on purpose —
+	# crossing it is the whole of what the room is.
+	{
+		"id": &"chasm", "name": "The Chasm", "size": Vector2i(3, 1),
+		"doors": [Vector3i(0, 0, _W), Vector3i(2, 0, _E)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/chasm.tscn",
+	},
+	{
+		"id": &"furnace", "name": "The Furnace", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _N)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/furnace.tscn",
+	},
+	{
+		"id": &"black_lake", "name": "The Black Lake", "size": Vector2i(3, 2),
+		"doors": [Vector3i(0, 1, _W), Vector3i(2, 0, _N), Vector3i(2, 1, _E)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/black_lake.tscn",
+	},
+	{
+		"id": &"organ_loft", "name": "The Organ Loft", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 1, _S), Vector3i(1, 0, _E)],
+		"symbol": RoomSymbol.EVENT,
+		"art": "res://scenes/rooms/organ_loft.tscn",
+	},
+
+	# The curse rooms. The Great Hall is the deck's only 3x3 — a centrepiece
+	# room ought to cost the table something.
+	{
+		"id": &"great_hall", "name": "The Great Hall", "size": Vector2i(3, 3),
+		"doors": [
+			Vector3i(1, 0, _N), Vector3i(0, 1, _W),
+			Vector3i(2, 1, _E), Vector3i(1, 2, _S),
+		],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/great_hall.tscn",
+	},
+	{
+		"id": &"rookery", "name": "The Rookery", "size": Vector2i(1, 2),
+		"doors": [Vector3i(0, 1, _S), Vector3i(0, 0, _E)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/rookery.tscn",
+	},
+	{
+		"id": &"athenaeum", "name": "The Athenaeum", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 0, _W), Vector3i(0, 1, _S), Vector3i(1, 0, _N)],
+		"symbol": RoomSymbol.CURSE,
+		"art": "res://scenes/rooms/athenaeum.tscn",
+	},
+
+	# The boon rooms — one per trait, so every shape of character has a door
+	# worth hoping for behind.
+	{
+		"id": &"sparring_pit", "name": "The Sparring Pit", "size": Vector2i(2, 2),
+		"doors": [Vector3i(0, 0, _N), Vector3i(0, 1, _S), Vector3i(1, 0, _E)],
+		"symbol": RoomSymbol.BOON, "boon": Traits.SPEED,
+		"art": "res://scenes/rooms/sparring_pit.tscn",
+	},
+	{
+		"id": &"smokehouse", "name": "The Smokehouse", "size": Vector2i(2, 1),
+		"doors": [Vector3i(0, 0, _W), Vector3i(1, 0, _N)],
+		"symbol": RoomSymbol.BOON, "boon": Traits.MIGHT,
+		"art": "res://scenes/rooms/smokehouse.tscn",
+	},
+	{
+		"id": &"map_room", "name": "The Map Room", "size": Vector2i(1, 1),
+		"doors": [Vector3i(0, 0, _S), Vector3i(0, 0, _E)],
+		"symbol": RoomSymbol.BOON, "boon": Traits.WITS,
+		"art": "res://scenes/rooms/map_room.tscn",
+	},
+	{
+		"id": &"reliquary", "name": "The Reliquary", "size": Vector2i(1, 2),
+		"doors": [Vector3i(0, 0, _N), Vector3i(0, 1, _W)],
+		"symbol": RoomSymbol.BOON, "boon": Traits.NERVE,
+		"art": "res://scenes/rooms/reliquary.tscn",
+	},
 ]
 
 static var _by_id: Dictionary[StringName, RoomDef] = {}
@@ -287,9 +435,13 @@ static func has_room(room_id: StringName) -> bool:
 	return _by_id.has(room_id)
 
 
+## Translated on the way out — the English name is the key. A room's name is
+## almost always embedded in a log sentence or a draft caption.
 static func display_name(room_id: StringName) -> String:
 	var def := get_def(room_id)
-	return def.display_name if def != null else "—"
+	if def == null:
+		return "—"
+	return String(TranslationServer.translate(StringName(def.display_name)))
 
 
 ## What is printed in this room's corner, from [RoomSymbol]. The one question the
