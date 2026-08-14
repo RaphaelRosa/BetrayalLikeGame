@@ -15,6 +15,8 @@ var started_unix := 0.0
 var log_sink: Logger = null
 ## run_process jobs: id -> {done, exit_code, output, command}
 var jobs: Dictionary = {}
+## The one live FlightRecorder node, or null (recorder toolset owns it).
+var recorder: Node = null
 
 var _instance_file := ""
 var _next_job := 0
@@ -38,6 +40,7 @@ func _ready() -> void:
 	load("res://addons/godot_devkit/runtime/tools/tools_input.gd").register(registry, self)
 	load("res://addons/godot_devkit/runtime/tools/tools_logs.gd").register(registry, self)
 	load("res://addons/godot_devkit/runtime/tools/tools_exec.gd").register(registry, self)
+	load("res://addons/godot_devkit/runtime/tools/tools_recorder.gd").register(registry, self)
 	var registration_paths: Variant = ProjectSettings.get_setting(REGISTRATION_SETTING, PackedStringArray())
 	for path in registration_paths:
 		var script: Variant = load(String(path))
