@@ -31,7 +31,7 @@ multirun/window_distance=780
 
 [devkit]
 
-registration_scripts=PackedStringArray("res://scripts/dev/devkit_tools/pdc_match_tools.gd", "res://scripts/dev/devkit_tools/pdc_board_tools.gd", "res://scripts/dev/devkit_tools/pdc_smoke_tools.gd")
+registration_scripts=PackedStringArray("res://scripts/dev/devkit_tools/pdc_match_tools.gd", "res://scripts/dev/devkit_tools/pdc_board_tools.gd", "res://scripts/dev/devkit_tools/pdc_smoke_tools.gd", "res://scripts/dev/devkit_tools/pdc_validators.gd")
 guide_paths=PackedStringArray("res://docs/DEVKIT_GUIDE_PDC.md")
 
 [display]

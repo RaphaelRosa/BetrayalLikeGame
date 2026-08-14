@@ -661,6 +661,35 @@ Phases: `MENU=0 → LOBBY=1 → IN_GAME=2 → POST_GAME=3 → LOBBY`.
   rejected client closes its own socket first.
 - `Net.shutdown()` restores an `OfflineMultiplayerPeer`, never null — a null
   peer makes every later `rpc()` error.
+- **GDScript type inference fails on Variant-returning calls** — `var x :=
+  dict.value`, `:= image.duplicate()`, `:= untyped_node.method()` are parse
+  errors. Annotate the type. And `match` cannot live inside a lambda body —
+  hoist it into a named function. Both have broken devkit scripts.
+
+## The devkit (MCP harness)
+
+`addons/godot_devkit/` is an in-process MCP server (stateless HTTP, revision
+2026-07-28, dual-era) armed ONLY when a debug build launches with `--devkit`
+(port 3981; `.mcp.json` server name `godot-devkit`, stdio bridges under
+`addons/godot_devkit/bridge/`). It is the interactive path beside the smoke
+harness: drive a match through the `request_*` funnel (`start_solo_match`,
+`submit_action`, `wait_for`), see it (`capture_viewport`, `diff_images`,
+real board clicks via `click_room`), record it (flight recorder: per-frame
+JPEGs + series + statistical findings correlated with game signals), and
+lint it (`lint_project` over the catalogs' `validation_errors()` and the UI
+`authoring_errors()` — the same checks smoke runs, second consumer).
+
+Rules: the addon never names a game type — PDC vocabulary lives in
+`scripts/dev/devkit_tools/*`, wired by the `devkit/registration_scripts`
+setting. Mutations ride the funnel, never internals; `execute_gdscript` and
+`set_node_property` are escape hatches that log to
+`user://devkit/tool-gaps.jsonl` (review it: it is the tool roadmap). The
+addon and `scripts/dev/devkit_tools/` are excluded from exports and build.sh
+refuses to export without those globs. `--devkit` as the smoke MODE keeps
+smoke inert; beside a real mode (`-- --solo --devkit`) both run. Agent-facing
+manual: `addons/godot_devkit/AGENT_GUIDE.md` + `docs/DEVKIT_GUIDE_PDC.md`
+(served by `get_usage_guide`). Subagents: `.claude/agents/godot-editor.md`
+(operates the live session), `.claude/agents/godot-gdscript-reviewer.md`.
 
 ## Verify
 
