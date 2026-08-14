@@ -22,11 +22,17 @@ Net="*res://scripts/net/net_manager.gd"
 Session="*res://scripts/net/session.gd"
 Flow="*res://scripts/app/game_flow.gd"
 SmokeTest="*res://scripts/dev/smoke_test.gd"
+DevkitBoot="*res://scripts/dev/devkit_boot.gd"
 
 [debug]
 
 multirun/number_of_windows=2
 multirun/window_distance=780
+
+[devkit]
+
+registration_scripts=PackedStringArray("res://scripts/dev/devkit_tools/pdc_match_tools.gd")
+guide_paths=PackedStringArray("res://docs/DEVKIT_GUIDE_PDC.md")
 
 [display]
 

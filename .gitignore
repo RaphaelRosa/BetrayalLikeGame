@@ -11,3 +11,7 @@
 # megabytes — exactly the shape of thing a repository should not be asked to hold
 # a history of.
 /Out/
+
+# Per-machine: the MCP bridge needs an ABSOLUTE python path (a bare `python` is
+# the Windows Store stub). Copy .mcp.json.example and point it at yours.
+/.mcp.json

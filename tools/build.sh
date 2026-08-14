@@ -75,6 +75,15 @@ fi
 # is not running on somebody else's machine.
 # ---------------------------------------------------------------------------
 say "Exporting $PRESET"
+# The editor rewrites export_presets.cfg on every dialog round-trip, and the
+# devkit exclusion globs are hand-written — losing them ships the MCP server
+# to players. Refuse to export without them.
+if ! grep -q 'addons/godot_devkit' export_presets.cfg; then
+	echo "error: export_presets.cfg lost the devkit exclude globs" >&2
+	echo "       (addons/godot_devkit/*, scripts/dev/devkit_tools/*)." >&2
+	echo "       The editor rewrote the file; add them back to exclude_filter." >&2
+	exit 1
+fi
 mkdir -p "$(dirname "$ARTEFACT")"
 rm -f "$ARTEFACT"
 if ! out=$("$GODOT" --headless --path . --export-release "$PRESET" "$PWD/$ARTEFACT" 2>&1); then

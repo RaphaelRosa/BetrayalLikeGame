@@ -1,0 +1,12 @@
+{
+  "//": "Copy to .mcp.json and set 'command' to an ABSOLUTE python.exe path — on Windows a bare 'python' resolves to the Store stub and the bridge never starts. Node twin: command 'node', args ['addons/godot_devkit/bridge/godot_devkit_bridge.mjs'].",
+  "mcpServers": {
+    "godot-devkit": {
+      "type": "stdio",
+      "command": "C:\\Path\\To\\Python3xx\\python.exe",
+      "args": [
+        "addons/godot_devkit/bridge/godot_devkit_bridge.py"
+      ]
+    }
+  }
+}

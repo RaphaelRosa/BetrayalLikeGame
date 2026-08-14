@@ -63,6 +63,12 @@ func _ready() -> void:
 	if args.is_empty():
 		return
 	var mode := args[0]
+	# `--devkit` as the MODE means "MCP harness only": the devkit is driving and
+	# this harness must stay inert, or _play_turn plays the human seat out from
+	# under the agent. `--devkit` BESIDE a real mode (e.g. `--solo --devkit`)
+	# still runs that mode with the devkit observing — that pairing is the point.
+	if mode == "--devkit":
+		return
 	for a in args:
 		if a.begins_with("--name="):
 			_tag = a.substr(7)
