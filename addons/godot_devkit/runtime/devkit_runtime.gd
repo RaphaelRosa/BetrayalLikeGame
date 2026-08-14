@@ -12,8 +12,12 @@ const TIMEOUT_SETTING := "devkit/tool_timeout_seconds"
 var registry: RefCounted
 var server: RefCounted
 var started_unix := 0.0
+var log_sink: Logger = null
+## run_process jobs: id -> {done, exit_code, output, command}
+var jobs: Dictionary = {}
 
 var _instance_file := ""
+var _next_job := 0
 
 
 func _init() -> void:
@@ -26,8 +30,14 @@ func _ready() -> void:
 	started_unix = Time.get_unix_time_from_system()
 	server.tool_timeout_seconds = float(ProjectSettings.get_setting(TIMEOUT_SETTING, 30.0))
 
+	log_sink = load("res://addons/godot_devkit/core/devkit_log_sink.gd").new()
+	OS.add_logger(log_sink)
+
 	load("res://addons/godot_devkit/runtime/tools/tools_core.gd").register(registry, self)
 	load("res://addons/godot_devkit/runtime/tools/tools_visual.gd").register(registry, self)
+	load("res://addons/godot_devkit/runtime/tools/tools_input.gd").register(registry, self)
+	load("res://addons/godot_devkit/runtime/tools/tools_logs.gd").register(registry, self)
+	load("res://addons/godot_devkit/runtime/tools/tools_exec.gd").register(registry, self)
 	var registration_paths: Variant = ProjectSettings.get_setting(REGISTRATION_SETTING, PackedStringArray())
 	for path in registration_paths:
 		var script: Variant = load(String(path))
@@ -59,9 +69,17 @@ func _physics_process(_delta: float) -> void:
 	server.poll()
 
 
+func next_job_id() -> int:
+	_next_job += 1
+	return _next_job
+
+
 func _exit_tree() -> void:
 	_remove_instance_file()
 	server.stop()
+	if log_sink != null:
+		OS.remove_logger(log_sink)
+		log_sink = null
 
 
 func _notification(what: int) -> void:

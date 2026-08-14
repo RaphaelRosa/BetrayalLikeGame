@@ -59,6 +59,22 @@ static func register(registry: RefCounted, runtime: Node) -> void:
 		.with_handler(func() -> Dictionary:
 			return _match_state(runtime)))
 
+	registry.register(DevkitTool.create("wait_for",
+		"Block (up to timeout_seconds) until a match condition holds: my_turn, pick_pending, draft_pending, roll_owed, curse_owed, match_over, phase:<n>. Saves poll round-trips across the server's pacing beats.")
+		.in_toolset("match")
+		.arg("condition", TYPE_STRING, "one of the conditions above")
+		.arg("timeout_seconds", TYPE_FLOAT, "give up after this long", {"default": 20.0})
+		.with_handler(func(condition: String, timeout_seconds: float) -> Dictionary:
+			var deadline := Time.get_ticks_msec() + int(timeout_seconds * 1000.0)
+			while Time.get_ticks_msec() < deadline:
+				var verdict := _condition_holds(runtime, condition)
+				if verdict.get("error", "") != "":
+					return verdict
+				if verdict.holds:
+					return {"condition": condition, "held": true, "state": _match_state(runtime)}
+				await runtime.get_tree().process_frame
+			return {"condition": condition, "held": false, "timed_out": true}))
+
 	registry.register(DevkitTool.create("submit_action",
 		"Submit one turn action through the server funnel. Kinds: %s. args by kind: move{room}, explore{door}, pick_card{index}, use/give/drop/take{item, give also to}, attack{foe}, choose{choice}." % ", ".join(ACTION_KINDS))
 		.in_toolset("match")
@@ -70,6 +86,29 @@ static func register(registry: RefCounted, runtime: Node) -> void:
 
 static func _controller(runtime: Node) -> Node:
 	return runtime.get_tree().root.get_node_or_null("Game/MatchController")
+
+
+static func _condition_holds(runtime: Node, condition: String) -> Dictionary:
+	if condition.begins_with("phase:"):
+		return {"holds": Session.phase == int(condition.substr(6))}
+	if condition == "match_over":
+		return {"holds": Session.phase != Session.Phase.IN_GAME}
+	var controller := _controller(runtime)
+	if controller == null:
+		return {"holds": false} if condition != "my_turn" else {"error": "no MatchController — is a match running?", "holds": false}
+	match condition:
+		"my_turn":
+			return {"holds": controller.can_act_locally()}
+		"pick_pending":
+			return {"holds": controller.can_act_locally() and controller.pending_pick_count > 0}
+		"draft_pending":
+			return {"holds": controller.is_choosing_locally()}
+		"roll_owed":
+			return {"holds": controller.owes_roll() == Session.local_slot_id()}
+		"curse_owed":
+			return {"holds": controller.owed_curse_slot == Session.local_slot_id()}
+		_:
+			return {"error": "unknown condition '%s'" % condition, "holds": false}
 
 
 ## JSON keys must be strings; the sim keys everything off int slot ids.

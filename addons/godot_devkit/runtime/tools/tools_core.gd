@@ -5,8 +5,10 @@ extends RefCounted
 
 const DevkitTool := preload("res://addons/godot_devkit/core/devkit_tool.gd")
 const DevkitGuide := preload("res://addons/godot_devkit/core/devkit_guide.gd")
+const DevkitGaps := preload("res://addons/godot_devkit/core/devkit_gaps.gd")
 
 const MAX_TREE_NODES := 400
+const MAX_FIND_RESULTS := 60
 
 
 static func register(registry: RefCounted, runtime: Node) -> void:
@@ -80,6 +82,40 @@ static func register(registry: RefCounted, runtime: Node) -> void:
 				"properties": props,
 				"groups": Array(node.get_groups()).map(func(g: StringName) -> String: return String(g)),
 			}))
+
+	registry.register(DevkitTool.create("find_nodes",
+		"Find live nodes by class name or name substring (case-insensitive). Node paths in this project are load-bearing — this answers 'where is it NOW'.")
+		.in_toolset("core")
+		.arg("query", TYPE_STRING, "class name (exact) or node-name substring")
+		.with_handler(func(query: String) -> Dictionary:
+			var matches := []
+			_find(runtime.get_tree().root, query, matches)
+			return {"matches": matches, "truncated": matches.size() >= MAX_FIND_RESULTS}))
+
+	registry.register(DevkitTool.create("set_node_property",
+		"Set one property on a live node (indexed paths like 'position:x' work). A funnel bypass by nature — every use is logged as a tool gap; prefer the game's intent tools for anything a player could do.")
+		.in_toolset("core")
+		.arg("path", TYPE_STRING, "absolute node path")
+		.arg("property", TYPE_STRING, "property name or indexed path")
+		.arg("value", TYPE_STRING, "new value, parsed as JSON first, raw string otherwise")
+		.with_handler(func(path: String, property: String, value: String) -> Dictionary:
+			var node := runtime.get_node_or_null(NodePath(path))
+			if node == null:
+				return {"error": "no node at '%s'" % path}
+			DevkitGaps.log_gap("set_node_property", "%s.%s = %s" % [path, property, value])
+			var parsed: Variant = JSON.parse_string(value)
+			var final: Variant = parsed if parsed != null or value.strip_edges() == "null" else value
+			node.set_indexed(NodePath(property), final)
+			return {"set": property, "now": _jsonable(node.get_indexed(NodePath(property)))}))
+
+
+static func _find(node: Node, query: String, matches: Array) -> void:
+	if matches.size() >= MAX_FIND_RESULTS:
+		return
+	if node.get_class() == query or String(node.name).containsn(query):
+		matches.append({"path": str(node.get_path()), "class": node.get_class()})
+	for child in node.get_children():
+		_find(child, query, matches)
 
 
 static func _describe_node(node: Node, depth: int, budget: Array) -> Dictionary:
